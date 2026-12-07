@@ -74,7 +74,7 @@ export default function RootLayout({
             >
               ta
             </Link>
-            <div className="flex items-center gap-4 sm:gap-6">
+            <div className="flex w-full sm:w-auto items-center justify-between sm:justify-end gap-4 sm:gap-6">
               <nav
                 aria-label="Primary"
                 className="flex items-center gap-4 sm:gap-6 text-xs font-mono text-slate-500 dark:text-[#a4a4a4]"

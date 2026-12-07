@@ -4,12 +4,20 @@ import matter from "gray-matter";
 import { unified } from "unified";
 import remarkParse from "remark-parse";
 import remarkGfm from "remark-gfm";
+import remarkMath from "remark-math";
 import remarkRehype from "remark-rehype";
 import rehypeSlug from "rehype-slug";
+import rehypeKatex from "rehype-katex";
 import rehypePrettyCode from "rehype-pretty-code";
 import rehypeStringify from "rehype-stringify";
 
 const BLOG_DIR = path.join(process.cwd(), "content", "blog");
+
+export type BlogHeading = {
+  id: string;
+  text: string;
+  level: 2 | 3;
+};
 
 export type BlogPostMeta = {
   slug: string;
@@ -24,7 +32,49 @@ export type BlogPostMeta = {
 
 export type BlogPost = BlogPostMeta & {
   contentHtml: string;
+  headings: BlogHeading[];
 };
+
+type HastNode = {
+  type: string;
+  tagName?: string;
+  value?: string;
+  properties?: Record<string, unknown>;
+  children?: HastNode[];
+};
+
+function extractText(node: HastNode): string {
+  if (node.type === "text" && typeof node.value === "string") {
+    return node.value;
+  }
+  if (!Array.isArray(node.children)) {
+    return "";
+  }
+  return node.children.map(extractText).join("");
+}
+
+function collectHeadings(node: HastNode, out: BlogHeading[]) {
+  if (
+    node.type === "element" &&
+    (node.tagName === "h2" || node.tagName === "h3")
+  ) {
+    const id =
+      typeof node.properties?.id === "string" ? node.properties.id : "";
+    const text = extractText(node).trim();
+    if (id && text) {
+      out.push({
+        id,
+        text,
+        level: node.tagName === "h2" ? 2 : 3,
+      });
+    }
+  }
+  if (Array.isArray(node.children)) {
+    for (const child of node.children) {
+      collectHeadings(child, out);
+    }
+  }
+}
 
 function computeReadingTime(markdown: string): string {
   const words = markdown
@@ -113,11 +163,19 @@ export async function getPublishedPostBySlug(
     return null;
   }
 
+  const headings: BlogHeading[] = [];
+  const rehypeCollectHeadings = () => (tree: HastNode) => {
+    collectHeadings(tree, headings);
+  };
+
   const processed = await unified()
     .use(remarkParse)
     .use(remarkGfm)
+    .use(remarkMath)
     .use(remarkRehype)
     .use(rehypeSlug)
+    .use(rehypeCollectHeadings)
+    .use(rehypeKatex)
     .use(rehypePrettyCode, {
       theme: {
         light: "github-light",
@@ -131,5 +189,6 @@ export async function getPublishedPostBySlug(
   return {
     ...meta,
     contentHtml: String(processed),
+    headings,
   };
 }

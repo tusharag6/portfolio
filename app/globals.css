@@ -183,7 +183,7 @@
 }
 
 .prose-blog pre {
-  @apply font-mono text-xs sm:text-sm leading-relaxed rounded-xl border border-slate-200/90 dark:border-[#4b4a48]/60 bg-white dark:bg-[#262625] p-4 overflow-x-auto shadow-2xs my-6;
+  @apply relative font-mono text-xs sm:text-sm leading-relaxed rounded-xl border border-slate-200/90 dark:border-[#4b4a48]/60 bg-white dark:bg-[#262625] p-4 pt-9 overflow-x-auto shadow-2xs my-6;
 }
 
 .prose-blog pre code {
@@ -200,4 +200,8 @@
 
 .prose-blog [data-line] {
   @apply block;
+}
+
+.prose-blog .katex-display {
+  @apply overflow-x-auto overflow-y-hidden py-2 my-4;
 }

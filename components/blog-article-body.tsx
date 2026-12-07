@@ -1,0 +1,85 @@
+"use client";
+import React, { useEffect, useRef } from "react";
+
+export default function BlogArticleBody({
+  html,
+}: {
+  html: string;
+}) {
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const root = containerRef.current;
+    if (!root) return;
+
+    const cleanups: (() => void)[] = [];
+    const pres = Array.from(root.querySelectorAll("pre"));
+
+    for (const pre of pres) {
+      if (pre.querySelector("[data-code-toolbar]")) continue;
+
+      const codeEl = pre.querySelector("code");
+      const language =
+        pre.getAttribute("data-language") ||
+        codeEl?.getAttribute("data-language") ||
+        "";
+
+      const toolbar = document.createElement("div");
+      toolbar.setAttribute("data-code-toolbar", "true");
+      toolbar.className =
+        "absolute top-2.5 right-3 left-4 flex items-center justify-between gap-2 pointer-events-none";
+
+      const langSpan = document.createElement("span");
+      langSpan.className =
+        "font-mono text-[10px] uppercase tracking-wider text-slate-400 dark:text-[#777674]";
+      langSpan.textContent = language;
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = "Copy";
+      btn.setAttribute("aria-label", "Copy code snippet");
+      btn.className =
+        "pointer-events-auto rounded-md border border-slate-200 dark:border-[#4b4a48]/80 bg-slate-50/90 dark:bg-[#262625] px-2 py-0.5 font-mono text-[10px] text-slate-600 dark:text-[#a4a4a4] hover:text-slate-950 dark:hover:text-[#efd395] hover:border-slate-300 dark:hover:border-[#efd395]/50 transition-colors cursor-pointer";
+
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      const onClick = async () => {
+        const text = codeEl?.textContent ?? "";
+        try {
+          await navigator.clipboard.writeText(text);
+          btn.textContent = "Copied";
+          if (timer) clearTimeout(timer);
+          timer = setTimeout(() => {
+            btn.textContent = "Copy";
+          }, 1800);
+        } catch {
+          // Ignore clipboard denial in restricted environments.
+        }
+      };
+
+      btn.addEventListener("click", onClick);
+      toolbar.appendChild(langSpan);
+      toolbar.appendChild(btn);
+      pre.appendChild(toolbar);
+
+      cleanups.push(() => {
+        btn.removeEventListener("click", onClick);
+        if (timer) clearTimeout(timer);
+        toolbar.remove();
+      });
+    }
+
+    return () => {
+      for (const cleanup of cleanups) {
+        cleanup();
+      }
+    };
+  }, [html]);
+
+  return (
+    <div
+      ref={containerRef}
+      className="prose-blog mt-8 pb-12 border-b border-slate-200/80 dark:border-[#4b4a48]/50"
+      dangerouslySetInnerHTML={{ __html: html }}
+    />
+  );
+}

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -13,6 +12,7 @@ import {
 import { getProjectBySlug, projects } from "@/lib/projects";
 import { getPublishedPosts } from "@/lib/blog";
 import ProjectGallery from "@/components/project-gallery";
+import ProjectPreview from "@/components/project-preview";
 import ProjectDetailsLayout from "@/components/project-details-layout";
 
 export function generateStaticParams() {
@@ -34,6 +34,16 @@ export async function generateMetadata({
   return {
     title: `${project.title} — Tushar Agrawal`,
     description: project.description,
+    openGraph: {
+      title: `${project.title} — Tushar Agrawal`,
+      description: project.description,
+      type: "article",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.title} — Tushar Agrawal`,
+      description: project.description,
+    },
   };
 }
 
@@ -144,18 +154,11 @@ export default async function ProjectPage({
           orientation={project.portraitImage ? "portrait" : "landscape"}
         />
       ) : (
-        <div className="mt-8 rounded-2xl border border-slate-200/90 dark:border-[#4b4a48]/60 bg-slate-100/75 dark:bg-[#1b1b1a] p-4 sm:p-8">
-          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-slate-200/90 dark:border-[#4b4a48]/70 bg-white shadow-sm">
-            <Image
-              src={project.image}
-              alt={project.imageAlt}
-              fill
-              priority
-              sizes="(max-width: 768px) 100vw, 832px"
-              className="object-cover object-top"
-            />
-          </div>
-        </div>
+        <ProjectPreview
+          src={project.image}
+          alt={project.imageAlt}
+          title={project.title}
+        />
       )}
 
       {/* Structured project write-up with full-width toggle */}

@@ -39,7 +39,6 @@ const Projects = () => {
               src={featuredProject.image}
               alt={featuredProject.imageAlt}
               fill
-              priority
               sizes="(max-width: 768px) 100vw, 832px"
               className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.015]"
             />
