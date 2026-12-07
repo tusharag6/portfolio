@@ -19,7 +19,7 @@ export default async function ProjectOpenGraphImage({
   if (!project) {
     return renderDarkOgImage({
       eyebrow: "PROJECT",
-      title: "Selected Work",
+      title: "Projects",
       subtitle: "Projects by Tushar Agrawal",
       metaLeft: "Bangalore, India",
       metaRight: "Tushar Agrawal",
@@ -35,7 +35,7 @@ export default async function ProjectOpenGraphImage({
     title: project.title,
     subtitle: project.tagline,
     tags: project.technologies,
-    metaLeft: "Selected Work",
+    metaLeft: "Projects",
     metaRight: "Tushar Agrawal",
   });
 }

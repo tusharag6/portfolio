@@ -35,7 +35,7 @@ export default function BlogIndexPage() {
         Back home
       </Link>
 
-      <header className="mt-8 pb-8 border-b border-slate-200/80 dark:border-[#4b4a48]/50">
+      <header className="mt-8 pb-4">
         <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-950 dark:text-[#f2efe8]">
           Blog
         </h1>

@@ -30,10 +30,10 @@ export default function NotFound() {
         </Link>
 
         <Link
-          href="/#work"
+          href="/#projects"
           className="group inline-flex items-center gap-1.5 rounded-full border border-slate-300 dark:border-[#4b4a48]/80 bg-white dark:bg-[#1b1b1a] hover:bg-slate-100/70 dark:hover:bg-[#262625] px-4 py-2.5 font-mono text-xs font-medium text-slate-700 dark:text-[#f2efe8] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#131313]"
         >
-          Selected work
+          Projects
           <ArrowRight
             className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5"
             aria-hidden="true"

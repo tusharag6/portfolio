@@ -3,8 +3,10 @@ import "./globals.css";
 import { Metadata } from "next";
 import Link from "next/link";
 import localFont from "next/font/local";
-import { JetBrains_Mono } from "next/font/google";
+import { JetBrains_Mono, Satisfy } from "next/font/google";
 import clsx from "clsx";
+import Footer from "@/components/footer";
+import MotionProvider from "@/components/motion-provider";
 import ThemeToggle from "@/components/theme-toggle";
 
 const SaansFont = localFont({
@@ -15,6 +17,13 @@ const SaansFont = localFont({
 const JetBrainsMonoFont = JetBrains_Mono({
   display: "swap",
   variable: "--font-monospace",
+  subsets: ["latin"],
+});
+
+const SatisfyFont = Satisfy({
+  weight: "400",
+  display: "swap",
+  variable: "--font-signature",
   subsets: ["latin"],
 });
 
@@ -62,6 +71,7 @@ export default function RootLayout({
         className={clsx(
           SaansFont.className,
           JetBrainsMonoFont.variable,
+          SatisfyFont.variable,
           "min-h-screen bg-slate-50 text-slate-950 dark:bg-[#131313] dark:text-[#f2efe8] dark:bg-[radial-gradient(ellipse_75%_40%_at_50%_-10%,rgba(239,211,149,0.08),transparent)] transition-colors duration-200"
         )}
       >
@@ -80,10 +90,10 @@ export default function RootLayout({
                 className="flex items-center gap-4 sm:gap-6 text-xs font-mono text-slate-500 dark:text-[#a4a4a4]"
               >
                 <Link
-                  href="/#work"
+                  href="/#projects"
                   className="hover:text-slate-950 dark:hover:text-[#f2efe8] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 dark:focus-visible:ring-offset-[#131313] rounded-sm"
                 >
-                  Work
+                  Projects
                 </Link>
                 <Link
                   href="/#background"
@@ -97,28 +107,14 @@ export default function RootLayout({
                 >
                   Blog
                 </Link>
-                <Link
-                  href="/#contact"
-                  className="hover:text-slate-950 dark:hover:text-[#f2efe8] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 dark:focus-visible:ring-offset-[#131313] rounded-sm"
-                >
-                  Contact
-                </Link>
               </nav>
               <ThemeToggle />
             </div>
           </header>
-          {children}
-          <footer className="border-t border-slate-200/80 dark:border-[#4b4a48]/55 py-8 mt-8 text-slate-500 dark:text-[#777674] font-mono text-xs tracking-tight flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
-            <p>&copy; {new Date().getFullYear()} / Tushar Agrawal</p>
-            <Link
-              href="https://github.com/tusharag6/portfolio"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="dark:text-[#a4a4a4] hover:text-slate-950 dark:hover:text-[#efd395] transition-colors inline-flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 dark:focus-visible:ring-offset-[#131313] rounded-sm"
-            >
-              View source <span aria-hidden="true">↗</span>
-            </Link>
-          </footer>
+          <MotionProvider>
+            {children}
+            <Footer />
+          </MotionProvider>
         </div>
       </body>
     </html>

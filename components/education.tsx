@@ -23,7 +23,7 @@ const Education = () => {
   return (
     <section
       id="background"
-      className="pb-14 border-b border-slate-200/80 dark:border-[#4b4a48]/55 mb-14 scroll-mt-10"
+      className="pb-14 mb-14 scroll-mt-10"
     >
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-10">
         <div>

@@ -78,7 +78,7 @@ export default function BlogArticleBody({
   return (
     <div
       ref={containerRef}
-      className="prose-blog mt-8 pb-12 border-b border-slate-200/80 dark:border-[#4b4a48]/50"
+      className="prose-blog mt-8 pb-8"
       dangerouslySetInnerHTML={{ __html: html }}
     />
   );

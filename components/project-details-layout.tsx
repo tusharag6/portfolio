@@ -16,7 +16,7 @@ export default function ProjectDetailsLayout({
   const [isFullWidth, setIsFullWidth] = useState(false);
 
   return (
-    <div className="mt-8 pb-12 border-b border-slate-200/80 dark:border-[#4b4a48]/55">
+    <div className="mt-8 pb-4">
       <div className="hidden md:flex justify-end mb-4">
         <button
           type="button"
@@ -40,7 +40,7 @@ export default function ProjectDetailsLayout({
 
       {isFullWidth ? (
         <div className="space-y-8">
-          <aside className="pb-8 border-b border-slate-200/80 dark:border-[#4b4a48]/55 grid grid-cols-1 md:grid-cols-3 gap-8">
+          <aside className="pb-6 grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className={articleSection ? "md:col-span-2" : "md:col-span-3"}>
               {stackSection}
             </div>

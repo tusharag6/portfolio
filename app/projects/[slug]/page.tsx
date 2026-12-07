@@ -79,14 +79,14 @@ export default async function ProjectPage({
   return (
     <main className="pt-4 pb-12">
       <Link
-        href="/#work"
+        href="/#projects"
         className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-500 dark:text-[#a4a4a4] hover:text-slate-950 dark:hover:text-[#efd395] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 dark:focus-visible:ring-offset-[#131313] rounded-sm"
       >
         <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-        Back to work
+        Back to projects
       </Link>
 
-      <header className="mt-8 pb-8 border-b border-slate-200/80 dark:border-[#4b4a48]/55">
+      <header className="mt-8">
         <div className="flex flex-wrap items-center gap-2.5">
           <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-950 dark:text-[#f2efe8]">
             {project.title}

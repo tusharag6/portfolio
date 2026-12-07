@@ -159,7 +159,7 @@
 }
 
 .prose-blog hr {
-  @apply border-slate-200/80 dark:border-[#4b4a48]/55 my-8;
+  @apply border-0 border-t border-slate-200/90 dark:border-[#4b4a48]/55 my-8;
 }
 
 .prose-blog img {

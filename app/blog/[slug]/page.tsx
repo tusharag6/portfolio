@@ -80,7 +80,7 @@ export default async function BlogPostPage({
           }
         >
           <article id="blog-article" className="min-w-0">
-            <header className="pb-8 border-b border-slate-200/80 dark:border-[#4b4a48]/50">
+            <header className="pb-6">
               <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-500 dark:text-[#777674]">
                 <time dateTime={post.date}>{formatPostDate(post.date)}</time>
                 <span aria-hidden="true">·</span>

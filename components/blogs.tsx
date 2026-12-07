@@ -12,7 +12,7 @@ const Blogs = ({ posts = [] }: { posts?: BlogPostMeta[] }) => {
   return (
     <section
       id="blog"
-      className="pb-14 border-b border-slate-200/80 dark:border-[#4b4a48]/55 mb-14 scroll-mt-10"
+      className="pb-14 mb-14 scroll-mt-10"
     >
       <motion.div
         initial={{ opacity: 0, y: 10 }}

@@ -42,12 +42,12 @@ export default function BlogArchiveList({
   }
 
   return (
-    <div className="mt-6 max-w-3xl">
+    <div className="mt-6">
       {tags.length > 0 && (
         <div
           role="group"
           aria-label="Filter posts by tag"
-          className="flex flex-wrap gap-2 pb-6 border-b border-slate-200/80 dark:border-[#4b4a48]/50"
+          className="flex flex-wrap gap-2 pb-4"
         >
           <button
             type="button"
@@ -82,7 +82,7 @@ export default function BlogArchiveList({
         </div>
       )}
 
-      <ul className="divide-y divide-slate-200/80 dark:divide-[#4b4a48]/50">
+      <ul className="max-w-3xl divide-y divide-slate-200/80 dark:divide-[#4b4a48]/50">
         {filteredPosts.map((post) => (
           <li key={post.slug} className="py-6">
             <Link
