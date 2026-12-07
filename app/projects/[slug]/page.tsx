@@ -11,6 +11,7 @@ import {
   Lock,
 } from "lucide-react";
 import { getProjectBySlug, projects } from "@/lib/projects";
+import { getPublishedPosts } from "@/lib/blog";
 import ProjectGallery from "@/components/project-gallery";
 import ProjectDetailsLayout from "@/components/project-details-layout";
 
@@ -52,6 +53,18 @@ export default async function ProjectPage({
   const prevProject = projectIndex > 0 ? projects[projectIndex - 1] : null;
   const nextProject =
     projectIndex < projects.length - 1 ? projects[projectIndex + 1] : null;
+
+  const publishedPost = getPublishedPosts().find(
+    (post) => post.project === project.slug
+  );
+  const activeArticle = publishedPost
+    ? {
+        title: publishedPost.title,
+        summary: publishedPost.summary,
+        href: `/blog/${publishedPost.slug}`,
+        status: "published" as const,
+      }
+    : project.article;
 
   return (
     <main className="pt-4 pb-12">
@@ -249,19 +262,19 @@ export default async function ProjectPage({
           </section>
         }
         articleSection={
-          project.article ? (
+          activeArticle ? (
             <section>
               <h2 className="font-mono text-xs uppercase tracking-wider text-slate-500">
                 Write-up
               </h2>
               <Link
-                href={project.article.href}
+                href={activeArticle.href}
                 className="group mt-3 block rounded-xl border border-slate-200 bg-white p-4 hover:border-slate-300 hover:shadow-xs transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 focus-visible:ring-offset-2"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-500">
                     <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
-                    {project.article.status === "planned"
+                    {activeArticle.status === "planned"
                       ? "Planned article"
                       : "Article"}
                   </span>
@@ -271,10 +284,10 @@ export default async function ProjectPage({
                   />
                 </div>
                 <h3 className="mt-2 text-sm font-medium text-slate-950 leading-snug">
-                  {project.article.title}
+                  {activeArticle.title}
                 </h3>
                 <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
-                  {project.article.summary}
+                  {activeArticle.summary}
                 </p>
               </Link>
             </section>
