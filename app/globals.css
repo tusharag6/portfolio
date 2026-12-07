@@ -114,7 +114,10 @@
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    scroll-behavior: smooth;
+  }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-slate-50 text-slate-950 antialiased selection:bg-slate-900 selection:text-slate-50;
   }
 }

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <rect width="640" height="400" fill="#fffefa"/>
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.2" fill="#dedbd4"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="400" fill="url(#dots)"/>
+
+  <!-- Floating top toolbar -->
+  <g transform="translate(178, 22)">
+    <rect width="284" height="36" rx="10" fill="#fffefa" stroke="#dedbd4" stroke-width="1.5"/>
+    <rect x="8" y="6" width="28" height="24" rx="6" fill="#e6dff8"/>
+    <path d="M18 12l8 6-3.4.9 1.9 3.6-1.8.9-1.9-3.6-2.8 2.4V12z" fill="#453268"/>
+    <rect x="46" y="10" width="16" height="16" rx="3" stroke="#44404a" stroke-width="1.6"/>
+    <circle cx="84" cy="18" r="8" stroke="#44404a" stroke-width="1.6"/>
+    <path d="M114 10l8 8-8 8-8-8 8-8z" stroke="#44404a" stroke-width="1.6"/>
+    <path d="M138 23c3-6 7-10 12-10" stroke="#44404a" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="164" y1="9" x2="164" y2="27" stroke="#dedbd4" stroke-width="1.2"/>
+    <text x="176" y="22" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#514169" font-weight="600">Saved</text>
+    <circle cx="232" cy="18" r="9" fill="#d6ebff" stroke="#fffefa" stroke-width="1.5"/>
+    <circle cx="246" cy="18" r="9" fill="#e5daf8" stroke="#fffefa" stroke-width="1.5"/>
+    <circle cx="260" cy="18" r="9" fill="#d9efdf" stroke="#fffefa" stroke-width="1.5"/>
+  </g>
+
+  <!-- Connector arrow 1 (Rectangle -> Ellipse) -->
+  <path d="M236 168 C272 168, 282 146, 314 146" stroke="#44404a" stroke-width="2" stroke-linecap="round"/>
+  <path d="M306 140l10 6-10 6" stroke="#44404a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Connector arrow 2 (Ellipse -> Sticky Note) -->
+  <path d="M398 192 C398 228, 376 244, 344 256" stroke="#44404a" stroke-width="2" stroke-linecap="round"/>
+  <path d="M353 260l-11-3 7-9" stroke="#44404a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Shape 1: Rectangle / Service -->
+  <g transform="translate(88, 128)">
+    <rect x="2" y="2" width="146" height="78" rx="6" fill="#d6ebff" stroke="#44404a" stroke-width="2"/>
+    <rect x="-3" y="-3" width="8" height="8" rx="1.5" fill="#fffefa" stroke="#514169" stroke-width="1.5"/>
+    <rect x="145" y="-3" width="8" height="8" rx="1.5" fill="#fffefa" stroke="#514169" stroke-width="1.5"/>
+    <rect x="-3" y="77" width="8" height="8" rx="1.5" fill="#fffefa" stroke="#514169" stroke-width="1.5"/>
+    <rect x="145" y="77" width="8" height="8" rx="1.5" fill="#fffefa" stroke="#514169" stroke-width="1.5"/>
+    <text x="75" y="45" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#2c2832">API Gateway</text>
+  </g>
+
+  <!-- Shape 2: Ellipse / Cache -->
+  <g transform="translate(320, 102)">
+    <ellipse cx="78" cy="44" rx="78" ry="44" fill="#d9efdf" stroke="#44404a" stroke-width="2"/>
+    <text x="78" y="49" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#2c2832">Yjs Room</text>
+  </g>
+
+  <!-- Shape 3: Sticky Note -->
+  <g transform="translate(196, 240)">
+    <rect width="140" height="86" rx="4" fill="#fff1b3" stroke="#44404a" stroke-width="1.8"/>
+    <text x="16" y="30" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#2c2832">Sync notes</text>
+    <line x1="16" y1="45" x2="112" y2="45" stroke="#44404a" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+    <line x1="16" y1="59" x2="92" y2="59" stroke="#44404a" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Freehand pen sketch -->
+  <path d="M444 268 C462 246, 488 286, 514 252 C530 232, 548 256, 560 238" stroke="#514169" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+
+  <!-- Live Collaborator Cursor 1 -->
+  <g transform="translate(460, 178)">
+    <path d="M0 0l13 8-5.5 1.7-2.7 5.3L0 0z" fill="#514169" stroke="#fffefa" stroke-width="1.2"/>
+    <rect x="12" y="12" width="54" height="20" rx="10" fill="#514169"/>
+    <text x="39" y="25" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#ffffff">Tushar</text>
+  </g>
+
+  <!-- Live Collaborator Cursor 2 -->
+  <g transform="translate(124, 242)">
+    <path d="M0 0l13 8-5.5 1.7-2.7 5.3L0 0z" fill="#0f766e" stroke="#fffefa" stroke-width="1.2"/>
+    <rect x="12" y="12" width="46" height="20" rx="10" fill="#0f766e"/>
+    <text x="35" y="25" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#ffffff">Guest</text>
+  </g>
+</svg>

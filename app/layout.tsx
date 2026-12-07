@@ -19,8 +19,9 @@ const JetBrainsMonoFont = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Tushar Agrawal - Web Developer",
-  description: "Tushar Agrawal is a web developer based in India.",
+  title: "Tushar Agrawal — Full-Stack Developer",
+  description:
+    "Full-stack developer based in India building web and mobile software.",
 };
 
 export default function RootLayout({
@@ -34,41 +35,61 @@ export default function RootLayout({
         className={clsx(
           SaansFont.className,
           JetBrainsMonoFont.variable,
-          "bg-slate-50"
+          "bg-slate-50 text-slate-950"
         )}
       >
-        <div className="max-w-2xl lg:max-w-xl mx-auto">
-          <header className="pt-8 md:pt-16 pb-8 px-6 md:px-0 flex justify-between">
-            <Link href="/">
-              <h1 className="text-base font-mono font-semibold text-slate-950">
-                ta
-              </h1>
+        <div className="max-w-4xl mx-auto px-6 sm:px-10">
+          <header className="pt-8 md:pt-14 pb-8 flex items-center justify-between">
+            <Link
+              href="/"
+              aria-label="Tushar Agrawal — Home"
+              className="text-base font-mono font-semibold tracking-tight text-slate-950 hover:text-slate-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 focus-visible:ring-offset-4 rounded-sm"
+            >
+              ta
             </Link>
-            {/* <nav className="flex gap-6">
-              <Link
-                href="/blogs"
-                className="text-slate-950 text-sm tracking-tighter font-mono font-semibold"
+            <nav
+              aria-label="Primary"
+              className="flex items-center gap-6 text-xs font-mono text-slate-500"
+            >
+              <a
+                href="#work"
+                className="hover:text-slate-950 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 focus-visible:ring-offset-4 rounded-sm"
               >
-                Blogs
-              </Link>
-              <Link
-                href="/snippets"
-                className="text-slate-950 text-sm tracking-tighter font-mono font-semibold"
+                Work
+              </a>
+              <a
+                href="#background"
+                className="hover:text-slate-950 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 focus-visible:ring-offset-4 rounded-sm"
               >
-                Snippets
-              </Link>
-            </nav> */}
+                Background
+              </a>
+              <a
+                href="#blog"
+                className="hover:text-slate-950 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 focus-visible:ring-offset-4 rounded-sm"
+              >
+                Blog
+              </a>
+              <a
+                href="#contact"
+                className="hover:text-slate-950 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 focus-visible:ring-offset-4 rounded-sm"
+              >
+                Contact
+              </a>
+            </nav>
           </header>
           {children}
-          <footer className="px-6 md:px-0 border-t border-slate-200 py-8 mt-8 text-slate-700 font-mono text-xs tracking-tight flex justify-between">
+          <footer className="border-t border-slate-200/80 py-8 mt-8 text-slate-500 font-mono text-xs tracking-tight flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
             <p>
-              &copy; {new Date().getFullYear()} {"/"} Tushar Agrawal
+              &copy; {new Date().getFullYear()} / Tushar Agrawal
             </p>
-            <p>
-              <Link href="https://github.com/tusharag6/portfolio">
-                View Source
-              </Link>
-            </p>
+            <Link
+              href="https://github.com/tusharag6/portfolio"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-slate-950 transition-colors inline-flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 focus-visible:ring-offset-4 rounded-sm"
+            >
+              View source <span aria-hidden="true">↗</span>
+            </Link>
           </footer>
         </div>
       </body>
