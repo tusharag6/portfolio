@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { getProjectBySlug, projects } from "@/lib/projects";
 import ProjectGallery from "@/components/project-gallery";
+import ProjectDetailsLayout from "@/components/project-details-layout";
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
@@ -144,92 +145,93 @@ export default async function ProjectPage({
         </div>
       )}
 
-      {/* Structured project write-up */}
-      <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-8 pb-12 border-b border-slate-200/80">
-        <div className="md:col-span-2 space-y-8">
-          <section>
-            <h2 className="font-mono text-xs uppercase tracking-wider text-slate-500">
-              Background & problem
-            </h2>
-            <p className="mt-2.5 text-base text-slate-700 leading-relaxed">
-              {project.context}
-            </p>
-          </section>
-
-          <section>
-            <h2 className="font-mono text-xs uppercase tracking-wider text-slate-500">
-              How it works
-            </h2>
-            <p className="mt-2.5 text-base text-slate-700 leading-relaxed">
-              {project.overview}
-            </p>
-          </section>
-
-          <section>
-            <h2 className="font-mono text-xs uppercase tracking-wider text-slate-500">
-              Key implementation
-            </h2>
-            <ul className="mt-3 space-y-2.5">
-              {project.highlights.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-start gap-2.5 text-sm sm:text-base text-slate-700 leading-relaxed"
-                >
-                  <span
-                    className="mt-2.5 h-1.5 w-1.5 rounded-full bg-slate-400 shrink-0"
-                    aria-hidden="true"
-                  />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          {project.papers && project.papers.length > 0 && (
+      {/* Structured project write-up with full-width toggle */}
+      <ProjectDetailsLayout
+        mainContent={
+          <>
             <section>
               <h2 className="font-mono text-xs uppercase tracking-wider text-slate-500">
-                Research papers implemented
+                Background & problem
               </h2>
-              <div className="mt-3 space-y-3">
-                {project.papers.map((paper) => (
-                  <Link
-                    key={paper.url}
-                    href={paper.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group block rounded-xl border border-slate-200 bg-white p-4 hover:border-slate-300 hover:shadow-xs transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 focus-visible:ring-offset-2"
+              <p className="mt-2.5 text-base text-slate-700 leading-relaxed">
+                {project.context}
+              </p>
+            </section>
+
+            <section>
+              <h2 className="font-mono text-xs uppercase tracking-wider text-slate-500">
+                How it works
+              </h2>
+              <p className="mt-2.5 text-base text-slate-700 leading-relaxed">
+                {project.overview}
+              </p>
+            </section>
+
+            <section>
+              <h2 className="font-mono text-xs uppercase tracking-wider text-slate-500">
+                Key implementation
+              </h2>
+              <ul className="mt-3 space-y-2.5">
+                {project.highlights.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 text-sm sm:text-base text-slate-700 leading-relaxed"
                   >
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-start gap-2.5">
-                        <FileText
-                          className="w-4 h-4 text-slate-400 mt-0.5 shrink-0"
+                    <span
+                      className="mt-2.5 h-1.5 w-1.5 rounded-full bg-slate-400 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            {project.papers && project.papers.length > 0 && (
+              <section>
+                <h2 className="font-mono text-xs uppercase tracking-wider text-slate-500">
+                  Research papers implemented
+                </h2>
+                <div className="mt-3 space-y-3">
+                  {project.papers.map((paper) => (
+                    <Link
+                      key={paper.url}
+                      href={paper.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group block rounded-xl border border-slate-200 bg-white p-4 hover:border-slate-300 hover:shadow-xs transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 focus-visible:ring-offset-2"
+                    >
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex items-start gap-2.5">
+                          <FileText
+                            className="w-4 h-4 text-slate-400 mt-0.5 shrink-0"
+                            aria-hidden="true"
+                          />
+                          <div>
+                            <h3 className="text-sm sm:text-base font-medium text-slate-950 group-hover:text-slate-700">
+                              {paper.title}
+                            </h3>
+                            <p className="mt-0.5 font-mono text-[11px] text-slate-500">
+                              {paper.authors} · {paper.venue}
+                            </p>
+                          </div>
+                        </div>
+                        <ArrowUpRight
+                          className="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200 group-hover:text-slate-950 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                           aria-hidden="true"
                         />
-                        <div>
-                          <h3 className="text-sm sm:text-base font-medium text-slate-950 group-hover:text-slate-700">
-                            {paper.title}
-                          </h3>
-                          <p className="mt-0.5 font-mono text-[11px] text-slate-500">
-                            {paper.authors} · {paper.venue}
-                          </p>
-                        </div>
                       </div>
-                      <ArrowUpRight
-                        className="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200 group-hover:text-slate-950 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                        aria-hidden="true"
-                      />
-                    </div>
-                    <p className="mt-2.5 text-sm text-slate-600 leading-relaxed pl-6.5">
-                      {paper.role}
-                    </p>
-                  </Link>
-                ))}
-              </div>
-            </section>
-          )}
-        </div>
-
-        <aside className="space-y-8">
+                      <p className="mt-2.5 text-sm text-slate-600 leading-relaxed pl-6.5">
+                        {paper.role}
+                      </p>
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            )}
+          </>
+        }
+        stackSection={
           <section>
             <h2 className="font-mono text-xs uppercase tracking-wider text-slate-500">
               Stack
@@ -245,8 +247,9 @@ export default async function ProjectPage({
               ))}
             </div>
           </section>
-
-          {project.article && (
+        }
+        articleSection={
+          project.article ? (
             <section>
               <h2 className="font-mono text-xs uppercase tracking-wider text-slate-500">
                 Write-up
@@ -275,9 +278,9 @@ export default async function ProjectPage({
                 </p>
               </Link>
             </section>
-          )}
-        </aside>
-      </div>
+          ) : undefined
+        }
+      />
 
       {/* Sibling navigation */}
       <nav
