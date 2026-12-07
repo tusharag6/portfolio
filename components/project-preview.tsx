@@ -30,7 +30,7 @@ export default function ProjectPreview({
             src={src}
             alt={alt}
             fill
-            priority
+            preload
             sizes="(max-width: 768px) 100vw, 832px"
             className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.015]"
           />

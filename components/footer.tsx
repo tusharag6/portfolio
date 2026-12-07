@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import React, { useEffect, useId, useRef, useState } from "react";
+import React, { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowUp, Check, Mail } from "lucide-react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import SocialIcon from "@/components/social-icons";
@@ -47,6 +47,27 @@ function formatIstTime(date: Date): string {
     minute: "2-digit",
     hour12: true,
   }).format(date);
+}
+
+let cachedIstMinute = -1;
+let cachedIstTime = "";
+
+function getIstTimeSnapshot(): string {
+  const minute = Math.floor(Date.now() / 60_000);
+  if (minute !== cachedIstMinute) {
+    cachedIstMinute = minute;
+    cachedIstTime = formatIstTime(new Date(minute * 60_000));
+  }
+  return cachedIstTime;
+}
+
+function getIstTimeServerSnapshot(): string | null {
+  return null;
+}
+
+function subscribeIstClock(onStoreChange: () => void) {
+  const clock = setInterval(onStoreChange, 30_000);
+  return () => clearInterval(clock);
 }
 
 /** Handwritten Satisfy signature revealed sequentially from T to r via stroke masking. */
@@ -133,19 +154,17 @@ function AnimatedSignature({ active }: { active: boolean }) {
 /** Site-wide editorial footer with animated signature break line, social links, copy email, IST clock, and back-to-top action. */
 export default function Footer() {
   const [copied, setCopied] = useState(false);
-  const [istTime, setIstTime] = useState<string | null>(null);
+  const istTime = useSyncExternalStore(
+    subscribeIstClock,
+    getIstTimeSnapshot,
+    getIstTimeServerSnapshot
+  );
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const breakRef = useRef<HTMLDivElement>(null);
   const isBreakInView = useInView(breakRef, { once: true, amount: 0.25 });
 
   useEffect(() => {
-    setIstTime(formatIstTime(new Date()));
-    const clock = setInterval(() => {
-      setIstTime(formatIstTime(new Date()));
-    }, 30_000);
-
     return () => {
-      clearInterval(clock);
       if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
     };
   }, []);

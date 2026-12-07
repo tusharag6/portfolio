@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useSyncExternalStore } from "react";
 import { Monitor, Moon, Sun } from "lucide-react";
 import { motion } from "motion/react";
 import { SPRING_PILL } from "@/lib/motion";
@@ -7,6 +7,29 @@ import { SPRING_PILL } from "@/lib/motion";
 type ThemeMode = "light" | "system" | "dark";
 
 const STORAGE_KEY = "theme";
+const themeListeners = new Set<() => void>();
+
+function notifyThemeChange() {
+  for (const listener of themeListeners) {
+    listener();
+  }
+}
+
+function readStoredTheme(): ThemeMode {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved === "light" || saved === "dark" || saved === "system") {
+      return saved;
+    }
+  } catch {
+    // Ignore storage access errors in restricted environments.
+  }
+  return "system";
+}
+
+function getThemeServerSnapshot(): ThemeMode | null {
+  return null;
+}
 
 function applyTheme(mode: ThemeMode) {
   const root = document.documentElement;
@@ -18,39 +41,57 @@ function applyTheme(mode: ThemeMode) {
   root.style.colorScheme = isDark ? "dark" : "light";
 }
 
+function subscribeTheme(onStoreChange: () => void) {
+  themeListeners.add(onStoreChange);
+
+  const handleStorage = (event: StorageEvent) => {
+    if (event.key === null || event.key === STORAGE_KEY) {
+      applyTheme(readStoredTheme());
+      onStoreChange();
+    }
+  };
+
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
+  const handleSystemChange = () => {
+    if (readStoredTheme() === "system") {
+      applyTheme("system");
+    }
+  };
+
+  window.addEventListener("storage", handleStorage);
+  media.addEventListener("change", handleSystemChange);
+  return () => {
+    themeListeners.delete(onStoreChange);
+    window.removeEventListener("storage", handleStorage);
+    media.removeEventListener("change", handleSystemChange);
+  };
+}
+
 export default function ThemeToggle() {
-  const [mode, setMode] = useState<ThemeMode>("system");
-  const [mounted, setMounted] = useState(false);
+  const mode = useSyncExternalStore(
+    subscribeTheme,
+    readStoredTheme,
+    getThemeServerSnapshot
+  );
 
   useEffect(() => {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    const initial: ThemeMode =
-      saved === "light" || saved === "dark" || saved === "system"
-        ? saved
-        : "system";
-    setMode(initial);
-    applyTheme(initial);
-    setMounted(true);
-
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
-    const handleSystemChange = () => {
-      const current = localStorage.getItem(STORAGE_KEY);
-      if (!current || current === "system") {
-        applyTheme("system");
-      }
-    };
-    media.addEventListener("change", handleSystemChange);
-    return () => media.removeEventListener("change", handleSystemChange);
-  }, []);
+    if (mode !== null) {
+      applyTheme(mode);
+    }
+  }, [mode]);
 
   const selectTheme = (next: ThemeMode) => {
-    setMode(next);
-    if (next === "system") {
-      localStorage.removeItem(STORAGE_KEY);
-    } else {
-      localStorage.setItem(STORAGE_KEY, next);
+    try {
+      if (next === "system") {
+        localStorage.removeItem(STORAGE_KEY);
+      } else {
+        localStorage.setItem(STORAGE_KEY, next);
+      }
+    } catch {
+      // Ignore storage access errors in restricted environments.
     }
     applyTheme(next);
+    notifyThemeChange();
   };
 
   const options: { value: ThemeMode; label: string; icon: React.ReactNode }[] =
@@ -79,7 +120,7 @@ export default function ThemeToggle() {
       className="inline-flex items-center rounded-full border border-slate-200/90 bg-slate-100/80 p-0.5 dark:border-[#4b4a48]/70 dark:bg-[#1b1b1a]"
     >
       {options.map((option) => {
-        const isActive = mounted && mode === option.value;
+        const isActive = mode === option.value;
         return (
           <button
             key={option.value}

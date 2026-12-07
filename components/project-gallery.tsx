@@ -104,7 +104,7 @@ export default function ProjectGallery({
                   src={screen.src}
                   alt={screen.alt}
                   fill
-                  priority={index < 2}
+                  preload={index < 2}
                   sizes={
                     orientation === "portrait"
                       ? "(max-width: 640px) 205px, 230px"

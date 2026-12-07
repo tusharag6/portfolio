@@ -52,7 +52,7 @@ export default function Hero() {
             src="/dp.jpg"
             width={80}
             height={80}
-            priority
+            preload
             alt="Portrait of Tushar Agrawal"
             className="rounded-2xl shrink-0 ring-1 ring-slate-200/80 dark:ring-[#4b4a48]/80 shadow-xs object-cover"
           />
