@@ -42,7 +42,7 @@ export default function Home() {
                 Hello, I’m Tushar.
               </h1>
               <p className="mt-2 text-slate-500 font-normal text-xl sm:text-2xl tracking-tight">
-                Full-stack developer based in India.
+                Software Engineer based in Bangalore, India.
               </p>
             </div>
             <Image
@@ -62,15 +62,15 @@ export default function Home() {
           </p>
 
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3 mt-8">
-            <Link
-              href="https://drive.google.com/file/d/1LABiokBqAsYCwjSuvyg5-W7ETozxSHQj/view?usp=sharing"
+            <a
+              href="/resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 bg-slate-950 hover:bg-slate-800 font-mono text-xs font-medium rounded-full px-5 py-2.5 text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 focus-visible:ring-offset-2"
             >
               View résumé
               <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-            </Link>
+            </a>
 
             <a
               href="#contact"

@@ -1,8 +1,10 @@
 "use client";
 import Link from "next/link";
-import React from "react";
-import { ArrowUpRight } from "lucide-react";
+import React, { useState } from "react";
+import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
 import { motion } from "motion/react";
+
+const EMAIL = "tushar.code.inbox@gmail.com";
 
 const contactLinks = [
   {
@@ -23,6 +25,18 @@ const contactLinks = [
 ];
 
 const Contact = () => {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Fallback: mailto link remains directly clickable.
+    }
+  };
+
   return (
     <section id="contact" className="pb-12 scroll-mt-10">
       <motion.div
@@ -40,11 +54,40 @@ const Contact = () => {
 
         <div className="md:col-span-2">
           <p className="text-base text-slate-600 leading-relaxed max-w-xl">
-            Want to collaborate, discuss a project, or just say hello? You can
-            reach me through any of the links below, or check out my résumé.
+            Want to collaborate, discuss a project, or just say hello? Email me
+            directly or reach out on any of the profiles below.
           </p>
 
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-5 flex flex-wrap items-center gap-2.5">
+            <a
+              href={`mailto:${EMAIL}`}
+              className="inline-flex items-center gap-2 rounded-full bg-slate-950 hover:bg-slate-800 px-4 py-2 font-mono text-xs font-medium text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 focus-visible:ring-offset-2"
+            >
+              <Mail className="w-3.5 h-3.5" aria-hidden="true" />
+              {EMAIL}
+            </a>
+
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              aria-label="Copy email address"
+              className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white hover:bg-slate-100/70 px-3.5 py-2 font-mono text-xs font-medium text-slate-700 hover:text-slate-950 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 focus-visible:ring-offset-2"
+            >
+              {copied ? (
+                <>
+                  <Check className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
+                  <span>Copied</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Copy email</span>
+                </>
+              )}
+            </button>
+          </div>
+
+          <div className="mt-4 flex flex-wrap gap-3">
             {contactLinks.map((item) => (
               <Link
                 key={item.name}

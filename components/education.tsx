@@ -6,8 +6,8 @@ const backgroundItems = [
   {
     id: 1,
     period: "Aug 2025 — Present",
-    title: "Capgemini",
-    detail: "Currently working here",
+    title: "Capgemini Technology Services India",
+    detail: "Software Engineer · Bangalore",
     category: "Experience",
   },
   {
@@ -31,8 +31,8 @@ const Education = () => {
             Background
           </h2>
           <p className="mt-2 text-sm text-slate-500 leading-relaxed max-w-xs">
-            Currently at Capgemini; computer engineering graduate building
-            full-stack web and mobile apps.
+            Software Engineer at Capgemini in Bangalore; computer engineering
+            graduate building full-stack web and mobile apps.
           </p>
         </div>
 

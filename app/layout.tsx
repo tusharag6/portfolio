@@ -19,9 +19,21 @@ const JetBrainsMonoFont = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Tushar Agrawal — Full-Stack Developer",
+  title: "Tushar Agrawal — Software Engineer & Full-Stack Developer",
   description:
-    "Full-stack developer based in India building web and mobile software.",
+    "Software Engineer at Capgemini in Bangalore building full-stack web and mobile applications.",
+  openGraph: {
+    title: "Tushar Agrawal — Software Engineer & Full-Stack Developer",
+    description:
+      "Software Engineer at Capgemini in Bangalore building full-stack web and mobile applications.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Tushar Agrawal — Software Engineer & Full-Stack Developer",
+    description:
+      "Software Engineer at Capgemini in Bangalore building full-stack web and mobile applications.",
+  },
 };
 
 export default function RootLayout({
@@ -51,37 +63,35 @@ export default function RootLayout({
               aria-label="Primary"
               className="flex items-center gap-6 text-xs font-mono text-slate-500"
             >
-              <a
-                href="#work"
+              <Link
+                href="/#work"
                 className="hover:text-slate-950 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 focus-visible:ring-offset-4 rounded-sm"
               >
                 Work
-              </a>
-              <a
-                href="#background"
+              </Link>
+              <Link
+                href="/#background"
                 className="hover:text-slate-950 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 focus-visible:ring-offset-4 rounded-sm"
               >
                 Background
-              </a>
-              <a
-                href="#blog"
+              </Link>
+              <Link
+                href="/#blog"
                 className="hover:text-slate-950 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 focus-visible:ring-offset-4 rounded-sm"
               >
                 Blog
-              </a>
-              <a
-                href="#contact"
+              </Link>
+              <Link
+                href="/#contact"
                 className="hover:text-slate-950 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 focus-visible:ring-offset-4 rounded-sm"
               >
                 Contact
-              </a>
+              </Link>
             </nav>
           </header>
           {children}
           <footer className="border-t border-slate-200/80 py-8 mt-8 text-slate-500 font-mono text-xs tracking-tight flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
-            <p>
-              &copy; {new Date().getFullYear()} / Tushar Agrawal
-            </p>
+            <p>&copy; {new Date().getFullYear()} / Tushar Agrawal</p>
             <Link
               href="https://github.com/tusharag6/portfolio"
               target="_blank"
