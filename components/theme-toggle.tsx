@@ -1,6 +1,8 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { Monitor, Moon, Sun } from "lucide-react";
+import { motion } from "motion/react";
+import { SPRING_PILL } from "@/lib/motion";
 
 type ThemeMode = "light" | "system" | "dark";
 
@@ -86,13 +88,23 @@ export default function ThemeToggle() {
             aria-label={option.label}
             aria-pressed={isActive}
             title={option.label}
-            className={`inline-flex h-6 w-6 items-center justify-center rounded-full transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] ${
+            className={`relative inline-flex h-6 w-6 items-center justify-center rounded-full transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] ${
               isActive
-                ? "bg-white text-slate-950 shadow-2xs dark:bg-[#262625] dark:text-[#efd395] dark:shadow-[inset_0_1px_0_rgba(239,211,149,0.12)]"
+                ? "text-slate-950 dark:text-[#efd395]"
                 : "text-slate-500 hover:text-slate-900 dark:text-[#777674] dark:hover:text-[#f2efe8]"
             }`}
           >
-            {option.icon}
+            {isActive && (
+              <motion.span
+                layoutId="theme-toggle-pill"
+                transition={SPRING_PILL}
+                aria-hidden="true"
+                className="absolute inset-0 rounded-full bg-white shadow-2xs dark:bg-[#262625] dark:shadow-[inset_0_1px_0_rgba(239,211,149,0.12)]"
+              />
+            )}
+            <span className="relative z-10 inline-flex items-center justify-center">
+              {option.icon}
+            </span>
           </button>
         );
       })}

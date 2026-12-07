@@ -3,17 +3,21 @@ import React from "react";
 import { BookOpen, Headphones } from "lucide-react";
 import { motion } from "motion/react";
 import { books, tracks } from "@/lib/currently";
+import {
+  SECTION_REVEAL,
+  STAGGER_ITEM,
+  VIEWPORT_ONCE,
+  makeStaggerContainer,
+} from "@/lib/motion";
+
+const bookListVariants = makeStaggerContainer(0.04, 0.05);
+const trackListVariants = makeStaggerContainer(0.05, 0.08);
 
 /** Home section showcasing current books and tracks in a balanced 2-column layout. */
 export default function Currently() {
   return (
     <section id="currently" className="pb-6 scroll-mt-10">
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.35, ease: "easeOut" }}
-        viewport={{ once: true, margin: "-30px" }}
-      >
+      <motion.div {...SECTION_REVEAL}>
         <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 mb-8">
           <div>
             <h2 className="font-semibold text-2xl tracking-tight text-slate-950 dark:text-[#f2efe8]">
@@ -35,10 +39,17 @@ export default function Currently() {
               <span>Reading</span>
             </h3>
 
-            <ul className="divide-y divide-slate-200/80 dark:divide-[#4b4a48]/55">
+            <motion.ul
+              variants={bookListVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={VIEWPORT_ONCE}
+              className="divide-y divide-slate-200/80 dark:divide-[#4b4a48]/55"
+            >
               {books.map((book) => (
-                <li
+                <motion.li
                   key={book.title}
+                  variants={STAGGER_ITEM}
                   className="py-3.5 first:pt-0 last:pb-0 flex items-baseline justify-between gap-4"
                 >
                   <div className="min-w-0">
@@ -61,9 +72,9 @@ export default function Currently() {
                   >
                     {book.status === "reading" ? "Reading" : "Read"}
                   </span>
-                </li>
+                </motion.li>
               ))}
-            </ul>
+            </motion.ul>
           </div>
 
           <div>
@@ -72,10 +83,17 @@ export default function Currently() {
               <span>Listening</span>
             </h3>
 
-            <ul className="divide-y divide-slate-200/80 dark:divide-[#4b4a48]/55">
+            <motion.ul
+              variants={trackListVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={VIEWPORT_ONCE}
+              className="divide-y divide-slate-200/80 dark:divide-[#4b4a48]/55"
+            >
               {tracks.map((track, index) => (
-                <li
+                <motion.li
                   key={track.title}
+                  variants={STAGGER_ITEM}
                   className="py-3.5 first:pt-0 last:pb-0 flex items-baseline gap-4"
                 >
                   <span className="font-mono text-xs text-slate-400 dark:text-[#777674] tabular-nums shrink-0">
@@ -89,9 +107,9 @@ export default function Currently() {
                       {track.artist}
                     </p>
                   </div>
-                </li>
+                </motion.li>
               ))}
-            </ul>
+            </motion.ul>
           </div>
         </div>
       </motion.div>

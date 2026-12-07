@@ -1,13 +1,12 @@
 import "./globals.css";
 
 import { Metadata } from "next";
-import Link from "next/link";
 import localFont from "next/font/local";
 import { JetBrains_Mono, Satisfy } from "next/font/google";
 import clsx from "clsx";
 import Footer from "@/components/footer";
 import MotionProvider from "@/components/motion-provider";
-import ThemeToggle from "@/components/theme-toggle";
+import SiteHeader from "@/components/site-header";
 
 const SaansFont = localFont({
   src: "./saans-font.woff2",
@@ -76,42 +75,8 @@ export default function RootLayout({
         )}
       >
         <div className="max-w-4xl mx-auto px-6 sm:px-10">
-          <header className="pt-8 md:pt-14 pb-8 flex flex-wrap items-center justify-between gap-4">
-            <Link
-              href="/"
-              aria-label="Tushar Agrawal — Home"
-              className="text-base font-mono font-semibold tracking-tight text-slate-950 hover:text-slate-700 dark:text-[#f2efe8] dark:hover:text-[#efd395] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 focus-visible:ring-offset-slate-50 dark:focus-visible:ring-offset-[#131313] rounded-sm"
-            >
-              ta
-            </Link>
-            <div className="flex w-full sm:w-auto items-center justify-between sm:justify-end gap-4 sm:gap-6">
-              <nav
-                aria-label="Primary"
-                className="flex items-center gap-4 sm:gap-6 text-xs font-mono text-slate-500 dark:text-[#a4a4a4]"
-              >
-                <Link
-                  href="/#projects"
-                  className="hover:text-slate-950 dark:hover:text-[#f2efe8] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 dark:focus-visible:ring-offset-[#131313] rounded-sm"
-                >
-                  Projects
-                </Link>
-                <Link
-                  href="/#background"
-                  className="hover:text-slate-950 dark:hover:text-[#f2efe8] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 dark:focus-visible:ring-offset-[#131313] rounded-sm"
-                >
-                  Background
-                </Link>
-                <Link
-                  href="/#blog"
-                  className="hover:text-slate-950 dark:hover:text-[#f2efe8] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 dark:focus-visible:ring-offset-[#131313] rounded-sm"
-                >
-                  Blog
-                </Link>
-              </nav>
-              <ThemeToggle />
-            </div>
-          </header>
           <MotionProvider>
+            <SiteHeader />
             {children}
             <Footer />
           </MotionProvider>

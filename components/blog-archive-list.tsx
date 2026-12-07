@@ -2,8 +2,17 @@
 import Link from "next/link";
 import React, { useMemo, useState } from "react";
 import { ArrowRight } from "lucide-react";
+import { motion } from "motion/react";
 import type { BlogPostMeta } from "@/lib/blog";
 import { formatPostDate } from "@/lib/date";
+import {
+  EASE_FLUID,
+  SPRING_PILL,
+  STAGGER_ITEM,
+  makeStaggerContainer,
+} from "@/lib/motion";
+
+const listVariants = makeStaggerContainer(0.04, 0.02);
 
 export default function BlogArchiveList({
   posts,
@@ -29,7 +38,12 @@ export default function BlogArchiveList({
 
   if (posts.length === 0) {
     return (
-      <div className="mt-8 rounded-xl border border-dashed border-slate-300/90 dark:border-[#4b4a48]/80 bg-white/70 dark:bg-[#1b1b1a] p-6 max-w-2xl">
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.36, ease: EASE_FLUID }}
+        className="mt-8 rounded-xl border border-dashed border-slate-300/90 dark:border-[#4b4a48]/80 bg-white/70 dark:bg-[#1b1b1a] p-6 max-w-2xl"
+      >
         <span className="inline-flex items-center rounded-full bg-slate-100 dark:bg-[#262625] px-2.5 py-0.5 font-mono text-[11px] font-medium text-slate-600 dark:text-[#efd395]">
           Publishing soon
         </span>
@@ -37,7 +51,7 @@ export default function BlogArchiveList({
           No articles published yet—first posts are on the way over the next
           few days.
         </p>
-      </div>
+      </motion.div>
     );
   }
 
@@ -49,42 +63,46 @@ export default function BlogArchiveList({
           aria-label="Filter posts by tag"
           className="flex flex-wrap gap-2 pb-4"
         >
-          <button
-            type="button"
-            onClick={() => setSelectedTag("all")}
-            aria-pressed={selectedTag === "all"}
-            className={`rounded-full px-3 py-1 font-mono text-xs transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] ${
-              selectedTag === "all"
-                ? "bg-slate-950 text-white dark:bg-[#efd395] dark:text-[#131313] font-medium"
-                : "border border-slate-200 dark:border-[#4b4a48]/80 bg-white dark:bg-[#262625] text-slate-600 dark:text-[#a4a4a4] hover:text-slate-950 dark:hover:text-[#f2efe8]"
-            }`}
-          >
-            All ({posts.length})
-          </button>
-          {tags.map((tag) => {
-            const active = selectedTag === tag;
-            return (
-              <button
-                key={tag}
-                type="button"
-                onClick={() => setSelectedTag(tag)}
-                aria-pressed={active}
-                className={`rounded-full px-3 py-1 font-mono text-xs transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] ${
-                  active
-                    ? "bg-slate-950 text-white dark:bg-[#efd395] dark:text-[#131313] font-medium"
-                    : "border border-slate-200 dark:border-[#4b4a48]/80 bg-white dark:bg-[#262625] text-slate-600 dark:text-[#a4a4a4] hover:text-slate-950 dark:hover:text-[#f2efe8]"
-                }`}
-              >
-                {tag}
-              </button>
-            );
-          })}
+          {[{ key: "all", label: `All (${posts.length})` }, ...tags.map((t) => ({ key: t, label: t }))].map(
+            ({ key, label }) => {
+              const active = selectedTag === key;
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => setSelectedTag(key)}
+                  aria-pressed={active}
+                  className={`relative rounded-full px-3 py-1 font-mono text-xs transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] ${
+                    active
+                      ? "text-white dark:text-[#131313] font-medium"
+                      : "border border-slate-200 dark:border-[#4b4a48]/80 bg-white dark:bg-[#262625] text-slate-600 dark:text-[#a4a4a4] hover:text-slate-950 dark:hover:text-[#f2efe8]"
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="blog-tag-pill"
+                      transition={SPRING_PILL}
+                      aria-hidden="true"
+                      className="absolute inset-0 rounded-full bg-slate-950 dark:bg-[#efd395]"
+                    />
+                  )}
+                  <span className="relative z-10">{label}</span>
+                </button>
+              );
+            }
+          )}
         </div>
       )}
 
-      <ul className="max-w-3xl divide-y divide-slate-200/80 dark:divide-[#4b4a48]/50">
+      <motion.ul
+        key={selectedTag}
+        variants={listVariants}
+        initial="hidden"
+        animate="visible"
+        className="max-w-3xl divide-y divide-slate-200/80 dark:divide-[#4b4a48]/50"
+      >
         {filteredPosts.map((post) => (
-          <li key={post.slug} className="py-6">
+          <motion.li key={post.slug} variants={STAGGER_ITEM} className="py-6">
             <Link
               href={`/blog/${post.slug}`}
               className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 dark:focus-visible:ring-offset-[#131313] rounded-md"
@@ -124,9 +142,9 @@ export default function BlogArchiveList({
                 </div>
               )}
             </Link>
-          </li>
+          </motion.li>
         ))}
-      </ul>
+      </motion.ul>
     </div>
   );
 }

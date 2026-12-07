@@ -2,6 +2,13 @@
 import React from "react";
 import { Code2 } from "lucide-react";
 import { motion } from "motion/react";
+import {
+  EASE_FLUID,
+  SECTION_REVEAL,
+  STAGGER_CHIP,
+  VIEWPORT_ONCE,
+  makeStaggerContainer,
+} from "@/lib/motion";
 
 type TechItem = {
   name: string;
@@ -344,18 +351,15 @@ const techStack: TechItem[] = [
   },
 ];
 
+const gridVariants = makeStaggerContainer(0.03, 0.05);
+
 export default function TechStack() {
   return (
     <section
       id="stack"
       className="pb-14 mb-14 scroll-mt-10"
     >
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.35, ease: "easeOut" }}
-        viewport={{ once: true, margin: "-30px" }}
-      >
+      <motion.div {...SECTION_REVEAL}>
         <div className="flex items-center gap-2.5 mb-10">
           <Code2
             className="w-5 h-5 text-slate-500 dark:text-[#a4a4a4]"
@@ -366,21 +370,30 @@ export default function TechStack() {
           </h2>
         </div>
 
-        <ul className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-y-8 gap-x-6">
+        <motion.ul
+          variants={gridVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={VIEWPORT_ONCE}
+          className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-y-8 gap-x-6"
+        >
           {techStack.map((item) => (
-            <li
+            <motion.li
               key={item.name}
+              variants={STAGGER_CHIP}
+              whileHover={{ y: -2 }}
+              transition={{ duration: 0.2, ease: EASE_FLUID }}
               className="group flex flex-col items-center gap-2.5 text-center"
             >
-              <div className="flex h-10 w-10 items-center justify-center transition-transform duration-200 group-hover:-translate-y-0.5">
+              <div className="flex h-10 w-10 items-center justify-center">
                 {item.icon}
               </div>
               <span className="text-xs sm:text-sm text-slate-600 dark:text-[#a4a4a4] group-hover:text-slate-950 dark:group-hover:text-[#f2efe8] transition-colors">
                 {item.name}
               </span>
-            </li>
+            </motion.li>
           ))}
-        </ul>
+        </motion.ul>
       </motion.div>
     </section>
   );

@@ -14,6 +14,13 @@ import {
   ShoppingBag,
 } from "lucide-react";
 import { motion } from "motion/react";
+import {
+  EASE_FLUID,
+  EASE_SMOOTH,
+  SECTION_REVEAL,
+  SPRING_PILL,
+  VIEWPORT_ONCE,
+} from "@/lib/motion";
 import { projects, type Project } from "@/lib/projects";
 
 type ViewMode = "list" | "grid";
@@ -90,7 +97,6 @@ const DEFAULT_VISUAL: ProjectVisualMeta = {
   metaLines: ["Project", "Details"],
 };
 
-const TRAY_EASE = [0.32, 0.72, 0, 1] as const;
 const FAN_CARD_CLASS =
   "relative w-[106px] h-[78px] rounded-xl border border-slate-200/90 dark:border-[#4b4a48]/80 bg-white dark:bg-[#1b1b1a] shadow-md dark:shadow-[0_8px_20px_rgba(0,0,0,0.45)] overflow-hidden shrink-0";
 
@@ -105,7 +111,7 @@ function ProjectHoverFan({
   active: boolean;
 }) {
   const stackLines = project.technologies.slice(0, 3);
-  const fanTransition = { duration: 0.42, ease: TRAY_EASE };
+  const fanTransition = { duration: 0.42, ease: EASE_SMOOTH };
 
   const cards: Array<{
     key: string;
@@ -208,7 +214,7 @@ function ProjectHoverFan({
         opacity: active ? 1 : 0,
       }}
       transition={{
-        height: { duration: 0.4, ease: TRAY_EASE },
+        height: { duration: 0.4, ease: EASE_SMOOTH },
         opacity: { duration: 0.28, ease: "easeOut" },
       }}
       className="hidden sm:block overflow-hidden pointer-events-none"
@@ -257,8 +263,8 @@ function ProjectListRow({
     <motion.li
       initial={{ opacity: 0, y: 10 }}
       whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3, delay: index * 0.04, ease: "easeOut" }}
-      viewport={{ once: true, margin: "-30px" }}
+      transition={{ duration: 0.36, delay: index * 0.04, ease: EASE_FLUID }}
+      viewport={VIEWPORT_ONCE}
     >
       <Link
         href={`/projects/${project.slug}`}
@@ -350,8 +356,9 @@ function ProjectGridView() {
     <>
       <motion.article
         initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.3, ease: "easeOut" }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, ease: EASE_FLUID }}
+        viewport={VIEWPORT_ONCE}
         className="rounded-2xl border border-slate-200/90 dark:border-[#4b4a48]/60 bg-white dark:bg-[#262625]/95 overflow-hidden shadow-[0_1px_2px_rgba(15,23,42,0.03)] dark:shadow-[inset_0_1px_0_rgba(239,211,149,0.09)] hover:border-slate-300 dark:hover:border-[#4b4a48] transition-colors"
       >
         <Link
@@ -431,12 +438,13 @@ function ProjectGridView() {
           <motion.div
             key={project.slug}
             initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
+            whileInView={{ opacity: 1, y: 0 }}
             transition={{
-              duration: 0.25,
-              delay: index * 0.04,
-              ease: "easeOut",
+              duration: 0.36,
+              delay: index * 0.05,
+              ease: EASE_FLUID,
             }}
+            viewport={VIEWPORT_ONCE}
             className="h-full"
           >
             <Link
@@ -513,7 +521,10 @@ const Projects = () => {
       id="projects"
       className="pb-14 mb-14 scroll-mt-10"
     >
-      <div className="flex items-center justify-between gap-4 mb-7">
+      <motion.div
+        {...SECTION_REVEAL}
+        className="flex items-center justify-between gap-4 mb-7"
+      >
         <div className="flex items-baseline gap-3">
           <h2 className="font-semibold text-2xl tracking-tight text-slate-950 dark:text-[#f2efe8]">
             Projects
@@ -537,13 +548,21 @@ const Projects = () => {
             aria-label="Compact list view"
             aria-pressed={viewMode === "list"}
             title="List view"
-            className={`inline-flex items-center justify-center rounded-md p-1.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] ${
+            className={`relative inline-flex items-center justify-center rounded-md p-1.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] ${
               viewMode === "list"
-                ? "bg-slate-100 text-slate-950 dark:bg-[#262625] dark:text-[#efd395]"
+                ? "text-slate-950 dark:text-[#efd395]"
                 : "text-slate-400 hover:text-slate-700 dark:text-[#777674] dark:hover:text-[#f2efe8]"
             }`}
           >
-            <Menu className="w-4 h-4" aria-hidden="true" />
+            {viewMode === "list" && (
+              <motion.span
+                layoutId="projects-view-pill"
+                transition={SPRING_PILL}
+                aria-hidden="true"
+                className="absolute inset-0 rounded-md bg-slate-100 dark:bg-[#262625]"
+              />
+            )}
+            <Menu className="relative z-10 w-4 h-4" aria-hidden="true" />
           </button>
           <button
             type="button"
@@ -554,16 +573,24 @@ const Projects = () => {
             aria-label="Card grid view"
             aria-pressed={viewMode === "grid"}
             title="Grid view"
-            className={`inline-flex items-center justify-center rounded-md p-1.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] ${
+            className={`relative inline-flex items-center justify-center rounded-md p-1.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] ${
               viewMode === "grid"
-                ? "bg-slate-100 text-slate-950 dark:bg-[#262625] dark:text-[#efd395]"
+                ? "text-slate-950 dark:text-[#efd395]"
                 : "text-slate-400 hover:text-slate-700 dark:text-[#777674] dark:hover:text-[#f2efe8]"
             }`}
           >
-            <LayoutGrid className="w-4 h-4" aria-hidden="true" />
+            {viewMode === "grid" && (
+              <motion.span
+                layoutId="projects-view-pill"
+                transition={SPRING_PILL}
+                aria-hidden="true"
+                className="absolute inset-0 rounded-md bg-slate-100 dark:bg-[#262625]"
+              />
+            )}
+            <LayoutGrid className="relative z-10 w-4 h-4" aria-hidden="true" />
           </button>
         </div>
-      </div>
+      </motion.div>
 
       {viewMode === "list" ? (
         <ul

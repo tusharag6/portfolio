@@ -5,20 +5,22 @@ import { ArrowRight } from "lucide-react";
 import { motion } from "motion/react";
 import type { BlogPostMeta } from "@/lib/blog";
 import { formatPostDate } from "@/lib/date";
+import {
+  SECTION_REVEAL,
+  STAGGER_ITEM,
+  VIEWPORT_ONCE,
+  makeStaggerContainer,
+} from "@/lib/motion";
+
+const listVariants = makeStaggerContainer(0.05, 0.05);
 
 const Blogs = ({ posts = [] }: { posts?: BlogPostMeta[] }) => {
   const latestPosts = posts.slice(0, 3);
 
   return (
-    <section
-      id="blog"
-      className="pb-14 mb-14 scroll-mt-10"
-    >
+    <section id="blog" className="pb-14 mb-14 scroll-mt-10">
       <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.35, ease: "easeOut" }}
-        viewport={{ once: true, margin: "-30px" }}
+        {...SECTION_REVEAL}
         className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-10"
       >
         <div>
@@ -54,10 +56,17 @@ const Blogs = ({ posts = [] }: { posts?: BlogPostMeta[] }) => {
               </p>
             </div>
           ) : (
-            <ul className="divide-y divide-slate-200/80 dark:divide-[#4b4a48]/55">
+            <motion.ul
+              variants={listVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={VIEWPORT_ONCE}
+              className="divide-y divide-slate-200/80 dark:divide-[#4b4a48]/55"
+            >
               {latestPosts.map((post, index) => (
-                <li
+                <motion.li
                   key={post.slug}
+                  variants={STAGGER_ITEM}
                   className={index === 0 ? "pb-5" : "pt-5 pb-5 last:pb-0"}
                 >
                   <Link
@@ -86,9 +95,9 @@ const Blogs = ({ posts = [] }: { posts?: BlogPostMeta[] }) => {
                       </p>
                     )}
                   </Link>
-                </li>
+                </motion.li>
               ))}
-            </ul>
+            </motion.ul>
           )}
         </div>
       </motion.div>
