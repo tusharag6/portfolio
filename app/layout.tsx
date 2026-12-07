@@ -48,8 +48,7 @@ const themeInitScript = `
 (function() {
   try {
     var saved = localStorage.getItem('theme');
-    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    var isDark = saved === 'dark' || ((!saved || saved === 'system') && prefersDark);
+    var isDark = saved === 'dark';
     document.documentElement.classList.toggle('dark', isDark);
     document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
   } catch (e) {}

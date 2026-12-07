@@ -1,10 +1,10 @@
 "use client";
 import React, { useEffect, useSyncExternalStore } from "react";
-import { Monitor, Moon, Sun } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 import { motion } from "motion/react";
 import { SPRING_PILL } from "@/lib/motion";
 
-type ThemeMode = "light" | "system" | "dark";
+type ThemeMode = "light" | "dark";
 
 const STORAGE_KEY = "theme";
 const themeListeners = new Set<() => void>();
@@ -17,14 +17,11 @@ function notifyThemeChange() {
 
 function readStoredTheme(): ThemeMode {
   try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved === "light" || saved === "dark" || saved === "system") {
-      return saved;
-    }
+    return localStorage.getItem(STORAGE_KEY) === "dark" ? "dark" : "light";
   } catch {
     // Ignore storage access errors in restricted environments.
   }
-  return "system";
+  return "light";
 }
 
 function getThemeServerSnapshot(): ThemeMode | null {
@@ -33,10 +30,7 @@ function getThemeServerSnapshot(): ThemeMode | null {
 
 function applyTheme(mode: ThemeMode) {
   const root = document.documentElement;
-  const prefersDark = window.matchMedia(
-    "(prefers-color-scheme: dark)"
-  ).matches;
-  const isDark = mode === "dark" || (mode === "system" && prefersDark);
+  const isDark = mode === "dark";
   root.classList.toggle("dark", isDark);
   root.style.colorScheme = isDark ? "dark" : "light";
 }
@@ -51,19 +45,10 @@ function subscribeTheme(onStoreChange: () => void) {
     }
   };
 
-  const media = window.matchMedia("(prefers-color-scheme: dark)");
-  const handleSystemChange = () => {
-    if (readStoredTheme() === "system") {
-      applyTheme("system");
-    }
-  };
-
   window.addEventListener("storage", handleStorage);
-  media.addEventListener("change", handleSystemChange);
   return () => {
     themeListeners.delete(onStoreChange);
     window.removeEventListener("storage", handleStorage);
-    media.removeEventListener("change", handleSystemChange);
   };
 }
 
@@ -82,11 +67,7 @@ export default function ThemeToggle() {
 
   const selectTheme = (next: ThemeMode) => {
     try {
-      if (next === "system") {
-        localStorage.removeItem(STORAGE_KEY);
-      } else {
-        localStorage.setItem(STORAGE_KEY, next);
-      }
+      localStorage.setItem(STORAGE_KEY, next);
     } catch {
       // Ignore storage access errors in restricted environments.
     }
@@ -100,11 +81,6 @@ export default function ThemeToggle() {
         value: "light",
         label: "Light theme",
         icon: <Sun className="w-3.5 h-3.5" aria-hidden="true" />,
-      },
-      {
-        value: "system",
-        label: "System theme",
-        icon: <Monitor className="w-3.5 h-3.5" aria-hidden="true" />,
       },
       {
         value: "dark",
