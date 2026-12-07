@@ -77,37 +77,37 @@
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  --background: #131313;
+  --foreground: #f2efe8;
+  --card: #262625;
+  --card-foreground: #f2efe8;
+  --popover: #262625;
+  --popover-foreground: #f2efe8;
+  --primary: #efd395;
+  --primary-foreground: #131313;
+  --secondary: #1b1b1a;
+  --secondary-foreground: #f2efe8;
+  --muted: #262625;
+  --muted-foreground: #a4a4a4;
+  --accent: #262625;
+  --accent-foreground: #efd395;
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
+  --border: rgb(75 74 72 / 55%);
+  --input: rgb(75 74 72 / 65%);
+  --ring: #efd395;
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
   --chart-4: oklch(0.627 0.265 303.9);
   --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --sidebar: #262625;
+  --sidebar-foreground: #f2efe8;
+  --sidebar-primary: #efd395;
+  --sidebar-primary-foreground: #131313;
+  --sidebar-accent: #1b1b1a;
+  --sidebar-accent-foreground: #f2efe8;
+  --sidebar-border: rgb(75 74 72 / 55%);
+  --sidebar-ring: #efd395;
 }
 
 @layer base {
@@ -118,12 +118,12 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-slate-50 text-slate-950 antialiased selection:bg-slate-900 selection:text-slate-50;
+    @apply bg-slate-50 text-slate-950 dark:bg-[#131313] dark:text-[#f2efe8] antialiased selection:bg-slate-900 selection:text-slate-50 dark:selection:bg-[#efd395] dark:selection:text-[#131313];
   }
 }
 
 .prose-blog {
-  @apply text-slate-700 text-base leading-relaxed;
+  @apply text-slate-700 dark:text-[#c7c4bc] text-base leading-relaxed;
 }
 
 .prose-blog > * + * {
@@ -131,19 +131,19 @@
 }
 
 .prose-blog h2 {
-  @apply text-2xl font-semibold tracking-tight text-slate-950 mt-10 mb-3 scroll-mt-10;
+  @apply text-2xl font-semibold tracking-tight text-slate-950 dark:text-[#f2efe8] mt-10 mb-3 scroll-mt-10;
 }
 
 .prose-blog h3 {
-  @apply text-xl font-semibold tracking-tight text-slate-950 mt-8 mb-2 scroll-mt-10;
+  @apply text-xl font-semibold tracking-tight text-slate-950 dark:text-[#f2efe8] mt-8 mb-2 scroll-mt-10;
 }
 
 .prose-blog a {
-  @apply text-slate-950 underline decoration-slate-300 underline-offset-4 hover:decoration-slate-950 transition-colors;
+  @apply text-slate-950 dark:text-[#efd395] underline decoration-slate-300 dark:decoration-[#efd395]/45 underline-offset-4 hover:decoration-slate-950 dark:hover:decoration-[#efd395] transition-colors;
 }
 
 .prose-blog strong {
-  @apply font-semibold text-slate-950;
+  @apply font-semibold text-slate-950 dark:text-[#f2efe8];
 }
 
 .prose-blog ul {
@@ -155,15 +155,15 @@
 }
 
 .prose-blog blockquote {
-  @apply border-l-2 border-slate-300 pl-4 italic text-slate-600;
+  @apply border-l-2 border-slate-300 dark:border-[#efd395]/60 pl-4 italic text-slate-600 dark:text-[#a4a4a4];
 }
 
 .prose-blog hr {
-  @apply border-slate-200/80 my-8;
+  @apply border-slate-200/80 dark:border-[#4b4a48]/55 my-8;
 }
 
 .prose-blog img {
-  @apply rounded-xl border border-slate-200/90 shadow-xs my-6;
+  @apply rounded-xl border border-slate-200/90 dark:border-[#4b4a48]/60 shadow-xs my-6;
 }
 
 .prose-blog table {
@@ -171,23 +171,31 @@
 }
 
 .prose-blog th {
-  @apply text-left font-medium text-slate-950 border-b border-slate-300 py-2 pr-4;
+  @apply text-left font-medium text-slate-950 dark:text-[#f2efe8] border-b border-slate-300 dark:border-[#4b4a48] py-2 pr-4;
 }
 
 .prose-blog td {
-  @apply border-b border-slate-200 py-2 pr-4 align-top;
+  @apply border-b border-slate-200 dark:border-[#4b4a48]/55 py-2 pr-4 align-top;
 }
 
 .prose-blog :not(pre) > code {
-  @apply font-mono text-[0.875em] bg-slate-100 text-slate-900 px-1.5 py-0.5 rounded;
+  @apply font-mono text-[0.875em] bg-slate-100 dark:bg-[#262625] text-slate-900 dark:text-[#efd395] px-1.5 py-0.5 rounded;
 }
 
 .prose-blog pre {
-  @apply font-mono text-xs sm:text-sm leading-relaxed rounded-xl border border-slate-200/90 bg-white p-4 overflow-x-auto shadow-2xs my-6;
+  @apply font-mono text-xs sm:text-sm leading-relaxed rounded-xl border border-slate-200/90 dark:border-[#4b4a48]/60 bg-white dark:bg-[#262625] p-4 overflow-x-auto shadow-2xs my-6;
 }
 
 .prose-blog pre code {
   @apply bg-transparent p-0 text-inherit;
+}
+
+.prose-blog code[data-theme] span {
+  color: var(--shiki-light);
+}
+
+.dark .prose-blog code[data-theme] span {
+  color: var(--shiki-dark);
 }
 
 .prose-blog [data-line] {

@@ -119,7 +119,10 @@ export async function getPublishedPostBySlug(
     .use(remarkRehype)
     .use(rehypeSlug)
     .use(rehypePrettyCode, {
-      theme: "github-light",
+      theme: {
+        light: "github-light",
+        dark: "github-dark-dimmed",
+      },
       keepBackground: false,
     })
     .use(rehypeStringify)

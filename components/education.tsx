@@ -23,14 +23,14 @@ const Education = () => {
   return (
     <section
       id="background"
-      className="pb-14 border-b border-slate-200/80 mb-14 scroll-mt-10"
+      className="pb-14 border-b border-slate-200/80 dark:border-[#4b4a48]/55 mb-14 scroll-mt-10"
     >
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-10">
         <div>
-          <h2 className="font-semibold text-2xl tracking-tight text-slate-950">
+          <h2 className="font-semibold text-2xl tracking-tight text-slate-950 dark:text-[#f2efe8]">
             Background
           </h2>
-          <p className="mt-2 text-sm text-slate-500 leading-relaxed max-w-xs">
+          <p className="mt-2 text-sm text-slate-500 dark:text-[#a4a4a4] leading-relaxed max-w-xs">
             Software Engineer at Capgemini in Bangalore; computer engineering
             graduate building full-stack web and mobile apps.
           </p>
@@ -41,7 +41,7 @@ const Education = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35, ease: "easeOut" }}
           viewport={{ once: true, margin: "-30px" }}
-          className="md:col-span-2 divide-y divide-slate-200/80"
+          className="md:col-span-2 divide-y divide-slate-200/80 dark:divide-[#4b4a48]/55"
         >
           {backgroundItems.map((item, index) => (
             <li
@@ -53,15 +53,17 @@ const Education = () => {
               }
             >
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400 dark:text-[#777674]">
                   {item.category}
                 </p>
-                <h3 className="text-base font-medium text-slate-950 mt-0.5">
+                <h3 className="text-base font-medium text-slate-950 dark:text-[#f2efe8] mt-0.5">
                   {item.title}
                 </h3>
-                <p className="mt-0.5 text-sm text-slate-600">{item.detail}</p>
+                <p className="mt-0.5 text-sm text-slate-600 dark:text-[#a4a4a4]">
+                  {item.detail}
+                </p>
               </div>
-              <time className="font-mono text-xs text-slate-500 shrink-0">
+              <time className="font-mono text-xs text-slate-500 dark:text-[#777674] shrink-0">
                 {item.period}
               </time>
             </li>

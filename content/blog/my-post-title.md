@@ -3,7 +3,7 @@ title: "My Post Title"
 date: 2026-12-07
 summary: "One-sentence summary of what this post covers."
 tags: [engineering]
-draft: false
+draft: true
 ---
 
 Write your post in Markdown here.

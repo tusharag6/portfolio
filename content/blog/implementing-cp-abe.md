@@ -4,7 +4,7 @@ date: 2026-12-07
 summary: "How I translated Bethencourt–Sahai–Waters and Lewko–Waters into Java 21, JPBC bilinear pairings, and hybrid AES encryption."
 tags: [cryptography, java, spring-boot]
 project: cp-abe
-draft: false
+draft: true
 ---
 
 <!-- Change `draft: true` to `draft: false` above when you're ready to publish. -->

@@ -16,13 +16,13 @@ export default function ProjectDetailsLayout({
   const [isFullWidth, setIsFullWidth] = useState(false);
 
   return (
-    <div className="mt-8 pb-12 border-b border-slate-200/80">
+    <div className="mt-8 pb-12 border-b border-slate-200/80 dark:border-[#4b4a48]/55">
       <div className="hidden md:flex justify-end mb-4">
         <button
           type="button"
           onClick={() => setIsFullWidth((prev) => !prev)}
           aria-pressed={isFullWidth}
-          className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 font-mono text-[11px] text-slate-600 hover:border-slate-300 hover:text-slate-950 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 focus-visible:ring-offset-2"
+          className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 dark:border-[#4b4a48]/70 bg-white dark:bg-[#1b1b1a] px-3 py-1.5 font-mono text-[11px] text-slate-600 dark:text-[#a4a4a4] hover:border-slate-300 dark:hover:border-[#efd395]/50 hover:text-slate-950 dark:hover:text-[#f2efe8] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#131313]"
         >
           {isFullWidth ? (
             <>
@@ -40,7 +40,7 @@ export default function ProjectDetailsLayout({
 
       {isFullWidth ? (
         <div className="space-y-8">
-          <aside className="pb-8 border-b border-slate-200/80 grid grid-cols-1 md:grid-cols-3 gap-8">
+          <aside className="pb-8 border-b border-slate-200/80 dark:border-[#4b4a48]/55 grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className={articleSection ? "md:col-span-2" : "md:col-span-3"}>
               {stackSection}
             </div>
