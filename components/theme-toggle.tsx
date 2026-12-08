@@ -23,7 +23,7 @@ function readStoredTheme(): ThemeMode {
   } catch {
     // Storage can be unavailable in private browsing.
   }
-  return sessionTheme ?? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  return sessionTheme ?? "light";
 }
 
 function getThemeServerSnapshot(): ThemeMode | null {
@@ -48,11 +48,8 @@ function subscribeTheme(onStoreChange: () => void) {
     }
   };
 
-  const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
-  systemTheme.addEventListener("change", onStoreChange);
   window.addEventListener("storage", handleStorage);
   return () => {
-    systemTheme.removeEventListener("change", onStoreChange);
     themeListeners.delete(onStoreChange);
     window.removeEventListener("storage", handleStorage);
   };
