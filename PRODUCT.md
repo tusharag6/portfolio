@@ -26,14 +26,14 @@ Instead of generic clone demos or marketing claims, the site pairs paper-to-code
 ## Operating Context
 
 - Evaluated asynchronously in desktop and mobile browsers, with light and dark themes persisted locally in `localStorage`.
-- Visitors read project breakdowns, inspect project screenshots, open `public/resume.pdf`, copy `tushar.code.inbox@gmail.com` to the clipboard (with `mailto:` fallback), follow external links (`GitHub`, `LinkedIn`, `X`, `Spotify` track links, academic papers), and subscribe via `/rss.xml`.
+- Visitors read project breakdowns, inspect project screenshots, open `public/resume.pdf`, copy `contact.tusharagrawal@gmail.com` to the clipboard, follow external links (`GitHub`, `LinkedIn`, `X`, `Spotify` track links, academic papers), and subscribe via `/rss.xml`.
 - Content authoring happens locally via TypeScript data modules (`lib/projects.ts`, `lib/currently.ts`, `lib/site.ts`) and Markdown files in `content/blog/` scaffolded by `pnpm new-post` and gated by `draft: true`.
 - Next.js App Router (`next dev`, `next build`, `next start`) with statically generated project and blog routes; `NEXT_PUBLIC_SITE_URL` sets the RSS base URL when deployed (undecided/unset in repository, falling back to `http://localhost:3000`).
 
 ## Capabilities and Constraints
 
 - **Implemented routes:** Overview (`/`), project case studies (`/projects/[slug]`), blog archive with tag filtering (`/blog`), blog article reader with heading navigation, syntax highlighting, and KaTeX math (`/blog/[slug]`), static RSS feed (`/rss.xml`), custom 404 route (`app/not-found.tsx`), and dynamic Open Graph images.
-- **Static contact boundary:** Contact is strictly copy-to-clipboard email (`tushar.code.inbox@gmail.com`), `/resume.pdf`, and social profile links. There is no contact form, backend API, visitor account system, or analytics/tracking script.
+- **Static contact boundary:** Contact is strictly copy-to-clipboard email (`contact.tusharagrawal@gmail.com`), `/resume.pdf`, and social profile links. There is no contact form, backend API, visitor account system, or analytics/tracking script.
 - **Honest WIP and draft boundaries:** `Synapse` is actively in progress with a private repository (no public repo or hosted demo link). The blog currently has `0` published posts (`Publishing soon` state) while drafts remain unpublished.
 - **Factual preservation:** Preserve confirmed biography (`Capgemini Technology Services India`, `Software Engineer · Bangalore`, `Aug 2025 - Present`; `Silicon University, Odisha`, `B.Tech in Computer Engineering`, `Dec 2021 - Jun 2025`), project tech inventories, `CP-ABE` teammate attributions (`R Lalith`, `Asif Ali Khan`), and personal `Off the clock` book/track entries.
 - **Baseline motion and keyboard behavior:** Preserves `MotionConfig reducedMotion="user"` and keyboard focus indicators across interactive controls; no separate formal accessibility compliance standard is mandated.
@@ -43,7 +43,7 @@ Instead of generic clone demos or marketing claims, the site pairs paper-to-code
 
 - **Identity:** Tushar Agrawal (`tusharag6`), `ta` monogram mark, and handwritten `Tushar` sign-off.
 - **Voice:** Candid, internet-native, understated, and personal — anchored by `"Hello, I'm Tushar. Internet native. Endlessly curious."`, `"Something personal, built by AI, me, and lots of migraine meds."`, and `"Inspired by places across the internet. Here's the code."`.
-- **Canonical links & contact:** `tushar.code.inbox@gmail.com`, `https://github.com/tusharag6`, `https://linkedin.com/in/tusharag6`, `https://x.com/tusharag6`, and repository `https://github.com/tusharag6/portfolio`.
+- **Canonical links & contact:** `contact.tusharagrawal@gmail.com`, `https://github.com/tusharag6`, `https://linkedin.com/in/tusharag6`, `https://x.com/tusharag6`, and repository `https://github.com/tusharag6/portfolio`.
 - **Personal assets:** Portrait at `public/dp.png` and résumé at `public/resume.pdf`.
 
 ## Evidence on Hand

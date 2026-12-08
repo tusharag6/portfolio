@@ -8,7 +8,7 @@ import {
   Home,
   LayoutGrid,
   Lock,
-  List,
+  Menu,
   PenTool,
   ShieldCheck,
   ShoppingBag,
@@ -35,6 +35,7 @@ type ProjectVisualMeta = {
   secondaryCard:
     | { kind: "image"; src: string }
     | { kind: "note"; heading: string; lines: string[] };
+  metaLines: [string, string];
 };
 
 const PROJECT_VISUALS: Record<string, ProjectVisualMeta> = {
@@ -48,6 +49,7 @@ const PROJECT_VISUALS: Record<string, ProjectVisualMeta> = {
       heading: "Papers",
       lines: ["BSW '07", "Lewko-Waters"],
     },
+    metaLines: ["Featured", "Open Source"],
   },
   synapse: {
     icon: PenTool,
@@ -59,6 +61,7 @@ const PROJECT_VISUALS: Record<string, ProjectVisualMeta> = {
       heading: "Realtime",
       lines: ["Yjs CRDT", "WebSockets"],
     },
+    metaLines: ["Active", "Private Repo"],
   },
   homestead: {
     icon: Home,
@@ -69,6 +72,7 @@ const PROJECT_VISUALS: Record<string, ProjectVisualMeta> = {
       kind: "image",
       src: "/projects/homestead/date-picker.jpg",
     },
+    metaLines: ["Mobile + API", "9 Screens"],
   },
   stylefusion: {
     icon: ShoppingBag,
@@ -79,6 +83,7 @@ const PROJECT_VISUALS: Record<string, ProjectVisualMeta> = {
       kind: "image",
       src: "/projects/stylefusion/6.png",
     },
+    metaLines: ["Storefront", "7 Screens"],
   },
 };
 
@@ -92,12 +97,13 @@ const DEFAULT_VISUAL: ProjectVisualMeta = {
     heading: "Overview",
     lines: ["Case Study"],
   },
+  metaLines: ["Project", "Details"],
 };
 
 const FAN_CARD_CLASS =
   "relative w-[106px] h-[78px] rounded-xl border border-slate-200/90 dark:border-[#4b4a48]/80 bg-white dark:bg-[#1b1b1a] shadow-md dark:shadow-[0_8px_20px_rgba(0,0,0,0.45)] overflow-hidden shrink-0";
 
-/** Decorative previews share a fixed slot so hovering leaves the list in place. */
+/** Decorative 4-card fanned preview tray revealed at the bottom edge of a hovered row. */
 function ProjectHoverFan({
   project,
   visual,
@@ -107,6 +113,7 @@ function ProjectHoverFan({
   visual: ProjectVisualMeta;
   active: boolean;
 }) {
+  const stackLines = project.technologies.slice(0, 3);
   const fanTransition = { duration: 0.42, ease: EASE_SMOOTH };
 
   const cards: Array<{
@@ -149,7 +156,7 @@ function ProjectHoverFan({
           />
         ) : (
           <div className="p-2.5 flex flex-col gap-1">
-            <span className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-[#efd395]">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-[#efd395]">
               {visual.secondaryCard.heading}
             </span>
             {visual.secondaryCard.lines.map((line) => (
@@ -163,6 +170,42 @@ function ProjectHoverFan({
           </div>
         ),
     },
+    {
+      key: "stack",
+      yActive: 2,
+      rotateActive: 2,
+      rotateIdle: 0,
+      extraClass: "-ml-3 p-2.5 flex flex-col gap-1",
+      content: stackLines.map((tech, idx) => (
+        <span
+          key={tech}
+          className={
+            idx === 0
+              ? "text-[11px] font-medium text-slate-900 dark:text-[#f2efe8] leading-tight truncate"
+              : "font-mono text-[10px] text-slate-500 dark:text-[#a4a4a4] leading-tight truncate"
+          }
+        >
+          {tech}
+        </span>
+      )),
+    },
+    {
+      key: "meta",
+      yActive: 8,
+      rotateActive: 6,
+      rotateIdle: 2,
+      extraClass: "-ml-3 p-2.5 flex flex-col gap-1",
+      content: (
+        <>
+          <span className="text-[11px] font-medium text-slate-900 dark:text-[#efd395] leading-tight truncate">
+            {visual.metaLines[0]}
+          </span>
+          <span className="font-mono text-[10px] text-slate-500 dark:text-[#a4a4a4] leading-tight truncate">
+            {visual.metaLines[1]}
+          </span>
+        </>
+      ),
+    },
   ];
 
   return (
@@ -170,12 +213,14 @@ function ProjectHoverFan({
       aria-hidden="true"
       initial={false}
       animate={{
+        height: active ? 84 : 0,
         opacity: active ? 1 : 0,
       }}
       transition={{
+        height: { duration: 0.4, ease: EASE_SMOOTH },
         opacity: { duration: 0.28, ease: "easeOut" },
       }}
-      className="relative hidden md:block w-52 h-[84px] shrink-0 overflow-hidden pointer-events-none"
+      className="hidden sm:block overflow-hidden pointer-events-none"
     >
       <div className="pt-1 h-[84px] flex items-end justify-center [mask-image:linear-gradient(to_bottom,black_62%,transparent_100%)]">
         <div className="flex items-end justify-center">
@@ -246,58 +291,59 @@ function ProjectListRow({
             : "border-transparent bg-transparent shadow-none"
         }`}
       >
-        <div className="py-3.5 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
-            <div
-              className={`w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 shadow-2xs transition-transform duration-300 ease-out ${
-                active ? "scale-[1.03]" : ""
-              } ${visual.badgeClass}`}
-            >
-              <Icon className="w-5 h-5" aria-hidden="true" />
-            </div>
-
-            <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <h3 className="text-base sm:text-[17px] font-semibold tracking-tight text-slate-950 dark:text-[#f2efe8] truncate">
-                  {project.title}
-                </h3>
-                {project.wip && (
-                  <span className="inline-flex items-center rounded-full bg-amber-50 dark:bg-[#efd395]/12 px-2 py-0.5 font-mono text-[11px] font-medium text-amber-800 dark:text-[#efd395] ring-1 ring-inset ring-amber-600/20 dark:ring-[#efd395]/35 shrink-0">
-                    Active
-                  </span>
-                )}
-                {project.privateRepo && (
-                  <span
-                    className="inline-flex items-center text-slate-600 dark:text-[#92908c] shrink-0"
-                    title="Private repository"
-                  >
-                    <span className="text-[11px]">Private<span className="sr-only"> repository</span></span>
-                    <Lock className="w-3 h-3" aria-hidden="true" />
-                  </span>
-                )}
+        <div>
+          <div className="py-3.5 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
+              <div
+                className={`w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 shadow-2xs transition-transform duration-300 ease-out ${
+                  active ? "scale-[1.03]" : ""
+                } ${visual.badgeClass}`}
+              >
+                <Icon className="w-5 h-5" aria-hidden="true" />
               </div>
 
-              <p className="mt-0.5 text-sm text-slate-600 dark:text-[#a4a4a4] truncate">
-                {project.tagline}
-              </p>
-              <span className="sm:hidden font-mono text-xs text-slate-600 dark:text-[#92908c]">{visual.rightCue}</span>
+              <div className="min-w-0">
+                <div className="flex items-center gap-2">
+                  <h3 className="text-base sm:text-[17px] font-semibold tracking-tight text-slate-950 dark:text-[#f2efe8] truncate">
+                    {project.title}
+                  </h3>
+                  {project.wip && (
+                    <span className="inline-flex items-center rounded-full bg-amber-50 dark:bg-[#efd395]/12 px-2 py-0.5 font-mono text-[10px] font-medium text-amber-800 dark:text-[#efd395] ring-1 ring-inset ring-amber-600/20 dark:ring-[#efd395]/35 shrink-0">
+                      Active
+                    </span>
+                  )}
+                  {project.privateRepo && (
+                    <span
+                      className="inline-flex items-center text-slate-400 dark:text-[#777674] shrink-0"
+                      title="Private repository"
+                    >
+                      <Lock className="w-3 h-3" aria-hidden="true" />
+                    </span>
+                  )}
+                </div>
+
+                <p className="mt-0.5 text-sm text-slate-600 dark:text-[#a4a4a4] truncate">
+                  {project.tagline}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2.5 shrink-0">
+              <span className="hidden sm:inline font-mono text-xs text-slate-500 dark:text-[#777674]">
+                {visual.rightCue}
+              </span>
+              <ArrowRight
+                className={`w-4 h-4 transition-all duration-300 ease-out ${
+                  active
+                    ? "text-slate-950 dark:text-[#efd395] translate-x-0.5 opacity-100"
+                    : "text-slate-400 dark:text-[#777674] sm:opacity-0 sm:-translate-x-1"
+                }`}
+                aria-hidden="true"
+              />
             </div>
           </div>
 
           <ProjectHoverFan project={project} visual={visual} active={active} />
-          <div className="flex items-center gap-2.5 shrink-0">
-            <span className="hidden sm:inline font-mono text-xs text-slate-500 dark:text-[#92908c]">
-              {visual.rightCue}
-            </span>
-            <ArrowRight
-              className={`w-4 h-4 transition-all duration-300 ease-out ${
-                active
-                  ? "text-slate-950 dark:text-[#efd395] translate-x-0.5 opacity-100"
-                  : "text-slate-600 dark:text-[#92908c] sm:opacity-0 sm:-translate-x-1"
-              }`}
-              aria-hidden="true"
-            />
-          </div>
         </div>
       </Link>
     </motion.li>
@@ -497,7 +543,7 @@ const Projects = () => {
           <h2 className="font-semibold text-2xl tracking-tight text-slate-950 dark:text-[#f2efe8]">
             Projects
           </h2>
-          <span className="font-mono text-xs text-slate-500 dark:text-[#92908c]">
+          <span className="font-mono text-xs text-slate-500 dark:text-[#777674]">
             01 - 04
           </span>
         </div>
@@ -520,7 +566,7 @@ const Projects = () => {
             className={`relative inline-flex items-center justify-center rounded-md p-1.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] ${
               viewMode === "list"
                 ? "text-slate-950 dark:text-[#efd395]"
-                : "text-slate-600 hover:text-slate-700 dark:text-[#92908c] dark:hover:text-[#f2efe8]"
+                : "text-slate-400 hover:text-slate-700 dark:text-[#777674] dark:hover:text-[#f2efe8]"
             }`}
           >
             {viewMode === "list" && (
@@ -531,8 +577,7 @@ const Projects = () => {
                 className="absolute inset-0 rounded-md bg-slate-100 dark:bg-[#262625]"
               />
             )}
-            <List className="relative z-10 w-4 h-4" aria-hidden="true" />
-            <span className="relative ml-1 font-mono text-xs">List</span>
+            <Menu className="relative z-10 w-4 h-4" aria-hidden="true" />
           </button>
           <button
             type="button"
@@ -547,7 +592,7 @@ const Projects = () => {
             className={`relative inline-flex items-center justify-center rounded-md p-1.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] ${
               viewMode === "grid"
                 ? "text-slate-950 dark:text-[#efd395]"
-                : "text-slate-600 hover:text-slate-700 dark:text-[#92908c] dark:hover:text-[#f2efe8]"
+                : "text-slate-400 hover:text-slate-700 dark:text-[#777674] dark:hover:text-[#f2efe8]"
             }`}
           >
             {viewMode === "grid" && (
@@ -559,7 +604,6 @@ const Projects = () => {
               />
             )}
             <LayoutGrid className="relative z-10 w-4 h-4" aria-hidden="true" />
-            <span className="relative ml-1 font-mono text-xs">Grid</span>
           </button>
         </div>
       </motion.div>

@@ -38,10 +38,6 @@ const Education = () => {
           <h2 className="font-semibold text-2xl tracking-tight text-slate-950 dark:text-[#f2efe8]">
             Background
           </h2>
-          <p className="mt-2 text-sm text-slate-500 dark:text-[#a4a4a4] leading-relaxed max-w-xs">
-            Software Engineer at Capgemini in Bangalore; computer engineering
-            graduate building full-stack web and mobile apps.
-          </p>
         </div>
 
         <motion.ul
