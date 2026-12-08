@@ -7,6 +7,7 @@ import { SPRING_PILL } from "@/lib/motion";
 type ThemeMode = "light" | "dark";
 
 const STORAGE_KEY = "theme";
+let sessionTheme: ThemeMode | null = null;
 const themeListeners = new Set<() => void>();
 
 function notifyThemeChange() {
@@ -17,11 +18,12 @@ function notifyThemeChange() {
 
 function readStoredTheme(): ThemeMode {
   try {
-    return localStorage.getItem(STORAGE_KEY) === "dark" ? "dark" : "light";
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved === "light" || saved === "dark") return saved;
   } catch {
-    // Ignore storage access errors in restricted environments.
+    // Storage can be unavailable in private browsing.
   }
-  return "light";
+  return sessionTheme ?? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 }
 
 function getThemeServerSnapshot(): ThemeMode | null {
@@ -40,16 +42,31 @@ function subscribeTheme(onStoreChange: () => void) {
 
   const handleStorage = (event: StorageEvent) => {
     if (event.key === null || event.key === STORAGE_KEY) {
+      sessionTheme = null;
       applyTheme(readStoredTheme());
       onStoreChange();
     }
   };
 
+  const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+  systemTheme.addEventListener("change", onStoreChange);
   window.addEventListener("storage", handleStorage);
   return () => {
+    systemTheme.removeEventListener("change", onStoreChange);
     themeListeners.delete(onStoreChange);
     window.removeEventListener("storage", handleStorage);
   };
+}
+
+function selectTheme(next: ThemeMode) {
+  sessionTheme = next;
+  try {
+    localStorage.setItem(STORAGE_KEY, next);
+  } catch {
+    // Ignore storage access errors in restricted environments.
+  }
+  applyTheme(next);
+  notifyThemeChange();
 }
 
 export default function ThemeToggle() {
@@ -64,16 +81,6 @@ export default function ThemeToggle() {
       applyTheme(mode);
     }
   }, [mode]);
-
-  const selectTheme = (next: ThemeMode) => {
-    try {
-      localStorage.setItem(STORAGE_KEY, next);
-    } catch {
-      // Ignore storage access errors in restricted environments.
-    }
-    applyTheme(next);
-    notifyThemeChange();
-  };
 
   const options: { value: ThemeMode; label: string; icon: React.ReactNode }[] =
     [
@@ -108,9 +115,14 @@ export default function ThemeToggle() {
             className={`relative inline-flex h-6 w-6 items-center justify-center rounded-full transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] ${
               isActive
                 ? "text-slate-950 dark:text-[#efd395]"
-                : "text-slate-500 hover:text-slate-900 dark:text-[#777674] dark:hover:text-[#f2efe8]"
+                : "text-slate-600 hover:text-slate-900 dark:text-[#92908c] dark:hover:text-[#f2efe8]"
             }`}
           >
+            {mode === null && (
+              <span aria-hidden="true" className={option.value === "dark"
+                ? "absolute inset-0 hidden rounded-full dark:block dark:bg-[#262625]"
+                : "absolute inset-0 rounded-full bg-white dark:hidden"} />
+            )}
             {isActive && (
               <motion.span
                 layoutId="theme-toggle-pill"

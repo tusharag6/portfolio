@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import type { BlogHeading } from "@/lib/blog";
 
 export default function BlogToc({ headings }: { headings: BlogHeading[] }) {
+  const [expanded, setExpanded] = useState(false);
   const [activeId, setActiveId] = useState<string>(headings[0]?.id ?? "");
 
   useEffect(() => {
@@ -46,10 +47,11 @@ export default function BlogToc({ headings }: { headings: BlogHeading[] }) {
       aria-label="On this page"
       className="rounded-xl border border-slate-200/90 dark:border-[#4b4a48]/60 bg-white/80 dark:bg-[#1b1b1a]/80 p-4 lg:border-0 lg:bg-transparent lg:dark:bg-transparent lg:p-0"
     >
-      <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-[#efd395]">
+      <button type="button" aria-expanded={expanded} aria-controls="blog-headings" onClick={() => setExpanded(!expanded)} className="lg:hidden font-mono text-xs">{expanded ? "Hide" : "Show"} table of contents</button>
+      <p className="hidden lg:block font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-[#efd395]">
         On this page
       </p>
-      <ul className="mt-3 space-y-2 border-l border-slate-200 dark:border-[#4b4a48]/60 pl-3">
+      <ul id="blog-headings" className={`${expanded ? "block" : "hidden"} lg:block mt-3 space-y-2 border-l border-slate-200 dark:border-[#4b4a48]/60 pl-3`}>
         {headings.map((heading) => {
           const isActive = activeId === heading.id;
           return (

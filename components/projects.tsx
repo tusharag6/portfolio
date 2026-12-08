@@ -25,6 +25,9 @@ import { projects, type Project } from "@/lib/projects";
 
 type ViewMode = "list" | "grid";
 
+// Retain the chosen view when the visitor returns from a case study.
+let lastProjectView: ViewMode = "grid";
+
 type ProjectVisualMeta = {
   icon: React.ComponentType<{ className?: string }>;
   badgeClass: string;
@@ -365,7 +368,7 @@ function ProjectGridView() {
           href={`/projects/${featuredProject.slug}`}
           className="block bg-slate-100/75 dark:bg-[#1b1b1a] border-b border-slate-200/80 dark:border-[#4b4a48]/55 pt-4 px-4 sm:pt-7 sm:px-8 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-inset"
         >
-          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-t-xl border border-b-0 border-slate-200/90 dark:border-[#4b4a48]/70 bg-white shadow-sm">
+          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-t-xl border border-b-0 border-slate-200/90 dark:border-[#4b4a48]/70 bg-white dark:bg-[#1b1b1a] shadow-sm">
             <Image
               src={featuredProject.image}
               alt={featuredProject.imageAlt}
@@ -401,6 +404,11 @@ function ProjectGridView() {
                   {tech}
                 </span>
               ))}
+              {featuredProject.technologies.length > 4 && (
+                <span className="self-center font-mono text-[11px] text-slate-600 dark:text-[#c7c4bc]">
+                  +{featuredProject.technologies.length - 4}<span className="sr-only"> more technologies</span>
+                </span>
+              )}
             </div>
           </div>
 
@@ -457,7 +465,7 @@ function ProjectGridView() {
                   alt={project.imageAlt}
                   fill
                   sizes="(max-width: 768px) 100vw, 270px"
-                  className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                  className={project.portraitImage || project.image.endsWith(".svg") ? "object-contain" : "object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"}
                 />
               </div>
 
@@ -468,22 +476,23 @@ function ProjectGridView() {
                       {project.title}
                     </h3>
                     {project.wip && (
-                      <span className="inline-flex items-center rounded-full bg-amber-50 dark:bg-[#efd395]/12 px-2 py-0.5 font-mono text-[10px] font-medium text-amber-800 dark:text-[#efd395] ring-1 ring-inset ring-amber-600/20 dark:ring-[#efd395]/35 shrink-0">
+                      <span className="inline-flex items-center rounded-full bg-amber-50 dark:bg-[#efd395]/12 px-2 py-0.5 font-mono text-[11px] font-medium text-amber-800 dark:text-[#efd395] ring-1 ring-inset ring-amber-600/20 dark:ring-[#efd395]/35 shrink-0">
                         Active
                       </span>
                     )}
                     {project.privateRepo && (
                       <span
-                        className="inline-flex items-center text-slate-400 dark:text-[#777674] shrink-0"
+                        className="inline-flex items-center text-slate-600 dark:text-[#92908c] shrink-0"
                         title="Private repository"
                       >
-                        <Lock className="w-3 h-3" aria-hidden="true" />
+                        <span className="text-[11px]">Private<span className="sr-only"> repository</span></span>
+                      <Lock className="w-3 h-3" aria-hidden="true" />
                       </span>
                     )}
                   </div>
 
                   <ArrowRight
-                    className="w-4 h-4 text-slate-400 dark:text-[#777674] shrink-0 transition-all duration-200 group-hover:text-slate-950 dark:group-hover:text-[#efd395] group-hover:translate-x-0.5"
+                    className="w-4 h-4 text-slate-600 dark:text-[#92908c] shrink-0 transition-all duration-200 group-hover:text-slate-950 dark:group-hover:text-[#efd395] group-hover:translate-x-0.5"
                     aria-hidden="true"
                   />
                 </div>
@@ -501,6 +510,11 @@ function ProjectGridView() {
                       {tech}
                     </span>
                   ))}
+                  {project.technologies.length > 4 && (
+                    <span className="self-center font-mono text-[11px] text-slate-600 dark:text-[#c7c4bc]">
+                      +{project.technologies.length - 4}<span className="sr-only"> more technologies</span>
+                    </span>
+                  )}
                 </div>
               </div>
             </Link>
@@ -513,7 +527,7 @@ function ProjectGridView() {
 
 /** Home Projects section with card grid default and List/Grid toggle. */
 const Projects = () => {
-  const [viewMode, setViewMode] = useState<ViewMode>("grid");
+  const [viewMode, setViewMode] = useState<ViewMode>(lastProjectView);
   const [activeSlug, setActiveSlug] = useState<string | null>(null);
 
   return (
@@ -543,6 +557,7 @@ const Projects = () => {
             type="button"
             onClick={() => {
               setActiveSlug(null);
+              lastProjectView = "list";
               setViewMode("list");
             }}
             aria-label="Compact list view"
@@ -568,6 +583,7 @@ const Projects = () => {
             type="button"
             onClick={() => {
               setActiveSlug(null);
+              lastProjectView = "grid";
               setViewMode("grid");
             }}
             aria-label="Card grid view"

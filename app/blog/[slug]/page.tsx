@@ -62,7 +62,6 @@ export default async function BlogPostPage({
 
   return (
     <>
-      <BlogReadingProgress targetId="blog-article" />
       <main className="pt-4 pb-14">
         <Link
           href="/blog"
@@ -75,13 +74,13 @@ export default async function BlogPostPage({
         <div
           className={
             hasToc
-              ? "mt-8 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_208px] gap-10 items-start"
+              ? "mt-8"
               : "mt-8 max-w-3xl"
           }
         >
-          <article id="blog-article" className="min-w-0">
+          <BlogReadingProgress className={hasToc ? "min-w-0 lg:grid lg:grid-cols-[minmax(0,1fr)_208px] lg:gap-x-10 lg:items-start lg:[&>*:not(aside)]:col-start-1" : "min-w-0"}>
             <header className="pb-6">
-              <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-500 dark:text-[#777674]">
+              <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-500 dark:text-[#92908c]">
                 <time dateTime={post.date}>{formatPostDate(post.date)}</time>
                 <span aria-hidden="true">·</span>
                 <span>{post.readingTime}</span>
@@ -110,7 +109,7 @@ export default async function BlogPostPage({
                 {linkedProject && (
                   <Link
                     href={`/projects/${linkedProject.slug}`}
-                    className="inline-flex items-center gap-1 font-mono text-[11px] text-slate-700 dark:text-[#efd395] bg-slate-100 dark:bg-[#262625] dark:border dark:border-[#4b4a48]/70 hover:bg-slate-200/70 dark:hover:border-[#efd395]/50 px-2.5 py-0.5 rounded-md transition-colors"
+                    className="inline-flex items-center focus-visible:ring-2 gap-1 font-mono text-[11px] text-slate-700 dark:text-[#efd395] bg-slate-100 dark:bg-[#262625] dark:border dark:border-[#4b4a48]/70 hover:bg-slate-200/70 dark:hover:border-[#efd395]/50 px-2.5 py-0.5 rounded-md transition-colors"
                   >
                     Project: {linkedProject.title}
                     <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
@@ -120,9 +119,9 @@ export default async function BlogPostPage({
             </header>
 
             {hasToc && (
-              <div className="mt-6 lg:hidden">
+              <aside className="mt-6 lg:col-start-2 lg:row-start-1 lg:row-span-4 lg:sticky lg:top-10">
                 <BlogToc headings={post.headings} />
-              </div>
+              </aside>
             )}
 
             <BlogArticleBody html={post.contentHtml} />
@@ -130,25 +129,20 @@ export default async function BlogPostPage({
             <div className="mt-8 flex items-center justify-between font-mono text-xs text-slate-500 dark:text-[#a4a4a4]">
               <Link
                 href="/blog"
-                className="inline-flex items-center gap-1.5 hover:text-slate-950 dark:hover:text-[#efd395] transition-colors"
+                className="inline-flex items-center focus-visible:ring-2 gap-1.5 hover:text-slate-950 dark:hover:text-[#efd395] transition-colors"
               >
                 <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
                 All posts
               </Link>
               <Link
                 href="/"
-                className="hover:text-slate-950 dark:hover:text-[#efd395] transition-colors"
+                className="inline-flex items-center focus-visible:ring-2 hover:text-slate-950 dark:hover:text-[#efd395] transition-colors"
               >
                 Home
               </Link>
             </div>
-          </article>
+          </BlogReadingProgress>
 
-          {hasToc && (
-            <aside className="hidden lg:block sticky top-10">
-              <BlogToc headings={post.headings} />
-            </aside>
-          )}
         </div>
       </main>
     </>

@@ -1,3 +1,4 @@
+import { cache } from "react";
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
@@ -62,6 +63,16 @@ function collectHeadings(node: HastNode, out: BlogHeading[]) {
       typeof node.properties?.id === "string" ? node.properties.id : "";
     const text = extractText(node).trim();
     if (id && text) {
+      node.children?.push({
+        type: "element",
+        tagName: "a",
+        properties: {
+          href: `#${encodeURIComponent(id)}`,
+          className: ["heading-anchor"],
+          ariaLabel: `Link to ${text}`,
+        },
+        children: [{ type: "text", value: "#" }],
+      });
       out.push({
         id,
         text,
@@ -74,6 +85,19 @@ function collectHeadings(node: HastNode, out: BlogHeading[]) {
       collectHeadings(child, out);
     }
   }
+}
+
+function wrapArticleBlocks(node: HastNode) {
+  node.children = node.children?.map((child) => {
+    wrapArticleBlocks(child);
+    if (child.tagName !== "table" && child.tagName !== "pre") return child;
+    return {
+      type: "element",
+      tagName: "div",
+      properties: { className: [child.tagName === "pre" ? "code-block" : "table-scroll"] },
+      children: [child],
+    };
+  });
 }
 
 function computeReadingTime(markdown: string): string {
@@ -130,7 +154,7 @@ function parsePostFile(slug: string, raw: string): {
   };
 }
 
-export function getPublishedPosts(): BlogPostMeta[] {
+export const getPublishedPosts = cache(function getPublishedPosts(): BlogPostMeta[] {
   if (!fs.existsSync(BLOG_DIR)) {
     return [];
   }
@@ -147,9 +171,9 @@ export function getPublishedPosts(): BlogPostMeta[] {
     })
     .filter((post) => !post.draft)
     .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
-}
+});
 
-export async function getPublishedPostBySlug(
+export const getPublishedPostBySlug = cache(async function getPublishedPostBySlug(
   slug: string
 ): Promise<BlogPost | null> {
   const filePath = path.join(BLOG_DIR, `${slug}.md`);
@@ -183,6 +207,7 @@ export async function getPublishedPostBySlug(
       },
       keepBackground: false,
     })
+    .use(() => wrapArticleBlocks)
     .use(rehypeStringify)
     .process(body);
 
@@ -191,4 +216,4 @@ export async function getPublishedPostBySlug(
     contentHtml: String(processed),
     headings,
   };
-}
+});

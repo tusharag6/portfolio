@@ -1,12 +1,11 @@
 "use client";
 import Link from "next/link";
-import React, { useMemo, useState } from "react";
+import React, { useMemo } from "react";
 import { ArrowRight } from "lucide-react";
 import { motion } from "motion/react";
 import type { BlogPostMeta } from "@/lib/blog";
 import { formatPostDate } from "@/lib/date";
 import {
-  EASE_FLUID,
   SPRING_PILL,
   STAGGER_ITEM,
   makeStaggerContainer,
@@ -16,11 +15,11 @@ const listVariants = makeStaggerContainer(0.04, 0.02);
 
 export default function BlogArchiveList({
   posts,
+  query,
 }: {
   posts: BlogPostMeta[];
+  query: Record<string, string | string[] | undefined>;
 }) {
-  const [selectedTag, setSelectedTag] = useState<string>("all");
-
   const tags = useMemo(() => {
     const set = new Set<string>();
     for (const post of posts) {
@@ -31,29 +30,13 @@ export default function BlogArchiveList({
     return Array.from(set);
   }, [posts]);
 
-  const filteredPosts = useMemo(() => {
-    if (selectedTag === "all") return posts;
-    return posts.filter((post) => post.tags.includes(selectedTag));
-  }, [posts, selectedTag]);
-
-  if (posts.length === 0) {
-    return (
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.36, ease: EASE_FLUID }}
-        className="mt-8 rounded-xl border border-dashed border-slate-300/90 dark:border-[#4b4a48]/80 bg-white/70 dark:bg-[#1b1b1a] p-6 max-w-2xl"
-      >
-        <span className="inline-flex items-center rounded-full bg-slate-100 dark:bg-[#262625] px-2.5 py-0.5 font-mono text-[11px] font-medium text-slate-600 dark:text-[#efd395]">
-          Publishing soon
-        </span>
-        <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-[#a4a4a4] leading-relaxed">
-          No articles published yet. First posts are on the way over the next
-          few days.
-        </p>
-      </motion.div>
-    );
-  }
+  const tagParam = Array.isArray(query.tag) ? query.tag[0] : query.tag;
+  const selectedTag = tagParam && tags.includes(tagParam) ? tagParam : null;
+  const filterQuery = { ...query };
+  delete filterQuery.tag;
+  const filteredPosts = selectedTag
+    ? posts.filter((post) => post.tags.includes(selectedTag))
+    : posts;
 
   return (
     <div className="mt-6">
@@ -63,16 +46,16 @@ export default function BlogArchiveList({
           aria-label="Filter posts by tag"
           className="flex flex-wrap gap-2 pb-4"
         >
-          {[{ key: "all", label: `All (${posts.length})` }, ...tags.map((t) => ({ key: t, label: t }))].map(
+          {[{ key: null, label: `All (${posts.length})` }, ...tags.map((t) => ({ key: t, label: t }))].map(
             ({ key, label }) => {
               const active = selectedTag === key;
               return (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => setSelectedTag(key)}
-                  aria-pressed={active}
-                  className={`relative rounded-full px-3 py-1 font-mono text-xs transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] ${
+                <Link
+                  key={key === null ? "all-posts" : `tag-${key}`}
+                  href={{ pathname: "/blog", query: key === null ? filterQuery : { ...filterQuery, tag: key } }}
+                  scroll={false}
+                  aria-current={active ? "true" : undefined}
+                  className={`relative inline-flex items-center rounded-full px-3 py-1 font-mono text-xs transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] ${
                     active
                       ? "text-white dark:text-[#131313] font-medium"
                       : "border border-slate-200 dark:border-[#4b4a48]/80 bg-white dark:bg-[#262625] text-slate-600 dark:text-[#a4a4a4] hover:text-slate-950 dark:hover:text-[#f2efe8]"
@@ -87,15 +70,17 @@ export default function BlogArchiveList({
                     />
                   )}
                   <span className="relative z-10">{label}</span>
-                </button>
+                </Link>
               );
             }
           )}
         </div>
       )}
 
+      <p className="sr-only" role="status" aria-live="polite">
+        {filteredPosts.length} {filteredPosts.length === 1 ? "post" : "posts"}{selectedTag ? ` tagged ${selectedTag}` : ""}
+      </p>
       <motion.ul
-        key={selectedTag}
         variants={listVariants}
         initial="hidden"
         animate="visible"
@@ -107,7 +92,7 @@ export default function BlogArchiveList({
               href={`/blog/${post.slug}`}
               className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 dark:focus-visible:ring-offset-[#131313] rounded-md"
             >
-              <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-500 dark:text-[#777674]">
+              <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-500 dark:text-[#92908c]">
                 <time dateTime={post.date}>{formatPostDate(post.date)}</time>
                 <span aria-hidden="true">·</span>
                 <span>{post.readingTime}</span>
@@ -118,7 +103,7 @@ export default function BlogArchiveList({
                   {post.title}
                 </h2>
                 <ArrowRight
-                  className="w-4 h-4 text-slate-400 dark:text-[#777674] shrink-0 transition-transform duration-200 group-hover:text-slate-950 dark:group-hover:text-[#efd395] group-hover:translate-x-0.5"
+                  className="w-4 h-4 text-slate-600 dark:text-[#92908c] shrink-0 transition-transform duration-200 group-hover:text-slate-950 dark:group-hover:text-[#efd395] group-hover:translate-x-0.5"
                   aria-hidden="true"
                 />
               </div>

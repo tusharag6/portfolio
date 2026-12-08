@@ -1,42 +1,43 @@
 "use client";
-import React, { useEffect, useState } from "react";
+
+import { motion, useScroll } from "motion/react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 export default function BlogReadingProgress({
-  targetId = "blog-article",
+  children,
+  className,
 }: {
-  targetId?: string;
+  children: ReactNode;
+  className: string;
 }) {
-  const [progress, setProgress] = useState(0);
+  const article = useRef<HTMLElement>(null);
+  const [showProgress, setShowProgress] = useState(false);
+  const { scrollYProgress } = useScroll({
+    target: article,
+    offset: ["start start", "end end"],
+  });
 
   useEffect(() => {
-    const updateProgress = () => {
-      const target = document.getElementById(targetId);
-      if (!target) return;
-
-      const rect = target.getBoundingClientRect();
-      const total = Math.max(1, target.offsetHeight - window.innerHeight * 0.65);
-      const scrolled = Math.min(total, Math.max(0, -rect.top));
-      setProgress(Math.round((scrolled / total) * 100));
-    };
-
-    updateProgress();
-    window.addEventListener("scroll", updateProgress, { passive: true });
-    window.addEventListener("resize", updateProgress);
+    const element = article.current;
+    if (!element) return;
+    const measure = () => setShowProgress(element.offsetHeight > window.innerHeight);
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    window.addEventListener("resize", measure);
+    measure();
     return () => {
-      window.removeEventListener("scroll", updateProgress);
-      window.removeEventListener("resize", updateProgress);
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
     };
-  }, [targetId]);
+  }, []);
 
   return (
-    <div
-      aria-hidden="true"
-      className="fixed top-0 left-0 right-0 z-40 h-[2px] pointer-events-none bg-transparent"
-    >
-      <div
-        className="h-full bg-slate-950 dark:bg-[#efd395] transition-[width] duration-75"
-        style={{ width: `${progress}%` }}
-      />
-    </div>
+    <>
+      {showProgress && (
+        <motion.div aria-hidden="true" style={{ scaleX: scrollYProgress }}
+          className="pointer-events-none fixed inset-x-0 top-0 z-40 h-0.5 origin-left bg-primary motion-reduce:transition-none" />
+      )}
+      <article ref={article} id="blog-article" className={className}>{children}</article>
+    </>
   );
 }

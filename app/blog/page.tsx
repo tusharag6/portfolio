@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { getPublishedPosts } from "@/lib/blog";
+import EmptyBlogState from "@/components/empty-blog-state";
 import BlogArchiveList from "@/components/blog-archive-list";
 
 export const metadata: Metadata = {
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function BlogIndexPage() {
+export default async function BlogIndexPage({ searchParams }: PageProps<"/blog">) {
   const posts = getPublishedPosts();
 
   return (
@@ -45,7 +46,11 @@ export default function BlogIndexPage() {
         </p>
       </header>
 
-      <BlogArchiveList posts={posts} />
+      {posts.length > 0 ? (
+        <BlogArchiveList posts={posts} query={await searchParams} />
+      ) : (
+        <div className="mt-8 max-w-2xl"><EmptyBlogState /></div>
+      )}
     </main>
   );
 }

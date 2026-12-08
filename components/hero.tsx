@@ -11,6 +11,7 @@ import { SITE_EMAIL, SOCIAL_LINKS, type SocialId } from "@/lib/site";
 const heroSocialOrder: SocialId[] = ["github", "linkedin", "x"];
 
 export default function Hero() {
+  const [copyFailed, setCopyFailed] = useState(false);
   const [copied, setCopied] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -23,11 +24,12 @@ export default function Hero() {
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(SITE_EMAIL);
+      setCopyFailed(false);
       setCopied(true);
       if (timerRef.current) clearTimeout(timerRef.current);
       timerRef.current = setTimeout(() => setCopied(false), 2000);
     } catch {
-      window.location.href = `mailto:${SITE_EMAIL}`;
+      setCopyFailed(true);
     }
   };
 
@@ -78,7 +80,7 @@ export default function Hero() {
             type="button"
             whileTap={{ scale: 0.97 }}
             onClick={handleCopyEmail}
-            aria-label="Copy my email address"
+            aria-label={copied ? "Email copied" : "Copy my email address"}
             className="inline-flex items-center gap-1.5 bg-slate-950 hover:bg-slate-800 dark:bg-[#efd395] dark:hover:bg-[#f5dfa9] font-mono text-xs font-medium rounded-full px-5 py-2.5 text-white dark:text-[#131313] cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#131313]"
           >
             <AnimatePresence mode="wait" initial={false}>
@@ -107,6 +109,9 @@ export default function Hero() {
               )}
             </AnimatePresence>
           </motion.button>
+          <span role="status" className={copyFailed ? "font-mono text-xs" : "sr-only"}>
+            {copyFailed ? "Could not copy the email address. Try again." : copied ? "Email copied" : ""}
+          </span>
 
           <a
             href="/resume.pdf"

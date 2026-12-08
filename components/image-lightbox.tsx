@@ -1,5 +1,6 @@
 "use client";
-import React, { useEffect } from "react";
+import Image from "next/image";
+import React, { useEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { EASE_FLUID } from "@/lib/motion";
@@ -24,6 +25,13 @@ export default function ImageLightbox({
   onSelect,
 }: ImageLightboxProps) {
   const isOpen = activeIndex !== null && screens[activeIndex] !== undefined;
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog || !isOpen) return;
+    dialog.showModal();
+    return () => dialog.close();
+  }, [isOpen]);
   const hasMultiple = screens.length > 1;
 
   useEffect(() => {
@@ -33,9 +41,7 @@ export default function ImageLightbox({
     document.body.style.overflow = "hidden";
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        onClose();
-      } else if (hasMultiple && event.key === "ArrowLeft") {
+      if (hasMultiple && event.key === "ArrowLeft") {
         onSelect((activeIndex - 1 + screens.length) % screens.length);
       } else if (hasMultiple && event.key === "ArrowRight") {
         onSelect((activeIndex + 1) % screens.length);
@@ -55,8 +61,9 @@ export default function ImageLightbox({
   return (
     <AnimatePresence>
       {isOpen && activeIndex !== null && current && (
-        <motion.div
-          role="dialog"
+        <motion.dialog
+          ref={dialogRef}
+          onCancel={(event) => { event.preventDefault(); onClose(); }}
           aria-modal="true"
           aria-label={
             current.caption ? `${current.caption} preview` : "Image preview"
@@ -66,7 +73,7 @@ export default function ImageLightbox({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.22, ease: "easeOut" }}
-          className="fixed inset-0 z-50 flex flex-col justify-between bg-[#0c0c0c]/90 backdrop-blur-sm p-4 sm:p-8"
+          className="fixed inset-0 m-0 w-full h-full max-w-none max-h-none z-50 flex flex-col justify-between bg-[#0c0c0c]/90 backdrop-blur-sm p-4 sm:p-8"
         >
           {/* Top bar */}
           <motion.div
@@ -109,7 +116,7 @@ export default function ImageLightbox({
                   onSelect((activeIndex - 1 + screens.length) % screens.length);
                 }}
                 aria-label="Previous screen"
-                className="mr-2 sm:mr-4 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#4b4a48] bg-[#262625]/90 text-[#f2efe8] hover:border-[#efd395]/60 hover:text-[#efd395] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#efd395]"
+                className="absolute left-2 z-10 sm:static sm:mr-4 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#4b4a48] bg-[#262625]/90 text-[#f2efe8] hover:border-[#efd395]/60 hover:text-[#efd395] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#efd395]"
               >
                 <ChevronLeft className="w-5 h-5" aria-hidden="true" />
               </button>
@@ -121,20 +128,11 @@ export default function ImageLightbox({
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.25, ease: EASE_FLUID }}
-              className="relative flex max-h-full max-w-full items-center justify-center overflow-hidden rounded-xl border border-[#4b4a48]/80 bg-white shadow-2xl"
+              className="relative h-full min-w-0 flex-1 items-center justify-center overflow-hidden rounded-xl border border-[#4b4a48]/80 bg-white dark:bg-[#1b1b1a] shadow-2xl"
             >
-              <AnimatePresence mode="wait">
-                <motion.img
-                  key={current.src}
-                  src={current.src}
-                  alt={current.alt}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.18, ease: "easeOut" }}
-                  className="max-h-[78vh] w-auto max-w-full object-contain select-none"
-                />
-              </AnimatePresence>
+              <Image src={current.src} alt={current.alt} fill
+                sizes="(max-width: 1024px) 92vw, 1024px"
+                className="object-contain select-none" />
             </motion.div>
 
             {hasMultiple && (
@@ -145,7 +143,7 @@ export default function ImageLightbox({
                   onSelect((activeIndex + 1) % screens.length);
                 }}
                 aria-label="Next screen"
-                className="ml-2 sm:ml-4 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#4b4a48] bg-[#262625]/90 text-[#f2efe8] hover:border-[#efd395]/60 hover:text-[#efd395] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#efd395]"
+                className="absolute right-2 z-10 sm:static sm:ml-4 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#4b4a48] bg-[#262625]/90 text-[#f2efe8] hover:border-[#efd395]/60 hover:text-[#efd395] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#efd395]"
               >
                 <ChevronRight className="w-5 h-5" aria-hidden="true" />
               </button>
@@ -166,7 +164,7 @@ export default function ImageLightbox({
                 : "Click outside or press Esc to close"}
             </span>
           </motion.div>
-        </motion.div>
+        </motion.dialog>
       )}
     </AnimatePresence>
   );

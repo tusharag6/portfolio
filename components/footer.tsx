@@ -2,7 +2,7 @@
 import Link from "next/link";
 import React, { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowUp, Check, Mail } from "lucide-react";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useInView } from "motion/react";
 import SocialIcon from "@/components/social-icons";
 import { EASE_SMOOTH } from "@/lib/motion";
 import { REPO_URL, SITE_EMAIL, SOCIAL_LINKS, type SocialId } from "@/lib/site";
@@ -74,16 +74,6 @@ function subscribeIstClock(onStoreChange: () => void) {
 function AnimatedSignature({ active }: { active: boolean }) {
   const rawId = useId();
   const maskId = `sig-mask-${rawId.replace(/:/g, "")}`;
-  const prefersReduced = useReducedMotion();
-
-  if (prefersReduced) {
-    return (
-      <p className="[font-family:var(--font-signature)] text-3xl sm:text-[34px] leading-none text-slate-800 dark:text-[#f2efe8] select-none shrink-0 px-1">
-        Tushar
-      </p>
-    );
-  }
-
   return (
     <div className="relative shrink-0 px-1 select-none">
       <span className="sr-only">Tushar</span>
@@ -138,6 +128,7 @@ function AnimatedSignature({ active }: { active: boolean }) {
           y="35"
           textAnchor="middle"
           fill="currentColor"
+          className="motion-reduce:[mask:none]"
           mask={`url(#${maskId})`}
           style={{
             fontFamily: "var(--font-signature)",
@@ -153,6 +144,7 @@ function AnimatedSignature({ active }: { active: boolean }) {
 
 /** Site-wide editorial footer with animated signature break line, social links, copy email, IST clock, and back-to-top action. */
 export default function Footer() {
+  const [copyFailed, setCopyFailed] = useState(false);
   const [copied, setCopied] = useState(false);
   const istTime = useSyncExternalStore(
     subscribeIstClock,
@@ -172,16 +164,17 @@ export default function Footer() {
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(SITE_EMAIL);
+      setCopyFailed(false);
       setCopied(true);
       if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
       copyTimerRef.current = setTimeout(() => setCopied(false), 2000);
     } catch {
-      window.location.href = `mailto:${SITE_EMAIL}`;
+      setCopyFailed(true);
     }
   };
 
   const handleBackToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0 });
   };
 
   return (
@@ -239,7 +232,7 @@ export default function Footer() {
           <button
             type="button"
             onClick={handleCopyEmail}
-            aria-label="Copy email address"
+            aria-label={copied ? "Email copied" : "Copy email address"}
             className="inline-flex items-center gap-1.5 text-sm text-slate-500 dark:text-[#a4a4a4] hover:text-slate-950 dark:hover:text-[#efd395] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 dark:focus-visible:ring-offset-[#131313] rounded-sm"
           >
             <AnimatePresence mode="wait" initial={false}>
@@ -275,9 +268,12 @@ export default function Footer() {
               )}
             </AnimatePresence>
           </button>
+          <span role="status" className={copyFailed ? "font-mono text-xs" : "sr-only"}>
+            {copyFailed ? "Could not copy the email address. Try again." : copied ? "Email copied" : ""}
+          </span>
         </div>
 
-        <div className="mt-6 space-y-1 text-sm text-slate-500 dark:text-[#777674] leading-relaxed">
+        <div className="mt-6 space-y-1 text-sm text-slate-500 dark:text-[#92908c] leading-relaxed">
           <p>Something personal, built by AI, me, and lots of migraine meds.</p>
           <p>
             Inspired by places across the internet. Here&apos;s the{" "}
@@ -285,7 +281,7 @@ export default function Footer() {
               href={REPO_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-slate-800 dark:text-[#f2efe8] underline decoration-dotted decoration-2 decoration-slate-400 dark:decoration-[#a4a4a4]/80 underline-offset-[5px] hover:text-slate-950 dark:hover:text-[#efd395] hover:decoration-slate-950 dark:hover:decoration-[#efd395] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 dark:focus-visible:ring-offset-[#131313] rounded-sm"
+              className="inline-flex items-center text-slate-800 dark:text-[#f2efe8] underline decoration-dotted decoration-2 decoration-slate-400 dark:decoration-[#a4a4a4]/80 underline-offset-[5px] hover:text-slate-950 dark:hover:text-[#efd395] hover:decoration-slate-950 dark:hover:decoration-[#efd395] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 dark:focus-visible:ring-offset-[#131313] rounded-sm"
             >
               code
             </Link>
@@ -293,7 +289,7 @@ export default function Footer() {
           </p>
         </div>
 
-        <div className="mt-7 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-mono text-[11px] text-slate-400 dark:text-[#777674]">
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-mono text-[11px] text-slate-600 dark:text-[#92908c]">
           <span>Bangalore{istTime ? ` · ${istTime} IST` : ", IN"}</span>
           <span aria-hidden="true">·</span>
           <button

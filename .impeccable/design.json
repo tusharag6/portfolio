@@ -1,0 +1,349 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T21:58:00+05:30",
+  "title": "Design System: Tushar Agrawal Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "champagne-gold": {
+        "role": "primary",
+        "displayName": "Champagne Gold",
+        "canonical": "#efd395",
+        "tonalRamp": ["#191001", "#3a2500", "#5a440d", "#7d6533", "#aa8b46", "#d0b06b", "#f1d08b", "#f9edd5"]
+      },
+      "champagne-gold-hover": {
+        "role": "primary",
+        "displayName": "Champagne Gold Hover",
+        "canonical": "#f5dfa9",
+        "tonalRamp": ["#191001", "#3a2500", "#5a440d", "#7d6533", "#aa8b46", "#d0b06b", "#f1d08b", "#f9edd5"]
+      },
+      "deep-ink": {
+        "role": "primary",
+        "displayName": "Deep Ink",
+        "canonical": "oklch(12.9% 0.042 264.695)",
+        "tonalRamp": ["#020618", "#1d293d", "#314158", "#45556c", "#62748e", "#90a1b9", "#cad5e2", "#f8fafc"]
+      },
+      "deep-ink-hover": {
+        "role": "primary",
+        "displayName": "Deep Ink Hover",
+        "canonical": "oklch(27.9% 0.041 260.031)",
+        "tonalRamp": ["#020618", "#1d293d", "#314158", "#45556c", "#62748e", "#90a1b9", "#cad5e2", "#f8fafc"]
+      },
+      "daylight-paper": {
+        "role": "neutral",
+        "displayName": "Daylight Paper",
+        "canonical": "oklch(98.4% 0.003 247.858)",
+        "tonalRamp": ["#020618", "#1d293d", "#314158", "#45556c", "#62748e", "#90a1b9", "#cad5e2", "#f8fafc"]
+      },
+      "crisp-white": {
+        "role": "neutral",
+        "displayName": "Crisp White",
+        "canonical": "#ffffff",
+        "tonalRamp": ["#020618", "#1d293d", "#314158", "#45556c", "#62748e", "#90a1b9", "#cad5e2", "#f8fafc"]
+      },
+      "slate-wash": {
+        "role": "neutral",
+        "displayName": "Slate Wash",
+        "canonical": "oklch(96.8% 0.007 247.896)",
+        "tonalRamp": ["#020618", "#1d293d", "#314158", "#45556c", "#62748e", "#90a1b9", "#cad5e2", "#f8fafc"]
+      },
+      "slate-prose": {
+        "role": "neutral",
+        "displayName": "Slate Prose",
+        "canonical": "oklch(37.2% 0.044 257.287)",
+        "tonalRamp": ["#020618", "#1d293d", "#314158", "#45556c", "#62748e", "#90a1b9", "#cad5e2", "#f8fafc"]
+      },
+      "slate-body": {
+        "role": "neutral",
+        "displayName": "Slate Body",
+        "canonical": "oklch(44.6% 0.043 257.281)",
+        "tonalRamp": ["#020618", "#1d293d", "#314158", "#45556c", "#62748e", "#90a1b9", "#cad5e2", "#f8fafc"]
+      },
+      "slate-muted": {
+        "role": "neutral",
+        "displayName": "Slate Muted",
+        "canonical": "oklch(55.4% 0.046 257.417)",
+        "tonalRamp": ["#020618", "#1d293d", "#314158", "#45556c", "#62748e", "#90a1b9", "#cad5e2", "#f8fafc"]
+      },
+      "slate-subtle": {
+        "role": "neutral",
+        "displayName": "Slate Subtle",
+        "canonical": "oklch(70.4% 0.04 256.788)",
+        "tonalRamp": ["#020618", "#1d293d", "#314158", "#45556c", "#62748e", "#90a1b9", "#cad5e2", "#f8fafc"]
+      },
+      "hairline-mist": {
+        "role": "neutral",
+        "displayName": "Hairline Mist",
+        "canonical": "oklch(92.9% 0.013 255.508)",
+        "tonalRamp": ["#020618", "#1d293d", "#314158", "#45556c", "#62748e", "#90a1b9", "#cad5e2", "#f8fafc"]
+      },
+      "hairline-steel": {
+        "role": "neutral",
+        "displayName": "Hairline Steel",
+        "canonical": "oklch(86.9% 0.022 252.894)",
+        "tonalRamp": ["#020618", "#1d293d", "#314158", "#45556c", "#62748e", "#90a1b9", "#cad5e2", "#f8fafc"]
+      },
+      "lampblack": {
+        "role": "neutral",
+        "displayName": "Lampblack",
+        "canonical": "#131313",
+        "tonalRamp": ["#13110e", "#2b2924", "#4a4743", "#6b6964", "#918f8a", "#b6b4af", "#d7d4ce", "#f1eee9"]
+      },
+      "smoked-stone": {
+        "role": "neutral",
+        "displayName": "Smoked Stone",
+        "canonical": "#1b1b1a",
+        "tonalRamp": ["#13110e", "#2b2924", "#4a4743", "#6b6964", "#918f8a", "#b6b4af", "#d7d4ce", "#f1eee9"]
+      },
+      "charcoal-slate": {
+        "role": "neutral",
+        "displayName": "Charcoal Slate",
+        "canonical": "#262625",
+        "tonalRamp": ["#13110e", "#2b2924", "#4a4743", "#6b6964", "#918f8a", "#b6b4af", "#d7d4ce", "#f1eee9"]
+      },
+      "warm-bone": {
+        "role": "neutral",
+        "displayName": "Warm Bone",
+        "canonical": "#f2efe8",
+        "tonalRamp": ["#13110e", "#2b2924", "#4a4743", "#6b6964", "#918f8a", "#b6b4af", "#d7d4ce", "#f1eee9"]
+      },
+      "parchment-ash": {
+        "role": "neutral",
+        "displayName": "Parchment Ash",
+        "canonical": "#c7c4bc",
+        "tonalRamp": ["#13110e", "#2b2924", "#4a4743", "#6b6964", "#918f8a", "#b6b4af", "#d7d4ce", "#f1eee9"]
+      },
+      "pewter-muted": {
+        "role": "neutral",
+        "displayName": "Pewter Muted",
+        "canonical": "#a4a4a4",
+        "tonalRamp": ["#13110e", "#2b2924", "#4a4743", "#6b6964", "#918f8a", "#b6b4af", "#d7d4ce", "#f1eee9"]
+      },
+      "ash-subtle": {
+        "role": "neutral",
+        "displayName": "Ash Subtle",
+        "canonical": "#92908c",
+        "tonalRamp": ["#13110e", "#2b2924", "#4a4743", "#6b6964", "#918f8a", "#b6b4af", "#d7d4ce", "#f1eee9"]
+      },
+      "umber-hairline": {
+        "role": "neutral",
+        "displayName": "Umber Hairline",
+        "canonical": "#4b4a48",
+        "tonalRamp": ["#13110e", "#2b2924", "#4a4743", "#6b6964", "#918f8a", "#b6b4af", "#d7d4ce", "#f1eee9"]
+      },
+      "obsidian-scrim": {
+        "role": "neutral",
+        "displayName": "Obsidian Scrim",
+        "canonical": "rgba(12, 12, 12, 0.9)",
+        "tonalRamp": ["#13110e", "#2b2924", "#4a4743", "#6b6964", "#918f8a", "#b6b4af", "#d7d4ce", "#f1eee9"]
+      },
+      "amber-tint": {
+        "role": "status",
+        "displayName": "Amber Tint",
+        "canonical": "oklch(98.7% 0.022 95.277)",
+        "tonalRamp": ["#461901", "#7b3306", "#973c00", "#bb4d00", "#e17100", "#ffb900", "#fee685", "#fffbeb"]
+      },
+      "amber-ink": {
+        "role": "status",
+        "displayName": "Amber Ink",
+        "canonical": "oklch(47.3% 0.137 46.201)",
+        "tonalRamp": ["#461901", "#7b3306", "#973c00", "#bb4d00", "#e17100", "#ffb900", "#fee685", "#fffbeb"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero greeting, project case-study titles, blog index heading, and 404 heading."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Top-level home section titles, featured project card heading, and blog h2 headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Hero subtitle, compact project card titles, and experience, book, and track list titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Hero intro, project case-study write-ups, and Markdown blog prose."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Mono buttons, navigation items, timestamps, reading time, section indices, and technology chips."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-2xs",
+        "value": "0 1px rgb(0 0 0 / 0.05)",
+        "purpose": "Subtle edge lift on light ThemeToggle active thumb, list icon badges, and code blocks."
+      },
+      {
+        "name": "shadow-xs",
+        "value": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+        "purpose": "Restrained framing on hero portrait, active list rows, and gallery screen thumbnails."
+      },
+      {
+        "name": "shadow-sm",
+        "value": "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
+        "purpose": "Media preview frame inside ProjectGridView and ProjectPreview."
+      },
+      {
+        "name": "dark-inset-rim",
+        "value": "inset 0 1px 0 rgba(239, 211, 149, 0.08)",
+        "purpose": "Top-edge luminance rim replacing drop shadows on dark-mode cards and paper links."
+      },
+      {
+        "name": "card-hover-dark",
+        "value": "0 12px 32px rgba(0, 0, 0, 0.45)",
+        "purpose": "Hover elevation on dark project cards, active hover rows, and fanned hover preview cards."
+      },
+      {
+        "name": "lightbox-stage",
+        "value": "0 25px 50px -12px rgb(0 0 0 / 0.25)",
+        "purpose": "Modal image stage elevation inside ImageLightbox."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-fluid",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Editorial deceleration for section reveals (0.42s), item staggers (0.36s), and chip entrances (0.32s)."
+      },
+      {
+        "name": "ease-smooth",
+        "value": "cubic-bezier(0.32, 0.72, 0, 1)",
+        "purpose": "Symmetric glide for ProjectHoverFan expansion (0.4s-0.42s) and Footer hairline rule reveal (0.6s)."
+      },
+      {
+        "name": "spring-pill",
+        "value": "spring(stiffness: 380, damping: 32, mass: 0.85)",
+        "purpose": "Shared layoutId sliding pill transitions in ThemeToggle, Projects view switcher, and BlogArchiveList tag filters."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Pill Button",
+      "kind": "button",
+      "refersTo": "button-primary-dark",
+      "description": "Primary hero and case-study CTA pill in Lampblack/Champagne Gold night polarity.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\">Copy my email</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 6px; background: #efd395; color: #131313; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; font-weight: 500; line-height: 16px; border: none; border-radius: 9999px; padding: 10px 20px; cursor: pointer; transition: background-color 0.15s ease, transform 0.15s ease; } .ds-btn-primary:hover { background: #f5dfa9; } .ds-btn-primary:active { transform: scale(0.97); } .ds-btn-primary:focus-visible { outline: 2px solid #efd395; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Outline Pill Button",
+      "kind": "button",
+      "refersTo": "button-secondary-dark",
+      "description": "Secondary external link or layout-toggle pill with 1px hairline border.",
+      "html": "<a href=\"#\" class=\"ds-btn-secondary\"><span>View résumé</span><svg class=\"ds-btn-arrow\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></a>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 6px; background: #1b1b1a; color: #f2efe8; border: 1px solid rgba(75, 74, 72, 0.8); border-radius: 9999px; padding: 10px 16px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; font-weight: 500; line-height: 16px; text-decoration: none; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; } .ds-btn-secondary:hover { background: #262625; color: #efd395; } .ds-btn-secondary:focus-visible { outline: 2px solid #efd395; outline-offset: 2px; } .ds-btn-arrow { width: 14px; height: 14px; transition: transform 0.2s ease; } .ds-btn-secondary:hover .ds-btn-arrow { transform: translate(2px, -2px); }"
+    },
+    {
+      "name": "Theme Toggle Capsule",
+      "kind": "nav",
+      "description": "Two-state circular segmented pill switcher controlling light and dark color schemes.",
+      "html": "<div role=\"group\" aria-label=\"Color theme\" class=\"ds-theme-toggle\"><button type=\"button\" class=\"ds-theme-btn\" aria-pressed=\"false\" aria-label=\"Light theme\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/></svg></button><button type=\"button\" class=\"ds-theme-btn ds-theme-btn-active\" aria-pressed=\"true\" aria-label=\"Dark theme\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/></svg></button></div>",
+      "css": ".ds-theme-toggle { display: inline-flex; align-items: center; padding: 2px; border-radius: 9999px; border: 1px solid rgba(75, 74, 72, 0.7); background: #1b1b1a; } .ds-theme-btn { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border: none; border-radius: 9999px; background: transparent; color: #92908c; cursor: pointer; transition: color 0.15s ease, background-color 0.15s ease; } .ds-theme-btn:hover { color: #f2efe8; } .ds-theme-btn-active { background: #262625; color: #efd395; box-shadow: inset 0 1px 0 rgba(239, 211, 149, 0.12); } .ds-theme-btn:focus-visible { outline: 2px solid #efd395; } .ds-theme-btn svg { width: 14px; height: 14px; }"
+    },
+    {
+      "name": "Tech & Status Chips",
+      "kind": "chip",
+      "refersTo": "chip-dark",
+      "description": "Monospace stack tags paired with pill-shaped Active/Reading status badges.",
+      "html": "<div class=\"ds-chip-row\"><span class=\"ds-chip-status\">Active</span><span class=\"ds-chip-tech\">TypeScript</span><span class=\"ds-chip-tech\">Yjs</span></div>",
+      "css": ".ds-chip-row { display: inline-flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', ui-monospace, monospace; } .ds-chip-status { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 9999px; background: rgba(239, 211, 149, 0.12); color: #efd395; font-size: 10px; font-weight: 500; box-shadow: inset 0 0 0 1px rgba(239, 211, 149, 0.35); } .ds-chip-tech { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 6px; background: rgba(75, 74, 72, 0.35); border: 1px solid rgba(75, 74, 72, 0.6); color: #c7c4bc; font-size: 11px; }"
+    },
+    {
+      "name": "Project Card",
+      "kind": "card",
+      "refersTo": "card-dark",
+      "description": "Tonal Charcoal Slate project showcase card with inset top gold highlight and recessed preview well.",
+      "html": "<a href=\"#\" class=\"ds-project-card\"><div class=\"ds-project-well\"><div class=\"ds-project-shot\">16:10 Preview</div></div><div class=\"ds-project-body\"><div class=\"ds-project-head\"><span class=\"ds-project-title\">Synapse</span><svg class=\"ds-project-arrow\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></div><p class=\"ds-project-desc\">Collaborative whiteboard for sketching and diagramming with live cursors and CRDT sync.</p><div class=\"ds-project-tags\"><span class=\"ds-project-tag\">Next.js</span><span class=\"ds-project-tag\">Yjs</span><span class=\"ds-project-tag\">WebSockets</span></div></div></a>",
+      "css": ".ds-project-card { display: flex; flex-direction: column; width: 280px; border-radius: 12px; border: 1px solid rgba(75, 74, 72, 0.6); background: rgba(38, 38, 37, 0.95); box-shadow: inset 0 1px 0 rgba(239, 211, 149, 0.08); overflow: hidden; text-decoration: none; transition: border-color 0.2s ease, box-shadow 0.2s ease; } .ds-project-card:hover { border-color: rgba(239, 211, 149, 0.45); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45); } .ds-project-card:focus-visible { outline: 2px solid #efd395; outline-offset: 2px; } .ds-project-well { aspect-ratio: 16 / 10; background: #1b1b1a; border-bottom: 1px solid rgba(75, 74, 72, 0.55); display: flex; align-items: center; justify-content: center; color: #92908c; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; } .ds-project-body { padding: 20px; display: flex; flex-direction: column; } .ds-project-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; } .ds-project-title { font-family: Saans, system-ui, sans-serif; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; color: #f2efe8; } .ds-project-arrow { width: 16px; height: 16px; color: #92908c; transition: color 0.2s ease, transform 0.2s ease; } .ds-project-card:hover .ds-project-arrow { color: #efd395; transform: translateX(2px); } .ds-project-desc { margin: 8px 0 0; font-family: Saans, system-ui, sans-serif; font-size: 14px; line-height: 1.625; color: #a4a4a4; } .ds-project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(75, 74, 72, 0.45); } .ds-project-tag { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; color: #c7c4bc; background: rgba(75, 74, 72, 0.35); padding: 2px 8px; border-radius: 4px; }"
+    },
+    {
+      "name": "Site Header Navigation",
+      "kind": "nav",
+      "description": "Minimal top bar pairing the 'ta' monogram with monospace section links.",
+      "html": "<header class=\"ds-site-header\"><a href=\"#\" class=\"ds-brand-mark\">ta</a><nav aria-label=\"Primary\" class=\"ds-nav-links\"><a href=\"#\" class=\"ds-nav-link\">Projects</a><a href=\"#\" class=\"ds-nav-link\">Background</a><a href=\"#\" class=\"ds-nav-link\">Blog</a></nav></header>",
+      "css": ".ds-site-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; max-width: 640px; padding: 16px 0; background: #131313; font-family: 'JetBrains Mono', ui-monospace, monospace; } .ds-brand-mark { font-size: 16px; font-weight: 600; letter-spacing: -0.02em; color: #f2efe8; text-decoration: none; border-radius: 2px; transition: color 0.15s ease; } .ds-brand-mark:hover { color: #efd395; } .ds-brand-mark:focus-visible { outline: 2px solid #efd395; outline-offset: 4px; } .ds-nav-links { display: flex; align-items: center; gap: 24px; font-size: 12px; } .ds-nav-link { color: #a4a4a4; text-decoration: none; border-radius: 2px; transition: color 0.15s ease; } .ds-nav-link:hover { color: #f2efe8; } .ds-nav-link:focus-visible { outline: 2px solid #efd395; outline-offset: 4px; }"
+    },
+    {
+      "name": "Interactive Project List Row",
+      "kind": "custom",
+      "description": "Compact list row that lifts into a Charcoal Slate card shell with a tinted project badge on hover.",
+      "html": "<a href=\"#\" class=\"ds-list-row\"><div class=\"ds-list-left\"><div class=\"ds-list-badge\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/></svg></div><div class=\"ds-list-copy\"><span class=\"ds-list-title\">CP-ABE</span><span class=\"ds-list-tagline\">Attribute-based file encryption and policy enforcement</span></div></div><span class=\"ds-list-cue\">Spring · React</span></a>",
+      "css": ".ds-list-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; max-width: 560px; padding: 14px 16px; border-radius: 16px; border: 1px solid transparent; background: transparent; text-decoration: none; transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease; } .ds-list-row:hover { border-color: rgba(75, 74, 72, 0.6); background: rgba(38, 38, 37, 0.95); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45); } .ds-list-row:focus-visible { outline: 2px solid #efd395; outline-offset: 2px; } .ds-list-left { display: flex; align-items: center; gap: 16px; min-width: 0; } .ds-list-badge { width: 44px; height: 44px; border-radius: 12px; border: 1px solid rgba(56, 189, 248, 0.25); background: rgba(8, 47, 73, 0.5); color: #7dd3fc; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: transform 0.3s ease; } .ds-list-row:hover .ds-list-badge { transform: scale(1.03); } .ds-list-badge svg { width: 20px; height: 20px; } .ds-list-copy { display: flex; flex-direction: column; min-width: 0; } .ds-list-title { font-family: Saans, system-ui, sans-serif; font-size: 17px; font-weight: 600; letter-spacing: -0.02em; color: #f2efe8; } .ds-list-tagline { font-family: Saans, system-ui, sans-serif; font-size: 14px; color: #a4a4a4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ds-list-cue { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #92908c; flex-shrink: 0; }"
+    },
+    {
+      "name": "Editorial Signature Divider",
+      "kind": "custom",
+      "description": "Tapering gold-tipped horizontal rule interrupted by the handwritten Tushar sign-off.",
+      "html": "<div class=\"ds-sig-break\"><div class=\"ds-sig-line-left\"></div><span class=\"ds-sig-mark\">Tushar</span><div class=\"ds-sig-line-right\"></div></div>",
+      "css": ".ds-sig-break { display: flex; align-items: center; gap: 20px; width: 100%; max-width: 560px; padding: 12px 0; background: #131313; } .ds-sig-line-left { height: 1px; flex: 1; background: linear-gradient(to right, transparent, rgba(75, 74, 72, 0.7), rgba(239, 211, 149, 0.35)); } .ds-sig-line-right { height: 1px; flex: 1; background: linear-gradient(to left, transparent, rgba(75, 74, 72, 0.7), rgba(239, 211, 149, 0.35)); } .ds-sig-mark { font-family: Satisfy, cursive; font-size: 32px; line-height: 1; color: #f2efe8; padding: 0 4px; user-select: none; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Nightstand Notebook",
+    "overview": "The portfolio pairs the clarity of an engineering specification with the candor of a personal notebook. At rest, pages read like quiet, unhurried editorial sheets — generous vertical breathing room, crisp sans-serif headings, and monospace annotations that index projects, dates, and stacks without shouting.\n\nIts visual world shifts deliberately between two modes: Daylight Paper (#f8fafc) anchored by Deep Ink (#020617) for sharp daytime reading, and a warm Lampblack (#131313) night studio lit by a subtle overhead radial wash and restrained Champagne Gold (#efd395) highlights. Every surface stays calm and legible so working artifacts, case-study diagrams, and code snippets carry the visual weight.\n\nWe explicitly reject loud neon gradients, heavy SaaS bento-grid chrome, decorative stock illustrations, and deep ambient drop shadows. Personality lives instead in tactile micro-craft: spring-driven pill switches, a fanned 4-card hover tray on compact project rows, and a stroke-masked handwritten signature above a live Bangalore IST clock.",
+    "keyCharacteristics": [
+      "Single-column editorial measure (896px max width) balanced with asymmetric 1/3 + 2/3 section grids",
+      "Dual theme polarity pairing monochrome slate ink in daylight with Lampblack (#131313) and Champagne Gold (#efd395) at night",
+      "Tonal layering and 1px hairline borders instead of heavy elevation shadows",
+      "Saans for editorial display and prose, JetBrains Mono exclusively for controls, metadata, and tags, and Satisfy reserved for the footer signature",
+      "Spring-weighted pill switchers and reduced-motion-safe editorial transitions"
+    ],
+    "rules": [
+      {
+        "name": "The One-Accent Night Rule",
+        "body": "Champagne Gold (#efd395) is reserved strictly for dark mode — primary CTAs, active pill states, uppercase section kickers, focus rings, and subtle top radial light — on <=10% of any view. Light mode remains crisp monochrome Deep Ink (#020617) and slate neutrals.",
+        "section": "colors"
+      },
+      {
+        "name": "The Warmth Parity Rule",
+        "body": "Dark mode never uses pure black (#000000) or cool blue-grays. Backgrounds, borders, and type stay anchored in warm charcoal (#131313, #1b1b1a, #262625, #4b4a48) and Warm Bone (#f2efe8) so light-to-dark switching preserves editorial warmth.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono-For-Chrome Rule",
+        "body": "JetBrains Mono is restricted to navigation links, pill actions, timestamps, section indices (01 - 04), uppercase tracking kickers, and technical tags. Never set body paragraphs or project narratives in monospace.",
+        "section": "typography"
+      },
+      {
+        "name": "The Single-Signature Rule",
+        "body": "Satisfy cursive appears only once across the entire site — as the animated handwritten \"Tushar\" sign-off in the footer — never in hero headings, nav marks, or pull quotes.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "Containers sit flat at rest inside 1px hairline borders and tonal surface steps. Ambient drop shadows appear only on pointer hover, active hover-fan cards, or modal lightbox overlays.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Tonal-Step Rule",
+        "body": "In dark mode, separate hierarchy by stepping luminance cleanly between Lampblack (#131313) ground, Smoked Stone (#1b1b1a) recessed media wells, and Charcoal Slate (#262625) elevated cards with a 1px inset top highlight rather than heavy dark drop shadows.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep Champagne Gold (#efd395) restricted to dark-mode primary actions, active states, focus rings, and sparse uppercase kickers while keeping light mode monochrome slate ink.",
+      "Do use JetBrains Mono exclusively for controls, navigation, metadata, timestamps, indices, and tech tags, leaving Saans to carry all display headings and prose.",
+      "Do reserve Satisfy cursive strictly for the footer animated signature mark.",
+      "Do separate dark-mode surfaces through tonal steps (#131313 -> #1b1b1a -> #262625) and 1px hairline borders (#4b4a48) before reaching for drop shadows.",
+      "Do pair every interactive control with explicit focus-visible rings (Deep Ink in light mode, Champagne Gold in dark mode) and preserve MotionConfig reducedMotion=\"user\".",
+      "Do contain showcase screenshots inside recessed Smoked Stone (#1b1b1a) or Slate Wash (#f1f5f9) media wells with crisp 1px inner frames."
+    ],
+    "donts": [
+      "Don't introduce neon gradients, glassmorphic blur cards, multi-hue marketing accents, or SaaS bento dashboards.",
+      "Don't apply Champagne Gold (#efd395) fills or text onto Daylight Paper (#f8fafc) light-mode surfaces where contrast degrades.",
+      "Don't use Satisfy cursive anywhere outside the footer sign-off or set multi-sentence prose in JetBrains Mono.",
+      "Don't add heavy drop shadows to cards or rows at rest; reserve deeper shadows for modal overlays and active hover previews.",
+      "Don't replace hairline section dividers or generous 56px vertical spacing with boxed containers around Background or Blog list rows."
+    ]
+  }
+}

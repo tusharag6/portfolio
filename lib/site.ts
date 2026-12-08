@@ -1,4 +1,4 @@
-export const SITE_EMAIL = "tushar.code.inbox@gmail.com";
+export const SITE_EMAIL = "contact.tusharagrawal@gmail.com";
 export const REPO_URL = "https://github.com/tusharag6/portfolio";
 
 export type SocialId = "github" | "linkedin" | "x";

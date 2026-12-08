@@ -1,3 +1,4 @@
+import { SITE_EMAIL } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -113,6 +114,7 @@ export default async function ProjectPage({
           {project.tagline}
         </p>
 
+        {!project.repoUrl && !project.secondaryRepoUrl && <p className="mt-4 text-sm">Private repository. <a className="inline-flex items-center underline" href={`mailto:${SITE_EMAIL}`}>Request a walkthrough</a>.</p>}
         {(project.repoUrl || project.secondaryRepoUrl) && (
           <div className="mt-6 flex flex-wrap gap-3">
             {project.repoUrl && (
@@ -220,20 +222,20 @@ export default async function ProjectPage({
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex items-start gap-2.5">
                           <FileText
-                            className="w-4 h-4 text-slate-400 dark:text-[#777674] mt-0.5 shrink-0"
+                            className="w-4 h-4 text-slate-600 dark:text-[#92908c] mt-0.5 shrink-0"
                             aria-hidden="true"
                           />
                           <div>
                             <h3 className="text-sm sm:text-base font-medium text-slate-950 dark:text-[#f2efe8] group-hover:text-slate-700 dark:group-hover:text-[#efd395]">
                               {paper.title}
                             </h3>
-                            <p className="mt-0.5 font-mono text-[11px] text-slate-500 dark:text-[#777674]">
+                            <p className="mt-0.5 font-mono text-[11px] text-slate-500 dark:text-[#92908c]">
                               {paper.authors} · {paper.venue}
                             </p>
                           </div>
                         </div>
                         <ArrowUpRight
-                          className="w-4 h-4 text-slate-400 dark:text-[#777674] shrink-0 transition-transform duration-200 group-hover:text-slate-950 dark:group-hover:text-[#efd395] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                          className="w-4 h-4 text-slate-600 dark:text-[#92908c] shrink-0 transition-transform duration-200 group-hover:text-slate-950 dark:group-hover:text-[#efd395] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                           aria-hidden="true"
                         />
                       </div>
@@ -270,19 +272,21 @@ export default async function ProjectPage({
               <h2 className="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-[#efd395]">
                 Write-up
               </h2>
-              <Link
+              {activeArticle.status === "planned" ? <div className="mt-3 rounded-xl border border-slate-200 dark:border-[#4b4a48] p-4">
+                <span className="font-mono text-xs">Planned article</span>
+                <h3 className="mt-2 font-medium">{activeArticle.title}</h3>
+                <p className="mt-1 text-sm">{activeArticle.summary}</p>
+              </div> : <Link
                 href={activeArticle.href}
                 className="group mt-3 block rounded-xl border border-slate-200 dark:border-[#4b4a48]/60 bg-white dark:bg-[#262625]/95 dark:shadow-[inset_0_1px_0_rgba(239,211,149,0.08)] p-4 hover:border-slate-300 dark:hover:border-[#efd395]/45 hover:shadow-xs transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#131313]"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-500 dark:text-[#a4a4a4]">
                     <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
-                    {activeArticle.status === "planned"
-                      ? "Planned article"
-                      : "Article"}
+                    Article
                   </span>
                   <ArrowRight
-                    className="w-3.5 h-3.5 text-slate-400 dark:text-[#777674] transition-transform duration-200 group-hover:text-slate-950 dark:group-hover:text-[#efd395] group-hover:translate-x-0.5"
+                    className="w-3.5 h-3.5 text-slate-600 dark:text-[#92908c] transition-transform duration-200 group-hover:text-slate-950 dark:group-hover:text-[#efd395] group-hover:translate-x-0.5"
                     aria-hidden="true"
                   />
                 </div>
@@ -292,7 +296,7 @@ export default async function ProjectPage({
                 <p className="mt-1.5 text-xs text-slate-600 dark:text-[#a4a4a4] leading-relaxed">
                   {activeArticle.summary}
                 </p>
-              </Link>
+              </Link>}
             </section>
           ) : undefined
         }
@@ -313,7 +317,7 @@ export default async function ProjectPage({
               aria-hidden="true"
             />
             <span>
-              <span className="block font-mono text-[10px] uppercase tracking-wider text-slate-400 dark:text-[#777674]">
+              <span className="block font-mono text-[11px] uppercase tracking-wider text-slate-600 dark:text-[#92908c]">
                 Previous
               </span>
               <span className="font-medium">{prevProject.title}</span>
@@ -329,7 +333,7 @@ export default async function ProjectPage({
             className="group inline-flex items-center gap-2 text-right text-sm text-slate-600 dark:text-[#a4a4a4] hover:text-slate-950 dark:hover:text-[#f2efe8] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 dark:focus-visible:ring-offset-[#131313] rounded-sm"
           >
             <span>
-              <span className="block font-mono text-[10px] uppercase tracking-wider text-slate-400 dark:text-[#777674]">
+              <span className="block font-mono text-[11px] uppercase tracking-wider text-slate-600 dark:text-[#92908c]">
                 Next
               </span>
               <span className="font-medium">{nextProject.title}</span>

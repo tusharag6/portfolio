@@ -27,6 +27,7 @@ const SatisfyFont = Satisfy({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   title: "Tushar Agrawal - Software Engineer & Full-Stack Developer",
   description:
     "Software Engineer at Capgemini in Bangalore building full-stack web and mobile applications.",
@@ -46,12 +47,11 @@ export const metadata: Metadata = {
 
 const themeInitScript = `
 (function() {
-  try {
-    var saved = localStorage.getItem('theme');
-    var isDark = saved === 'dark';
-    document.documentElement.classList.toggle('dark', isDark);
-    document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
-  } catch (e) {}
+  var saved;
+  try { saved = localStorage.getItem('theme'); } catch {}
+  var isDark = saved === 'dark' || (saved !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.classList.toggle('dark', isDark);
+  document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
 })();
 `;
 
