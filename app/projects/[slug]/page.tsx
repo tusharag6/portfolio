@@ -28,20 +28,20 @@ export async function generateMetadata({
   const project = getProjectBySlug(slug);
 
   if (!project) {
-    return { title: "Project not found — Tushar Agrawal" };
+    return { title: "Project not found - Tushar Agrawal" };
   }
 
   return {
-    title: `${project.title} — Tushar Agrawal`,
+    title: `${project.title} - Tushar Agrawal`,
     description: project.description,
     openGraph: {
-      title: `${project.title} — Tushar Agrawal`,
+      title: `${project.title} - Tushar Agrawal`,
       description: project.description,
       type: "article",
     },
     twitter: {
       card: "summary_large_image",
-      title: `${project.title} — Tushar Agrawal`,
+      title: `${project.title} - Tushar Agrawal`,
       description: project.description,
     },
   };

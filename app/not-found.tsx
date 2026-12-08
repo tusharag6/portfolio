@@ -9,7 +9,7 @@ export default function NotFound() {
       </span>
 
       <h1 className="mt-5 text-3xl sm:text-4xl font-semibold tracking-tight text-slate-950 dark:text-[#f2efe8]">
-        This page doesn’t exist.
+        This page doesn&apos;t exist.
       </h1>
 
       <p className="mt-3 text-base sm:text-lg text-slate-600 dark:text-[#a4a4a4] leading-relaxed">

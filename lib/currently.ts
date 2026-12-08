@@ -45,7 +45,7 @@ export const books: BookItem[] = [
 export const tracks: TrackItem[] = [
   {
     title: "Bin Tere",
-    artist: "Vishal–Shekhar, Shafqat Amanat Ali, Sunidhi Chauhan",
+    artist: "Vishal-Shekhar, Shafqat Amanat Ali, Sunidhi Chauhan",
   },
   {
     title: "Flower in a Hurricane",

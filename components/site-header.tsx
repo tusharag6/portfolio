@@ -22,7 +22,7 @@ export default function SiteHeader() {
     >
       <Link
         href="/"
-        aria-label="Tushar Agrawal — Home"
+        aria-label="Tushar Agrawal - Home"
         className="text-base font-mono font-semibold tracking-tight text-slate-950 hover:text-slate-700 dark:text-[#f2efe8] dark:hover:text-[#efd395] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 focus-visible:ring-offset-slate-50 dark:focus-visible:ring-offset-[#131313] rounded-sm"
       >
         ta

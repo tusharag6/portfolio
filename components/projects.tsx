@@ -44,7 +44,7 @@ const PROJECT_VISUALS: Record<string, ProjectVisualMeta> = {
     secondaryCard: {
       kind: "note",
       heading: "Papers",
-      lines: ["BSW '07", "Lewko–Waters"],
+      lines: ["BSW '07", "Lewko-Waters"],
     },
     metaLines: ["Featured", "Open Source"],
   },
@@ -530,7 +530,7 @@ const Projects = () => {
             Projects
           </h2>
           <span className="font-mono text-xs text-slate-500 dark:text-[#777674]">
-            01 — 04
+            01 - 04
           </span>
         </div>
 

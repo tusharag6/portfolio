@@ -31,7 +31,7 @@ export function GET() {
   const xml = `<?xml version="1.0" encoding="UTF-8" ?>
 <rss version="2.0">
   <channel>
-    <title>Tushar Agrawal — Blog</title>
+    <title>Tushar Agrawal - Blog</title>
     <link>${baseUrl}/blog</link>
     <description>Notes on full-stack engineering, cryptography, and side projects.</description>${itemsXml}
   </channel>

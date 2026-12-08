@@ -42,14 +42,14 @@ export default function Hero() {
         >
           <div>
             <h1 className="font-semibold text-3xl sm:text-4xl tracking-tight text-slate-950 dark:text-[#f2efe8]">
-              Hello, I’m Tushar.
+              Hello, I&apos;m Tushar.
             </h1>
             <p className="mt-2 text-slate-500 dark:text-[#a4a4a4] font-normal text-xl sm:text-2xl tracking-tight">
-              Software Engineer based in Bangalore, India.
+              Internet native. Endlessly curious.
             </p>
           </div>
           <Image
-            src="/dp.jpg"
+            src="/dp.png"
             width={80}
             height={80}
             preload
@@ -64,9 +64,8 @@ export default function Hero() {
           transition={{ duration: 0.4, delay: 0.06, ease: EASE_FLUID }}
           className="text-slate-600 dark:text-[#a4a4a4] text-base sm:text-lg leading-relaxed mt-6"
         >
-          I design and build web and mobile applications—from a real-time
-          collaborative whiteboard and an accommodation booking app to a tool that
-          controls who can decrypt a file using attribute-based policies.
+          A software engineer based in Bangalore, building for the web and
+          exploring the engineering behind it.
         </motion.p>
 
         <motion.div
@@ -135,7 +134,11 @@ export default function Hero() {
                   title={item.name}
                   className="inline-flex items-center justify-center text-slate-500 hover:text-slate-950 dark:text-[#a4a4a4] dark:hover:text-[#efd395] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 dark:focus-visible:ring-offset-[#131313] rounded-sm"
                 >
-                  <SocialIcon id={item.id} variant="solid" className="w-5 h-5" />
+                  <SocialIcon
+                    id={item.id}
+                    variant="solid"
+                    className="w-5 h-5"
+                  />
                 </Link>
               );
             })}

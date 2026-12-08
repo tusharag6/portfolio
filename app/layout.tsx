@@ -27,18 +27,18 @@ const SatisfyFont = Satisfy({
 });
 
 export const metadata: Metadata = {
-  title: "Tushar Agrawal — Software Engineer & Full-Stack Developer",
+  title: "Tushar Agrawal - Software Engineer & Full-Stack Developer",
   description:
     "Software Engineer at Capgemini in Bangalore building full-stack web and mobile applications.",
   openGraph: {
-    title: "Tushar Agrawal — Software Engineer & Full-Stack Developer",
+    title: "Tushar Agrawal - Software Engineer & Full-Stack Developer",
     description:
       "Software Engineer at Capgemini in Bangalore building full-stack web and mobile applications.",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Tushar Agrawal — Software Engineer & Full-Stack Developer",
+    title: "Tushar Agrawal - Software Engineer & Full-Stack Developer",
     description:
       "Software Engineer at Capgemini in Bangalore building full-stack web and mobile applications.",
   },

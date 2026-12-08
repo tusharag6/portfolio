@@ -5,18 +5,18 @@ import { getPublishedPosts } from "@/lib/blog";
 import BlogArchiveList from "@/components/blog-archive-list";
 
 export const metadata: Metadata = {
-  title: "Blog — Tushar Agrawal",
+  title: "Blog - Tushar Agrawal",
   description:
     "Notes on full-stack engineering, cryptography, real-time apps, and projects.",
   openGraph: {
-    title: "Blog — Tushar Agrawal",
+    title: "Blog - Tushar Agrawal",
     description:
       "Notes on full-stack engineering, cryptography, real-time apps, and projects.",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Blog — Tushar Agrawal",
+    title: "Blog - Tushar Agrawal",
     description:
       "Notes on full-stack engineering, cryptography, real-time apps, and projects.",
   },

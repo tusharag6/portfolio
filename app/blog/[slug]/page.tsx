@@ -26,20 +26,20 @@ export async function generateMetadata({
   const post = await getPublishedPostBySlug(slug);
 
   if (!post) {
-    return { title: "Post not found — Tushar Agrawal" };
+    return { title: "Post not found - Tushar Agrawal" };
   }
 
   return {
-    title: `${post.title} — Tushar Agrawal`,
+    title: `${post.title} - Tushar Agrawal`,
     description: post.summary || post.title,
     openGraph: {
-      title: `${post.title} — Tushar Agrawal`,
+      title: `${post.title} - Tushar Agrawal`,
       description: post.summary || post.title,
       type: "article",
     },
     twitter: {
       card: "summary_large_image",
-      title: `${post.title} — Tushar Agrawal`,
+      title: `${post.title} - Tushar Agrawal`,
       description: post.summary || post.title,
     },
   };

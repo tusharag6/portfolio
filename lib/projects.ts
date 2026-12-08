@@ -50,14 +50,14 @@ export const projects: Project[] = [
     description:
       "Fine-grained file access control built on Ciphertext-Policy Attribute-Based Encryption. Owners define attribute policies so only matching credentials can decrypt a document.",
     context:
-      "In conventional encryption, sharing a file means encrypting it for specific people’s public keys or trusting a central server to enforce an access-control list before serving plaintext. Ciphertext-Policy Attribute-Based Encryption (CP-ABE) bakes the access rule—such as (department:engineering AND clearance:confidential) OR role:admin—directly into the ciphertext. Anyone can store the encrypted file, and only users whose cryptographic keys carry attributes satisfying the boolean policy can recover the data.",
+      "In standard encryption, sharing a file means encrypting it for specific recipients or relying on a server to check an access list before serving it. With Ciphertext-Policy Attribute-Based Encryption (CP-ABE), the access rule, such as (department:engineering AND clearance:confidential) OR role:admin, is stored inside the ciphertext itself. Anyone can host the encrypted file, and only users whose attribute keys satisfy that rule can decrypt it.",
     overview:
-      "I implemented the core single-authority CP-ABE cryptosystem from the original Bethencourt–Sahai–Waters construction alongside an extension toward decentralized Multi-Authority ABE (Lewko–Waters) in Java 21 using the JPBC pairing library. Because pairing operations are too slow for arbitrary file sizes, the backend uses hybrid encryption: files are encrypted symmetrically with AES, and CP-ABE protects the AES key under the access-policy tree. A React and Tailwind dashboard wraps key generation, policy creation, file encryption, and decryption.",
+      "I built the single-authority CP-ABE scheme from the Bethencourt-Sahai-Waters paper alongside a decentralized Multi-Authority ABE mode based on Lewko-Waters, written in Java 21 with the JPBC pairing library. Pairing math is too slow for large files, so the backend encrypts files with AES first and only encrypts the AES key under the CP-ABE policy tree. A React and Tailwind web app handles key generation, policy editing, encryption, and decryption.",
     highlights: [
       "Implemented setup, keygen, encrypt, and decrypt in Spring Boot over Type-A bilinear pairing curves (JPBC), using Shamir-style polynomial secret sharing across policy-tree nodes and Lagrange interpolation during decryption.",
-      "Built an infix-to-postfix boolean policy parser so compound AND/OR rules convert cleanly into evaluable access trees.",
-      "Extended the service with Multi-Authority ABE primitives—global pairing parameters, per-authority public/secret keys, an attribute-to-authority mapping function T(attribute), and random-oracle hashing—alongside JWT auth and activity tracking.",
-      "Personally built the /setup and /keygen APIs, the postfix policy conversion utility, and the landing, auth, and onboarding flows with teammates R Lalith and Asif Ali Khan.",
+      "Built an infix-to-postfix boolean policy parser to convert compound AND/OR rules into access trees.",
+      "Added Multi-Authority ABE support with global pairing parameters, per-authority keys, an attribute-to-authority mapping T(attribute), and random-oracle hashing, plus JWT auth and activity logs.",
+      "I built the /setup and /keygen APIs, the postfix policy converter, and the landing, auth, and onboarding pages with teammates R Lalith and Asif Ali Khan.",
     ],
     papers: [
       {
@@ -105,14 +105,14 @@ export const projects: Project[] = [
     description:
       "Collaborative whiteboard for sketching, freehand drawing, and diagramming with live cursors, CRDT sync, and private boards.",
     context:
-      "A collaborative canvas feels responsive only when local drawing happens at frame rate while concurrent edits from multiple people merge without clobbering each other—even across brief disconnects. Synapse explores building that local-first architecture from scratch without relying on a hosted whiteboard SDK.",
+      "A shared canvas needs local drawing to stay instant while concurrent edits from multiple users merge without conflicts, even across brief disconnects. I built Synapse from scratch instead of wrapping a hosted whiteboard SDK.",
     overview:
-      "Each board is backed by a Yjs CRDT document synced over authenticated WebSockets, paired with an HTML5 canvas built on Konva and Rough.js. Position updates are committed as single pairs so concurrent drags never interleave coordinates, while ephemeral presence channels broadcast named collaborator cursors separately from durable board history.",
+      "Each board syncs a Yjs CRDT document over authenticated WebSockets and renders on an HTML5 canvas using Konva and Rough.js. Clients commit each node's (x, y) position as a single pair so concurrent drags never mix coordinates, and presence channels broadcast live named cursors separately from saved board history.",
     highlights: [
-      "Canvas tools for hand-drawn-style rectangles, ellipses, diamonds, architecture blocks, sticky notes, standalone text, freehand pen strokes, and multi-selection (box select + Shift-click).",
-      "Per-user undo and redo tracking so reverting a move or stroke leaves other collaborators’ concurrent edits untouched.",
+      "Canvas tools for rough-drawn rectangles, ellipses, diamonds, architecture blocks, sticky notes, standalone text, freehand pen strokes, and multi-selection with box select or Shift-click.",
+      "Per-user undo and redo tracking so reverting a move or stroke leaves other collaborators' concurrent edits untouched.",
       "Append-only binary Yjs update persistence in PostgreSQL via Drizzle ORM with client-generated submission IDs for idempotent reconnect recovery.",
-      "Private boards, editor invite links, and session checks enforced by Better Auth on both HTTP endpoints and WebSocket rooms, verified with multi-context Playwright tests.",
+      "Private boards, editor invite links, and Better Auth session checks across HTTP routes and WebSocket rooms, verified with multi-context Playwright tests.",
     ],
     image: "/synapse.svg",
     imageAlt:
@@ -138,13 +138,13 @@ export const projects: Project[] = [
     description:
       "Cross-platform accommodation booking app with search filters and listing views, built with React Native and Express.",
     context:
-      "Built to practice designing and wiring an end-to-end mobile booking journey—handling multi-screen navigation, date-range calculations, form validation, and live API state rather than static mock data.",
+      "I built Homestead to practice a full mobile booking flow, handling multi-screen navigation, date-range math, form validation, and live API state instead of static mock data.",
     overview:
-      "Homestead pairs a React Native client with a separate Express REST API (homestead-api). Travelers move from onboarding and authentication into an explore feed, inspect property details, pick stay dates on a calendar, review itemized pricing, and manage their profile.",
+      "Homestead pairs a React Native app with a separate Express REST API in homestead-api. Users sign in, browse the explore feed, inspect property details, pick stay dates on a calendar, review itemized pricing, and update their profile.",
     highlights: [
       "Full mobile flow across onboarding, email/Google sign-in, sign-up validation, explore feed, listing details, calendar date-range picker, booking confirmation, and profile management.",
       "Dedicated Node.js and Express backend (homestead-api) with database seeding, authentication, and listing/profile endpoints.",
-      "Consistent component styling across screens using Tailwind utilities for React Native.",
+      "Shared styling across screens using Tailwind utilities for React Native.",
     ],
     image: "/homestead.jpg",
     imageAlt: "Homestead mobile app listing view and search bar",
@@ -204,13 +204,13 @@ export const projects: Project[] = [
   {
     slug: "stylefusion",
     title: "Stylefusion",
-    tagline: "Full-stack men’s fashion e-commerce storefront",
+    tagline: "Full-stack men's fashion e-commerce storefront",
     description:
-      "Full-stack men’s fashion storefront with category browsing, search, and cart flows built on the MERN stack.",
+      "Full-stack men's fashion storefront with category browsing, search, and cart flows built on the MERN stack.",
     context:
-      "An end-to-end e-commerce build inspired by British menswear retailer Charles Tyrwhitt, created to cover multi-category storefront navigation, stateful cart totals, and authenticated order persistence.",
+      "A full-stack storefront modeled after menswear retailer Charles Tyrwhitt, built to practice multi-category browsing, stateful cart totals, and authenticated order history.",
     overview:
-      "Stylefusion connects a React storefront to a Node.js, Express, and MongoDB backend. Shoppers browse collections by garment category, filter shirts by size and color, configure product options, manage their shopping bag, and track past orders inside an authenticated account area.",
+      "Stylefusion connects a React storefront to an Express and MongoDB backend. Users browse garment categories, filter shirts by size and color, pick sizes and quantities, update their bag, and view past orders in their account.",
     highlights: [
       "Category navigation across Shirts, Polos, Suits, Trousers, Knitwear, Jackets, Shoes, and Accessories with search and sorting.",
       "Product detail view with size/quantity selection, multibuy discount tiers, and stateful bag updates.",

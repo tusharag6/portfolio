@@ -51,7 +51,7 @@ const Blogs = ({ posts = [] }: { posts?: BlogPostMeta[] }) => {
                 Publishing soon
               </span>
               <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-[#a4a4a4] leading-relaxed">
-                No articles published yet—first posts are on the way over the
+                No articles published yet. First posts are on the way over the
                 next few days.
               </p>
             </div>

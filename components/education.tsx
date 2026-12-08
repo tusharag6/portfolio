@@ -11,14 +11,14 @@ import {
 const backgroundItems = [
   {
     id: 1,
-    period: "Aug 2025 — Present",
+    period: "Aug 2025 - Present",
     title: "Capgemini Technology Services India",
     detail: "Software Engineer · Bangalore",
     category: "Experience",
   },
   {
     id: 2,
-    period: "Dec 2021 — Jun 2025",
+    period: "Dec 2021 - Jun 2025",
     title: "Silicon University, Odisha",
     detail: "B.Tech in Computer Engineering",
     category: "Education",
