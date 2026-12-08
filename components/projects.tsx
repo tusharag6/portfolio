@@ -8,7 +8,7 @@ import {
   Home,
   LayoutGrid,
   Lock,
-  Menu,
+  List,
   PenTool,
   ShieldCheck,
   ShoppingBag,
@@ -25,6 +25,9 @@ import { projects, type Project } from "@/lib/projects";
 
 type ViewMode = "list" | "grid";
 
+// Retain the chosen view when the visitor returns from a case study.
+let lastProjectView: ViewMode = "grid";
+
 type ProjectVisualMeta = {
   icon: React.ComponentType<{ className?: string }>;
   badgeClass: string;
@@ -32,7 +35,6 @@ type ProjectVisualMeta = {
   secondaryCard:
     | { kind: "image"; src: string }
     | { kind: "note"; heading: string; lines: string[] };
-  metaLines: [string, string];
 };
 
 const PROJECT_VISUALS: Record<string, ProjectVisualMeta> = {
@@ -46,7 +48,6 @@ const PROJECT_VISUALS: Record<string, ProjectVisualMeta> = {
       heading: "Papers",
       lines: ["BSW '07", "Lewko-Waters"],
     },
-    metaLines: ["Featured", "Open Source"],
   },
   synapse: {
     icon: PenTool,
@@ -58,7 +59,6 @@ const PROJECT_VISUALS: Record<string, ProjectVisualMeta> = {
       heading: "Realtime",
       lines: ["Yjs CRDT", "WebSockets"],
     },
-    metaLines: ["Active", "Private Repo"],
   },
   homestead: {
     icon: Home,
@@ -69,7 +69,6 @@ const PROJECT_VISUALS: Record<string, ProjectVisualMeta> = {
       kind: "image",
       src: "/projects/homestead/date-picker.jpg",
     },
-    metaLines: ["Mobile + API", "9 Screens"],
   },
   stylefusion: {
     icon: ShoppingBag,
@@ -80,7 +79,6 @@ const PROJECT_VISUALS: Record<string, ProjectVisualMeta> = {
       kind: "image",
       src: "/projects/stylefusion/6.png",
     },
-    metaLines: ["Storefront", "7 Screens"],
   },
 };
 
@@ -94,13 +92,12 @@ const DEFAULT_VISUAL: ProjectVisualMeta = {
     heading: "Overview",
     lines: ["Case Study"],
   },
-  metaLines: ["Project", "Details"],
 };
 
 const FAN_CARD_CLASS =
   "relative w-[106px] h-[78px] rounded-xl border border-slate-200/90 dark:border-[#4b4a48]/80 bg-white dark:bg-[#1b1b1a] shadow-md dark:shadow-[0_8px_20px_rgba(0,0,0,0.45)] overflow-hidden shrink-0";
 
-/** Decorative 4-card fanned preview tray revealed at the bottom edge of a hovered row. */
+/** Decorative previews share a fixed slot so hovering leaves the list in place. */
 function ProjectHoverFan({
   project,
   visual,
@@ -110,7 +107,6 @@ function ProjectHoverFan({
   visual: ProjectVisualMeta;
   active: boolean;
 }) {
-  const stackLines = project.technologies.slice(0, 3);
   const fanTransition = { duration: 0.42, ease: EASE_SMOOTH };
 
   const cards: Array<{
@@ -167,42 +163,6 @@ function ProjectHoverFan({
           </div>
         ),
     },
-    {
-      key: "stack",
-      yActive: 2,
-      rotateActive: 2,
-      rotateIdle: 0,
-      extraClass: "-ml-3 p-2.5 flex flex-col gap-1",
-      content: stackLines.map((tech, idx) => (
-        <span
-          key={tech}
-          className={
-            idx === 0
-              ? "text-[11px] font-medium text-slate-900 dark:text-[#f2efe8] leading-tight truncate"
-              : "font-mono text-[11px] text-slate-500 dark:text-[#a4a4a4] leading-tight truncate"
-          }
-        >
-          {tech}
-        </span>
-      )),
-    },
-    {
-      key: "meta",
-      yActive: 8,
-      rotateActive: 6,
-      rotateIdle: 2,
-      extraClass: "-ml-3 p-2.5 flex flex-col gap-1",
-      content: (
-        <>
-          <span className="text-[11px] font-medium text-slate-900 dark:text-[#efd395] leading-tight truncate">
-            {visual.metaLines[0]}
-          </span>
-          <span className="font-mono text-[11px] text-slate-500 dark:text-[#a4a4a4] leading-tight truncate">
-            {visual.metaLines[1]}
-          </span>
-        </>
-      ),
-    },
   ];
 
   return (
@@ -210,14 +170,12 @@ function ProjectHoverFan({
       aria-hidden="true"
       initial={false}
       animate={{
-        height: active ? 84 : 0,
         opacity: active ? 1 : 0,
       }}
       transition={{
-        height: { duration: 0.4, ease: EASE_SMOOTH },
         opacity: { duration: 0.28, ease: "easeOut" },
       }}
-      className="hidden sm:block overflow-hidden pointer-events-none"
+      className="relative hidden md:block w-52 h-[84px] shrink-0 overflow-hidden pointer-events-none"
     >
       <div className="pt-1 h-[84px] flex items-end justify-center [mask-image:linear-gradient(to_bottom,black_62%,transparent_100%)]">
         <div className="flex items-end justify-center">
@@ -288,60 +246,58 @@ function ProjectListRow({
             : "border-transparent bg-transparent shadow-none"
         }`}
       >
-        <div>
-          <div className="py-3.5 flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
-              <div
-                className={`w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 shadow-2xs transition-transform duration-300 ease-out ${
-                  active ? "scale-[1.03]" : ""
-                } ${visual.badgeClass}`}
-              >
-                <Icon className="w-5 h-5" aria-hidden="true" />
-              </div>
-
-              <div className="min-w-0">
-                <div className="flex items-center gap-2">
-                  <h3 className="text-base sm:text-[17px] font-semibold tracking-tight text-slate-950 dark:text-[#f2efe8] truncate">
-                    {project.title}
-                  </h3>
-                  {project.wip && (
-                    <span className="inline-flex items-center rounded-full bg-amber-50 dark:bg-[#efd395]/12 px-2 py-0.5 font-mono text-[11px] font-medium text-amber-800 dark:text-[#efd395] ring-1 ring-inset ring-amber-600/20 dark:ring-[#efd395]/35 shrink-0">
-                      Active
-                    </span>
-                  )}
-                  {project.privateRepo && (
-                    <span
-                      className="inline-flex items-center text-slate-600 dark:text-[#92908c] shrink-0"
-                      title="Private repository"
-                    >
-                      <span className="text-[11px]">Private<span className="sr-only"> repository</span></span>
-                      <Lock className="w-3 h-3" aria-hidden="true" />
-                    </span>
-                  )}
-                </div>
-
-                <p className="mt-0.5 text-sm text-slate-600 dark:text-[#a4a4a4] truncate">
-                  {project.tagline}
-                </p>
-              </div>
+        <div className="py-3.5 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
+            <div
+              className={`w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 shadow-2xs transition-transform duration-300 ease-out ${
+                active ? "scale-[1.03]" : ""
+              } ${visual.badgeClass}`}
+            >
+              <Icon className="w-5 h-5" aria-hidden="true" />
             </div>
 
-            <div className="flex items-center gap-2.5 shrink-0">
-              <span className="hidden sm:inline font-mono text-xs text-slate-500 dark:text-[#92908c]">
-                {visual.rightCue}
-              </span>
-              <ArrowRight
-                className={`w-4 h-4 transition-all duration-300 ease-out ${
-                  active
-                    ? "text-slate-950 dark:text-[#efd395] translate-x-0.5 opacity-100"
-                    : "text-slate-600 dark:text-[#92908c] sm:opacity-0 sm:-translate-x-1"
-                }`}
-                aria-hidden="true"
-              />
+            <div className="min-w-0">
+              <div className="flex items-center gap-2">
+                <h3 className="text-base sm:text-[17px] font-semibold tracking-tight text-slate-950 dark:text-[#f2efe8] truncate">
+                  {project.title}
+                </h3>
+                {project.wip && (
+                  <span className="inline-flex items-center rounded-full bg-amber-50 dark:bg-[#efd395]/12 px-2 py-0.5 font-mono text-[11px] font-medium text-amber-800 dark:text-[#efd395] ring-1 ring-inset ring-amber-600/20 dark:ring-[#efd395]/35 shrink-0">
+                    Active
+                  </span>
+                )}
+                {project.privateRepo && (
+                  <span
+                    className="inline-flex items-center text-slate-600 dark:text-[#92908c] shrink-0"
+                    title="Private repository"
+                  >
+                    <span className="text-[11px]">Private<span className="sr-only"> repository</span></span>
+                    <Lock className="w-3 h-3" aria-hidden="true" />
+                  </span>
+                )}
+              </div>
+
+              <p className="mt-0.5 text-sm text-slate-600 dark:text-[#a4a4a4] truncate">
+                {project.tagline}
+              </p>
+              <span className="sm:hidden font-mono text-xs text-slate-600 dark:text-[#92908c]">{visual.rightCue}</span>
             </div>
           </div>
 
           <ProjectHoverFan project={project} visual={visual} active={active} />
+          <div className="flex items-center gap-2.5 shrink-0">
+            <span className="hidden sm:inline font-mono text-xs text-slate-500 dark:text-[#92908c]">
+              {visual.rightCue}
+            </span>
+            <ArrowRight
+              className={`w-4 h-4 transition-all duration-300 ease-out ${
+                active
+                  ? "text-slate-950 dark:text-[#efd395] translate-x-0.5 opacity-100"
+                  : "text-slate-600 dark:text-[#92908c] sm:opacity-0 sm:-translate-x-1"
+              }`}
+              aria-hidden="true"
+            />
+          </div>
         </div>
       </Link>
     </motion.li>
@@ -366,7 +322,7 @@ function ProjectGridView() {
           href={`/projects/${featuredProject.slug}`}
           className="block bg-slate-100/75 dark:bg-[#1b1b1a] border-b border-slate-200/80 dark:border-[#4b4a48]/55 pt-4 px-4 sm:pt-7 sm:px-8 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-inset"
         >
-          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-t-xl border border-b-0 border-slate-200/90 dark:border-[#4b4a48]/70 bg-white shadow-sm">
+          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-t-xl border border-b-0 border-slate-200/90 dark:border-[#4b4a48]/70 bg-white dark:bg-[#1b1b1a] shadow-sm">
             <Image
               src={featuredProject.image}
               alt={featuredProject.imageAlt}
@@ -402,6 +358,11 @@ function ProjectGridView() {
                   {tech}
                 </span>
               ))}
+              {featuredProject.technologies.length > 4 && (
+                <span className="self-center font-mono text-[11px] text-slate-600 dark:text-[#c7c4bc]">
+                  +{featuredProject.technologies.length - 4}<span className="sr-only"> more technologies</span>
+                </span>
+              )}
             </div>
           </div>
 
@@ -458,7 +419,7 @@ function ProjectGridView() {
                   alt={project.imageAlt}
                   fill
                   sizes="(max-width: 768px) 100vw, 270px"
-                  className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                  className={project.portraitImage || project.image.endsWith(".svg") ? "object-contain" : "object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"}
                 />
               </div>
 
@@ -503,6 +464,11 @@ function ProjectGridView() {
                       {tech}
                     </span>
                   ))}
+                  {project.technologies.length > 4 && (
+                    <span className="self-center font-mono text-[11px] text-slate-600 dark:text-[#c7c4bc]">
+                      +{project.technologies.length - 4}<span className="sr-only"> more technologies</span>
+                    </span>
+                  )}
                 </div>
               </div>
             </Link>
@@ -515,7 +481,7 @@ function ProjectGridView() {
 
 /** Home Projects section with card grid default and List/Grid toggle. */
 const Projects = () => {
-  const [viewMode, setViewMode] = useState<ViewMode>("grid");
+  const [viewMode, setViewMode] = useState<ViewMode>(lastProjectView);
   const [activeSlug, setActiveSlug] = useState<string | null>(null);
 
   return (
@@ -545,6 +511,7 @@ const Projects = () => {
             type="button"
             onClick={() => {
               setActiveSlug(null);
+              lastProjectView = "list";
               setViewMode("list");
             }}
             aria-label="Compact list view"
@@ -564,12 +531,14 @@ const Projects = () => {
                 className="absolute inset-0 rounded-md bg-slate-100 dark:bg-[#262625]"
               />
             )}
-            <Menu className="relative z-10 w-4 h-4" aria-hidden="true" />
+            <List className="relative z-10 w-4 h-4" aria-hidden="true" />
+            <span className="relative ml-1 font-mono text-xs">List</span>
           </button>
           <button
             type="button"
             onClick={() => {
               setActiveSlug(null);
+              lastProjectView = "grid";
               setViewMode("grid");
             }}
             aria-label="Card grid view"
@@ -590,6 +559,7 @@ const Projects = () => {
               />
             )}
             <LayoutGrid className="relative z-10 w-4 h-4" aria-hidden="true" />
+            <span className="relative ml-1 font-mono text-xs">Grid</span>
           </button>
         </div>
       </motion.div>

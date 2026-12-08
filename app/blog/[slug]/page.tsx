@@ -62,7 +62,6 @@ export default async function BlogPostPage({
 
   return (
     <>
-      <BlogReadingProgress />
       <main className="pt-4 pb-14">
         <Link
           href="/blog"
@@ -79,7 +78,7 @@ export default async function BlogPostPage({
               : "mt-8 max-w-3xl"
           }
         >
-          <article id="blog-article" className={hasToc ? "min-w-0 lg:grid lg:grid-cols-[minmax(0,1fr)_208px] lg:gap-x-10 lg:items-start lg:[&>*:not(aside)]:col-start-1" : "min-w-0"}>
+          <BlogReadingProgress className={hasToc ? "min-w-0 lg:grid lg:grid-cols-[minmax(0,1fr)_208px] lg:gap-x-10 lg:items-start lg:[&>*:not(aside)]:col-start-1" : "min-w-0"}>
             <header className="pb-6">
               <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-500 dark:text-[#92908c]">
                 <time dateTime={post.date}>{formatPostDate(post.date)}</time>
@@ -142,7 +141,7 @@ export default async function BlogPostPage({
                 Home
               </Link>
             </div>
-          </article>
+          </BlogReadingProgress>
 
         </div>
       </main>

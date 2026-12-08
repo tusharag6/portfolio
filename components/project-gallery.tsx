@@ -43,7 +43,7 @@ export default function ProjectGallery({
       orientation === "portrait"
         ? 256
         : Math.max(320, Math.round(el.clientWidth * 0.78));
-    el.scrollBy({ left: direction * step, behavior: "smooth" });
+    el.scrollBy({ left: direction * step });
   };
 
   return (
@@ -84,7 +84,7 @@ export default function ProjectGallery({
           role="region"
           tabIndex={0}
           aria-label="Project screens gallery"
-          className="flex gap-4 overflow-x-auto px-3 pt-1 scroll-px-3 snap-x snap-mandatory scroll-smooth pb-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#1b1b1a] rounded-xl"
+          className="flex gap-4 overflow-x-auto px-3 pt-1 scroll-px-3 snap-x snap-mandatory motion-safe:scroll-smooth pb-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#1b1b1a] rounded-xl"
         >
           {screens.map((screen, index) => (
             <figure
@@ -101,8 +101,8 @@ export default function ProjectGallery({
                 aria-label={`Zoom ${screen.caption} screen`}
                 className={
                   orientation === "portrait"
-                    ? "group relative block aspect-[9/19] w-full overflow-hidden rounded-xl border border-slate-200/90 dark:border-[#4b4a48]/70 bg-white shadow-xs cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395]"
-                    : "group relative block aspect-[16/9] w-full overflow-hidden rounded-xl border border-slate-200/90 dark:border-[#4b4a48]/70 bg-white shadow-xs cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395]"
+                    ? "group relative block aspect-[9/19] w-full overflow-hidden rounded-xl border border-slate-200/90 dark:border-[#4b4a48]/70 bg-white dark:bg-[#1b1b1a] shadow-xs cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395]"
+                    : "group relative block aspect-[16/9] w-full overflow-hidden rounded-xl border border-slate-200/90 dark:border-[#4b4a48]/70 bg-white dark:bg-[#1b1b1a] shadow-xs cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395]"
                 }
               >
                 <Image

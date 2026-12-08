@@ -16,7 +16,8 @@ export default function BlogArticleBody({
     const pres = Array.from(root.querySelectorAll("pre"));
 
     for (const pre of pres) {
-      if (pre.querySelector("[data-code-toolbar]")) continue;
+      const wrapper = pre.closest(".code-block");
+      if (!wrapper) continue;
 
       pre.tabIndex = 0;
       const codeEl = pre.querySelector("code");
@@ -61,7 +62,7 @@ export default function BlogArticleBody({
       btn.addEventListener("click", onClick);
       toolbar.appendChild(langSpan);
       toolbar.appendChild(btn);
-      pre.appendChild(toolbar);
+      wrapper.prepend(toolbar);
 
       cleanups.push(() => {
         btn.removeEventListener("click", onClick);

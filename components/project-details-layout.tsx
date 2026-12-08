@@ -1,8 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import { Maximize2, PanelRight } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
-import { EASE_FLUID } from "@/lib/motion";
+import { motion } from "motion/react";
 
 type ProjectDetailsLayoutProps = {
   mainContent: React.ReactNode;
@@ -41,41 +40,15 @@ export default function ProjectDetailsLayout({
         </motion.button>
       </div>
 
-      <AnimatePresence mode="wait" initial={false}>
-        {isFullWidth ? (
-          <motion.div
-            key="full"
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.22, ease: EASE_FLUID }}
-            className="space-y-8"
-          >
-            <aside className="pb-6 grid grid-cols-1 md:grid-cols-3 gap-8">
-              <div className={articleSection ? "md:col-span-2" : "md:col-span-3"}>
-                {stackSection}
-              </div>
-              {articleSection && <div>{articleSection}</div>}
-            </aside>
-            <div className="space-y-8">{mainContent}</div>
-          </motion.div>
-        ) : (
-          <motion.div
-            key="sidebar"
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.22, ease: EASE_FLUID }}
-            className="grid grid-cols-1 md:grid-cols-3 gap-8"
-          >
-            <div className="md:col-span-2 space-y-8">{mainContent}</div>
-            <aside className="space-y-8">
-              {stackSection}
-              {articleSection}
-            </aside>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <div className={isFullWidth ? "space-y-8" : "grid gap-8 md:grid-cols-3"}>
+        <div className="min-w-0 space-y-8 md:col-span-2 [&_p]:max-w-2xl [&_ul]:max-w-2xl">
+          {mainContent}
+        </div>
+        <aside className={isFullWidth ? "grid gap-8 md:grid-cols-2" : "space-y-8"}>
+          {stackSection}
+          {articleSection}
+        </aside>
+      </div>
     </div>
   );
 }

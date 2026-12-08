@@ -63,6 +63,16 @@ function collectHeadings(node: HastNode, out: BlogHeading[]) {
       typeof node.properties?.id === "string" ? node.properties.id : "";
     const text = extractText(node).trim();
     if (id && text) {
+      node.children?.push({
+        type: "element",
+        tagName: "a",
+        properties: {
+          href: `#${encodeURIComponent(id)}`,
+          className: ["heading-anchor"],
+          ariaLabel: `Link to ${text}`,
+        },
+        children: [{ type: "text", value: "#" }],
+      });
       out.push({
         id,
         text,
@@ -75,6 +85,19 @@ function collectHeadings(node: HastNode, out: BlogHeading[]) {
       collectHeadings(child, out);
     }
   }
+}
+
+function wrapArticleBlocks(node: HastNode) {
+  node.children = node.children?.map((child) => {
+    wrapArticleBlocks(child);
+    if (child.tagName !== "table" && child.tagName !== "pre") return child;
+    return {
+      type: "element",
+      tagName: "div",
+      properties: { className: [child.tagName === "pre" ? "code-block" : "table-scroll"] },
+      children: [child],
+    };
+  });
 }
 
 function computeReadingTime(markdown: string): string {
@@ -184,6 +207,7 @@ export const getPublishedPostBySlug = cache(async function getPublishedPostBySlu
       },
       keepBackground: false,
     })
+    .use(() => wrapArticleBlocks)
     .use(rehypeStringify)
     .process(body);
 

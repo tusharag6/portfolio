@@ -116,7 +116,7 @@ export default function ImageLightbox({
                   onSelect((activeIndex - 1 + screens.length) % screens.length);
                 }}
                 aria-label="Previous screen"
-                className="mr-2 sm:mr-4 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#4b4a48] bg-[#262625]/90 text-[#f2efe8] hover:border-[#efd395]/60 hover:text-[#efd395] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#efd395]"
+                className="absolute left-2 z-10 sm:static sm:mr-4 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#4b4a48] bg-[#262625]/90 text-[#f2efe8] hover:border-[#efd395]/60 hover:text-[#efd395] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#efd395]"
               >
                 <ChevronLeft className="w-5 h-5" aria-hidden="true" />
               </button>
@@ -128,7 +128,7 @@ export default function ImageLightbox({
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.25, ease: EASE_FLUID }}
-              className="relative h-full min-w-0 flex-1 items-center justify-center overflow-hidden rounded-xl border border-[#4b4a48]/80 bg-white shadow-2xl"
+              className="relative h-full min-w-0 flex-1 items-center justify-center overflow-hidden rounded-xl border border-[#4b4a48]/80 bg-white dark:bg-[#1b1b1a] shadow-2xl"
             >
               <Image src={current.src} alt={current.alt} fill
                 sizes="(max-width: 1024px) 92vw, 1024px"
@@ -143,7 +143,7 @@ export default function ImageLightbox({
                   onSelect((activeIndex + 1) % screens.length);
                 }}
                 aria-label="Next screen"
-                className="ml-2 sm:ml-4 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#4b4a48] bg-[#262625]/90 text-[#f2efe8] hover:border-[#efd395]/60 hover:text-[#efd395] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#efd395]"
+                className="absolute right-2 z-10 sm:static sm:ml-4 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#4b4a48] bg-[#262625]/90 text-[#f2efe8] hover:border-[#efd395]/60 hover:text-[#efd395] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#efd395]"
               >
                 <ChevronRight className="w-5 h-5" aria-hidden="true" />
               </button>
