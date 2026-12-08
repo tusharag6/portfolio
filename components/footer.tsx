@@ -268,7 +268,9 @@ export default function Footer() {
               )}
             </AnimatePresence>
           </button>
-          <span role="status" className="font-mono text-xs">{copyFailed ? "Copy failed. Select the address: " : ""}{SITE_EMAIL}<span className="sr-only">{copied ? " copied" : ""}</span></span>
+          <span role="status" className={copyFailed ? "font-mono text-xs" : "sr-only"}>
+            {copyFailed ? "Could not copy the email address. Try again." : copied ? "Email copied" : ""}
+          </span>
         </div>
 
         <div className="mt-6 space-y-1 text-sm text-slate-500 dark:text-[#92908c] leading-relaxed">

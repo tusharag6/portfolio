@@ -66,7 +66,8 @@ export default function Hero() {
           transition={{ duration: 0.4, delay: 0.06, ease: EASE_FLUID }}
           className="text-slate-600 dark:text-[#a4a4a4] text-base sm:text-lg leading-relaxed mt-6"
         >
-          Software Engineer at Capgemini in Bangalore. I build web applications and systems, from encrypted file sharing to Synapse.
+          A software engineer based in Bangalore, building for the web and
+          exploring the engineering behind it.
         </motion.p>
 
         <motion.div
@@ -108,7 +109,9 @@ export default function Hero() {
               )}
             </AnimatePresence>
           </motion.button>
-          <span role="status" className="font-mono text-xs">{copyFailed ? "Copy failed. Select the address: " : ""}{SITE_EMAIL}<span className="sr-only">{copied ? " copied" : ""}</span></span>
+          <span role="status" className={copyFailed ? "font-mono text-xs" : "sr-only"}>
+            {copyFailed ? "Could not copy the email address. Try again." : copied ? "Email copied" : ""}
+          </span>
 
           <a
             href="/resume.pdf"
