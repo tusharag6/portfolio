@@ -343,7 +343,7 @@
       "Don't apply Champagne Gold (#efd395) fills or text onto Daylight Paper (#f8fafc) light-mode surfaces where contrast degrades.",
       "Don't use Satisfy cursive anywhere outside the footer sign-off or set multi-sentence prose in JetBrains Mono.",
       "Don't add heavy drop shadows to cards or rows at rest; reserve deeper shadows for modal overlays and active hover previews.",
-      "Don't replace hairline section dividers or generous 56px vertical spacing with boxed containers around Background, Currently, or Blog list rows."
+      "Don't replace hairline section dividers or generous 56px vertical spacing with boxed containers around Background or Blog list rows."
     ]
   }
 }

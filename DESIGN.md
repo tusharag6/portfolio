@@ -190,7 +190,7 @@ A restrained single-accent system that shifts polarity from crisp monochrome sla
 
 ### Hierarchy
 - **Display** (`600` semibold, `1.875rem` / `30px` mobile to `2.25rem` / `36px` desktop, `1.11` line-height, `-0.025em` tracking): Hero greeting (`Hello, I'm Tushar.`), project case-study titles, blog index heading, and 404 title.
-- **Headline** (`600` semibold, `1.5rem` / `24px`, `1.33` line-height, `-0.025em` tracking): Top-level section headings (`Projects`, `Technical stack`, `Background`, `Blog`, `Currently`), featured project title, and blog `h2` headings.
+- **Headline** (`600` semibold, `1.5rem` / `24px`, `1.33` line-height, `-0.025em` tracking): Top-level section headings (`Projects`, `Technical stack`, `Background`, `Blog`, `Off the clock`), featured project title, and blog `h2` headings.
 - **Title** (`500`–`600` medium/semibold, `1rem`–`1.25rem` / `16px–20px`, `1.35–1.45` line-height, `-0.015em` tracking): Subheadings (`1.25rem`–`1.5rem` hero subtitle in `400` weight), compact project card titles (`1.125rem` / `18px`), experience/book/track titles (`1rem` / `16px`).
 - **Body** (`400` regular, `1rem` / `16px` standard and `1.125rem` / `18px` hero lead, `1.625` line-height, `0em` tracking): Hero bio, case-study write-ups, and blog prose (constrained to `672px`–`768px` width for comfortable `65–75ch` reading measure); supporting descriptions step down to `0.875rem` (`14px`).
 - **Label** (`500` medium or `400` regular, `0.625rem`–`0.75rem` / `10px–12px`, `1.33` line-height, `+0.04em` to `+0.05em` uppercase tracking on kickers): Mono buttons, nav items, timestamps, reading times, table-of-contents header, tech tags, and `01 - 04` tabular indices.
@@ -206,7 +206,7 @@ All pages live inside a single centered editorial shell (`896px` max width) with
 
 - **Asymmetric 1/3 + 2/3 Editorial Split (`>=768px`):** Used for Background, Blog, and the default case-study layout (`3` equal tracks on desktop, `24px`–`40px` gap) where the side column holds section framing, metadata, and stack chips while the `2/3` track carries lists and narrative prose. Project details include a desktop toggle switching to full-width reading mode.
 - **Featured + 3-Up Showcase Grid (`Projects`):** Leads with a full-width featured project card (`16:9` preview above split metadata and CTA footer), followed by a 3-column grid (`24px` gap) on desktop (`>=768px`) that stacks into one column on smaller viewports.
-- **Balanced 2-Column Split (`Currently`) & Responsive Tool Grid (`Technical stack`):** `Currently` splits Reading and Listening evenly (`2` columns at `>=768px`, `40px`–`48px` gap); `Technical stack` steps from `3` columns on mobile to `4` (`>=640px`) and `6` (`>=768px`).
+- **Balanced 2-Column Split (`Off the clock`) & Responsive Tool Grid (`Technical stack`):** `Off the clock` (`#currently`) splits the interactive bookshelf (`On the shelf`) and vinyl turntable (`On loop`) into two equal-height cards (`2` columns at `>=768px`, `40px`–`48px` gap); `Technical stack` steps from `3` columns on mobile to `4` (`>=640px`) and `6` (`>=768px`).
 - **Long-Form Reader (`BlogPostPage`):** Uses `768px` max width standalone, or expands at `>=1024px` into a flexible article track paired with a `208px` sticky right-hand table of contents (`40px` gap) whenever an article has `>=2` headings.
 - **Motion Grammar (`lib/motion.ts`):** Section entrances glide upward `12px` (`0.42s`, `EASE_FLUID: [0.22, 1, 0.36, 1]`), list/chip sequences stagger by `30ms`–`60ms`, expandable containers glide with `EASE_SMOOTH: [0.32, 0.72, 0, 1]`, and `MotionConfig reducedMotion="user"` disables non-essential displacement when system preference asks for reduced motion.
 
@@ -234,7 +234,7 @@ The form language follows a strict concentric radius hierarchy paired with open 
 - **Primary Containers (`16px` radius):** Hero portrait, featured project card, media preview and gallery outer containers, and expanded project list rows.
 - **Inner Frames & Secondary Cards (`12px` radius):** Secondary 3-up project cards, nested screenshot frames (`12px` inside `16px` frames), list-view icon tiles (`44px x 44px`), blog code blocks, and dashed empty-state containers.
 - **Micro-Tags & Segmented Thumbs (`4px`–`6px` radius):** Technology stack chips, article tags, inline code spans, code copy button, and List/Grid view switcher buttons inside an `8px`-radius capsule.
-- **Hairline Lists (`1px` dividers):** `Background`, `Blog`, and `Currently` rows use open horizontal hairline dividers (`Hairline Mist` in light mode / `Umber Hairline` at `55%` opacity in dark mode) with no outer card border so editorial lists stay airy.
+- **Hairline Lists (`1px` dividers):** `Background` and `Blog` rows use open horizontal hairline dividers (`Hairline Mist` in light mode / `Umber Hairline` at `55%` opacity in dark mode) with no outer card border so editorial lists stay airy.
 
 ## Components
 
@@ -263,6 +263,9 @@ Components feel tactile and restrained — pill buttons, spring-driven segmented
 ### Interactive Project Row & Hover Fan
 - **Structure (`ProjectListRow` + `ProjectHoverFan`):** In compact List view, each project renders an open row (`14px` vertical padding) with a `44px x 44px` `12px`-rounded tinted icon tile, title, status badges, tagline, and right-aligned mono cue (`Spring · React`). On desktop pointer hover or `focus-visible`, the row wraps in a crisp `16px`-rounded card surface and smoothly expands an `84px`-high tray revealing four overlapping, gently rotated (`-6deg` to `+6deg`) `106px x 78px` preview cards masked along the bottom edge with `EASE_SMOOTH`.
 
+### Off the clock: Tactile Bookshelf & Vinyl Turntable
+- **Structure (`Currently`):** Pairs two equal-height `16px`-rounded (`20px` padding) tonal cards (`Crisp White` at `80%` / `Smoked Stone` at `85%`). The left shelf renders 5 interactive book spines (custom cloth-spine palettes with `Bookmark` markers and `-8px` / `-2deg` selection lift) above a `2:3` cover detail pane (`AnimatePresence` horizontal slide); the right turntable pairs a `112px` rotating vinyl platter (`useAnimationFrame`, damped deceleration, `useReducedMotion` guard, animated tonearm, `Pause`/`Spin` pill) with a 4-track Spotify queue carrying per-track center-label color accents (`#efd395`, `#7dd3fc`, `#fda4af`, `#a7f3d0`).
+
 ### Editorial Footer & Animated Signature
 - **Structure (`Footer` + `AnimatedSignature`):** Opens with dual tapering horizontal gradient hairlines (scaling horizontally outward from the center signature) flanking a stroke-masked `Satisfy` (`34px`) handwritten `"Tushar"` SVG animation (`prefers-reduced-motion` falls back to static text). Below sit outline social links (`X`, `GitHub`, `LinkedIn`) + inline `Copy email` confirmation, candid two-line colophon, live `Asia/Kolkata` IST minute clock, and `Back to top` button.
 
@@ -281,4 +284,4 @@ Components feel tactile and restrained — pill buttons, spring-driven segmented
 - Don't apply Champagne Gold (#efd395) fills or text onto Daylight Paper (#f8fafc) light-mode surfaces where contrast degrades.
 - Don't use Satisfy cursive anywhere outside the footer sign-off or set multi-sentence prose in JetBrains Mono.
 - Don't add heavy drop shadows to cards or rows at rest; reserve deeper shadows for modal overlays and active hover previews.
-- Don't replace hairline section dividers or generous 56px vertical spacing with boxed containers around Background, Currently, or Blog list rows.
+- Don't replace hairline section dividers or generous 56px vertical spacing with boxed containers around Background or Blog list rows.
