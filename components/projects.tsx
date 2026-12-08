@@ -153,7 +153,7 @@ function ProjectHoverFan({
           />
         ) : (
           <div className="p-2.5 flex flex-col gap-1">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-[#efd395]">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-[#efd395]">
               {visual.secondaryCard.heading}
             </span>
             {visual.secondaryCard.lines.map((line) => (
@@ -179,7 +179,7 @@ function ProjectHoverFan({
           className={
             idx === 0
               ? "text-[11px] font-medium text-slate-900 dark:text-[#f2efe8] leading-tight truncate"
-              : "font-mono text-[10px] text-slate-500 dark:text-[#a4a4a4] leading-tight truncate"
+              : "font-mono text-[11px] text-slate-500 dark:text-[#a4a4a4] leading-tight truncate"
           }
         >
           {tech}
@@ -197,7 +197,7 @@ function ProjectHoverFan({
           <span className="text-[11px] font-medium text-slate-900 dark:text-[#efd395] leading-tight truncate">
             {visual.metaLines[0]}
           </span>
-          <span className="font-mono text-[10px] text-slate-500 dark:text-[#a4a4a4] leading-tight truncate">
+          <span className="font-mono text-[11px] text-slate-500 dark:text-[#a4a4a4] leading-tight truncate">
             {visual.metaLines[1]}
           </span>
         </>
@@ -305,15 +305,16 @@ function ProjectListRow({
                     {project.title}
                   </h3>
                   {project.wip && (
-                    <span className="inline-flex items-center rounded-full bg-amber-50 dark:bg-[#efd395]/12 px-2 py-0.5 font-mono text-[10px] font-medium text-amber-800 dark:text-[#efd395] ring-1 ring-inset ring-amber-600/20 dark:ring-[#efd395]/35 shrink-0">
+                    <span className="inline-flex items-center rounded-full bg-amber-50 dark:bg-[#efd395]/12 px-2 py-0.5 font-mono text-[11px] font-medium text-amber-800 dark:text-[#efd395] ring-1 ring-inset ring-amber-600/20 dark:ring-[#efd395]/35 shrink-0">
                       Active
                     </span>
                   )}
                   {project.privateRepo && (
                     <span
-                      className="inline-flex items-center text-slate-400 dark:text-[#777674] shrink-0"
+                      className="inline-flex items-center text-slate-600 dark:text-[#92908c] shrink-0"
                       title="Private repository"
                     >
+                      <span className="text-[11px]">Private<span className="sr-only"> repository</span></span>
                       <Lock className="w-3 h-3" aria-hidden="true" />
                     </span>
                   )}
@@ -326,14 +327,14 @@ function ProjectListRow({
             </div>
 
             <div className="flex items-center gap-2.5 shrink-0">
-              <span className="hidden sm:inline font-mono text-xs text-slate-500 dark:text-[#777674]">
+              <span className="hidden sm:inline font-mono text-xs text-slate-500 dark:text-[#92908c]">
                 {visual.rightCue}
               </span>
               <ArrowRight
                 className={`w-4 h-4 transition-all duration-300 ease-out ${
                   active
                     ? "text-slate-950 dark:text-[#efd395] translate-x-0.5 opacity-100"
-                    : "text-slate-400 dark:text-[#777674] sm:opacity-0 sm:-translate-x-1"
+                    : "text-slate-600 dark:text-[#92908c] sm:opacity-0 sm:-translate-x-1"
                 }`}
                 aria-hidden="true"
               />
@@ -468,22 +469,23 @@ function ProjectGridView() {
                       {project.title}
                     </h3>
                     {project.wip && (
-                      <span className="inline-flex items-center rounded-full bg-amber-50 dark:bg-[#efd395]/12 px-2 py-0.5 font-mono text-[10px] font-medium text-amber-800 dark:text-[#efd395] ring-1 ring-inset ring-amber-600/20 dark:ring-[#efd395]/35 shrink-0">
+                      <span className="inline-flex items-center rounded-full bg-amber-50 dark:bg-[#efd395]/12 px-2 py-0.5 font-mono text-[11px] font-medium text-amber-800 dark:text-[#efd395] ring-1 ring-inset ring-amber-600/20 dark:ring-[#efd395]/35 shrink-0">
                         Active
                       </span>
                     )}
                     {project.privateRepo && (
                       <span
-                        className="inline-flex items-center text-slate-400 dark:text-[#777674] shrink-0"
+                        className="inline-flex items-center text-slate-600 dark:text-[#92908c] shrink-0"
                         title="Private repository"
                       >
-                        <Lock className="w-3 h-3" aria-hidden="true" />
+                        <span className="text-[11px]">Private<span className="sr-only"> repository</span></span>
+                      <Lock className="w-3 h-3" aria-hidden="true" />
                       </span>
                     )}
                   </div>
 
                   <ArrowRight
-                    className="w-4 h-4 text-slate-400 dark:text-[#777674] shrink-0 transition-all duration-200 group-hover:text-slate-950 dark:group-hover:text-[#efd395] group-hover:translate-x-0.5"
+                    className="w-4 h-4 text-slate-600 dark:text-[#92908c] shrink-0 transition-all duration-200 group-hover:text-slate-950 dark:group-hover:text-[#efd395] group-hover:translate-x-0.5"
                     aria-hidden="true"
                   />
                 </div>
@@ -529,7 +531,7 @@ const Projects = () => {
           <h2 className="font-semibold text-2xl tracking-tight text-slate-950 dark:text-[#f2efe8]">
             Projects
           </h2>
-          <span className="font-mono text-xs text-slate-500 dark:text-[#777674]">
+          <span className="font-mono text-xs text-slate-500 dark:text-[#92908c]">
             01 - 04
           </span>
         </div>
@@ -551,7 +553,7 @@ const Projects = () => {
             className={`relative inline-flex items-center justify-center rounded-md p-1.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] ${
               viewMode === "list"
                 ? "text-slate-950 dark:text-[#efd395]"
-                : "text-slate-400 hover:text-slate-700 dark:text-[#777674] dark:hover:text-[#f2efe8]"
+                : "text-slate-600 hover:text-slate-700 dark:text-[#92908c] dark:hover:text-[#f2efe8]"
             }`}
           >
             {viewMode === "list" && (
@@ -576,7 +578,7 @@ const Projects = () => {
             className={`relative inline-flex items-center justify-center rounded-md p-1.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] ${
               viewMode === "grid"
                 ? "text-slate-950 dark:text-[#efd395]"
-                : "text-slate-400 hover:text-slate-700 dark:text-[#777674] dark:hover:text-[#f2efe8]"
+                : "text-slate-600 hover:text-slate-700 dark:text-[#92908c] dark:hover:text-[#f2efe8]"
             }`}
           >
             {viewMode === "grid" && (

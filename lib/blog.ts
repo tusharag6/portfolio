@@ -1,3 +1,4 @@
+import { cache } from "react";
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
@@ -130,7 +131,7 @@ function parsePostFile(slug: string, raw: string): {
   };
 }
 
-export function getPublishedPosts(): BlogPostMeta[] {
+export const getPublishedPosts = cache(function getPublishedPosts(): BlogPostMeta[] {
   if (!fs.existsSync(BLOG_DIR)) {
     return [];
   }
@@ -147,9 +148,9 @@ export function getPublishedPosts(): BlogPostMeta[] {
     })
     .filter((post) => !post.draft)
     .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
-}
+});
 
-export async function getPublishedPostBySlug(
+export const getPublishedPostBySlug = cache(async function getPublishedPostBySlug(
   slug: string
 ): Promise<BlogPost | null> {
   const filePath = path.join(BLOG_DIR, `${slug}.md`);
@@ -191,4 +192,4 @@ export async function getPublishedPostBySlug(
     contentHtml: String(processed),
     headings,
   };
-}
+});

@@ -21,7 +21,7 @@ colors:
   warm-bone: "#f2efe8"
   parchment-ash: "#c7c4bc"
   pewter-muted: "#a4a4a4"
-  ash-subtle: "#777674"
+  ash-subtle: "#92908c"
   umber-hairline: "#4b4a48"
   obsidian-scrim: "#0c0c0c"
   amber-tint: "#fffbeb"
@@ -169,7 +169,7 @@ A restrained single-accent system that shifts polarity from crisp monochrome sla
 - **Warm Bone** (#f2efe8): Dark-mode display headings, primary titles, footer signature text, and active pill text.
 - **Parchment Ash** (#c7c4bc): Dark-mode blog prose, case-study copy, and technology tag labels.
 - **Pewter Muted** (#a4a4a4): Dark-mode navigation links, descriptions, and secondary metadata.
-- **Ash Subtle** (#777674): Dark-mode timestamps, list indices, colophon text, and inactive control icons.
+- **Ash Subtle** (#92908c): Dark-mode timestamps, list indices, colophon text, and inactive control icons.
 - **Umber Hairline** (#4b4a48): Dark-mode `1px` structural borders, dashed frames, and rule dividers (modulated at `45%`–`80%` opacity).
 - **Obsidian Scrim** (#0c0c0c): Full-screen lightbox modal backdrop rendered at `90%` opacity with backdrop blur.
 - **Contextual Status & Badge Tints:** Light-mode active/reading status pills pair **Amber Tint** (#fffbeb) with **Amber Ink** (#973c00) and subtle amber rings; dark mode maps those same status badges back to Champagne Gold at `12%` fill and `35%` border opacity. Compact project list icons also carry soft semantic tints per project (`sky`, `violet`, `amber`, `emerald`), while technology stack icons preserve vendor brand marks.

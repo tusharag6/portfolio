@@ -15,6 +15,7 @@ export default function ProjectGallery({
   orientation,
 }: ProjectGalleryProps) {
   const scrollerRef = useRef<HTMLDivElement>(null);
+  const [firstVisible, setFirstVisible] = useState(1);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(screens.length > 1);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
@@ -22,6 +23,9 @@ export default function ProjectGallery({
   const updateScrollButtons = useCallback(() => {
     const el = scrollerRef.current;
     if (!el) return;
+    const left = el.getBoundingClientRect().left;
+    const first = Array.from(el.children).findIndex(card => card.getBoundingClientRect().right > left + 4);
+    setFirstVisible(first + 1);
     setCanScrollLeft(el.scrollLeft > 4);
     setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
   }, []);
@@ -46,8 +50,8 @@ export default function ProjectGallery({
     <>
       <div className="mt-8 rounded-2xl border border-slate-200/90 dark:border-[#4b4a48]/60 bg-slate-100/75 dark:bg-[#1b1b1a] p-4 sm:p-6">
         <div className="flex items-center justify-between gap-4 mb-4">
-          <div className="flex items-center gap-2 font-mono text-xs text-slate-500 dark:text-[#a4a4a4]">
-            <span>{screens.length} screens</span>
+          <div className="flex items-center gap-2 font-mono text-xs text-slate-600 dark:text-[#a4a4a4]">
+            <span aria-live="polite">Screen {firstVisible} of {screens.length}</span>
             <span aria-hidden="true">·</span>
             <span>Scroll or click to zoom</span>
           </div>
@@ -77,9 +81,10 @@ export default function ProjectGallery({
         <div
           ref={scrollerRef}
           onScroll={updateScrollButtons}
+          role="region"
           tabIndex={0}
           aria-label="Project screens gallery"
-          className="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#1b1b1a] rounded-xl"
+          className="flex gap-4 overflow-x-auto px-3 pt-1 scroll-px-3 snap-x snap-mandatory scroll-smooth pb-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#1b1b1a] rounded-xl"
         >
           {screens.map((screen, index) => (
             <figure
@@ -112,13 +117,13 @@ export default function ProjectGallery({
                   }
                   className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
                 />
-                <span className="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex h-7 w-7 items-center justify-center rounded-full border border-slate-200/90 dark:border-[#4b4a48] bg-white/95 dark:bg-[#262625]/95 text-slate-700 dark:text-[#f2efe8] shadow-xs opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">
+                <span className="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex h-7 w-7 items-center justify-center rounded-full border border-slate-200/90 dark:border-[#4b4a48] bg-white/95 dark:bg-[#262625]/95 text-slate-700 dark:text-[#f2efe8] shadow-xs opacity-85 sm:opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">
                   <ZoomIn className="w-3.5 h-3.5" aria-hidden="true" />
                 </span>
               </button>
               <figcaption className="mt-2 flex items-center justify-between gap-2 font-mono text-[11px] text-slate-600 dark:text-[#a4a4a4] px-0.5">
                 <span className="truncate">{screen.caption}</span>
-                <span className="text-slate-400 dark:text-[#777674] shrink-0">
+                <span className="text-slate-600 dark:text-[#92908c] shrink-0">
                   {String(index + 1).padStart(2, "0")}
                 </span>
               </figcaption>

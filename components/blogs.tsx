@@ -30,7 +30,7 @@ const Blogs = ({ posts = [] }: { posts?: BlogPostMeta[] }) => {
           <p className="mt-2 text-sm text-slate-500 dark:text-[#a4a4a4] leading-relaxed max-w-xs">
             Notes on engineering, side projects, and lessons from building.
           </p>
-          {posts.length > 0 && (
+
             <Link
               href="/blog"
               className="group mt-4 inline-flex items-center gap-1 font-mono text-xs text-slate-600 dark:text-[#a4a4a4] hover:text-slate-950 dark:hover:text-[#efd395] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 dark:focus-visible:ring-offset-[#131313] rounded-sm"
@@ -41,7 +41,6 @@ const Blogs = ({ posts = [] }: { posts?: BlogPostMeta[] }) => {
                 aria-hidden="true"
               />
             </Link>
-          )}
         </div>
 
         <div className="md:col-span-2">
@@ -51,8 +50,7 @@ const Blogs = ({ posts = [] }: { posts?: BlogPostMeta[] }) => {
                 Publishing soon
               </span>
               <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-[#a4a4a4] leading-relaxed">
-                No articles published yet. First posts are on the way over the
-                next few days.
+                No articles published yet. <a className="inline-flex items-center underline" href="/rss.xml">Subscribe via RSS</a> for new posts.
               </p>
             </div>
           ) : (
@@ -73,7 +71,7 @@ const Blogs = ({ posts = [] }: { posts?: BlogPostMeta[] }) => {
                     href={`/blog/${post.slug}`}
                     className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 dark:focus-visible:ring-offset-[#131313] rounded-md"
                   >
-                    <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-500 dark:text-[#777674]">
+                    <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-500 dark:text-[#92908c]">
                       <time dateTime={post.date}>
                         {formatPostDate(post.date)}
                       </time>
@@ -85,7 +83,7 @@ const Blogs = ({ posts = [] }: { posts?: BlogPostMeta[] }) => {
                         {post.title}
                       </h3>
                       <ArrowRight
-                        className="w-4 h-4 text-slate-400 dark:text-[#777674] shrink-0 transition-transform duration-200 group-hover:text-slate-950 dark:group-hover:text-[#efd395] group-hover:translate-x-0.5"
+                        className="w-4 h-4 text-slate-600 dark:text-[#92908c] shrink-0 transition-transform duration-200 group-hover:text-slate-950 dark:group-hover:text-[#efd395] group-hover:translate-x-0.5"
                         aria-hidden="true"
                       />
                     </div>

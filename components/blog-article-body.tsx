@@ -18,6 +18,7 @@ export default function BlogArticleBody({
     for (const pre of pres) {
       if (pre.querySelector("[data-code-toolbar]")) continue;
 
+      pre.tabIndex = 0;
       const codeEl = pre.querySelector("code");
       const language =
         pre.getAttribute("data-language") ||
@@ -31,15 +32,15 @@ export default function BlogArticleBody({
 
       const langSpan = document.createElement("span");
       langSpan.className =
-        "font-mono text-[10px] uppercase tracking-wider text-slate-400 dark:text-[#777674]";
+        "font-mono text-[11px] uppercase tracking-wider text-slate-600 dark:text-[#92908c]";
       langSpan.textContent = language;
 
       const btn = document.createElement("button");
       btn.type = "button";
       btn.textContent = "Copy";
-      btn.setAttribute("aria-label", "Copy code snippet");
+      btn.setAttribute("aria-live", "polite");
       btn.className =
-        "pointer-events-auto rounded-md border border-slate-200 dark:border-[#4b4a48]/80 bg-slate-50/90 dark:bg-[#262625] px-2 py-0.5 font-mono text-[10px] text-slate-600 dark:text-[#a4a4a4] hover:text-slate-950 dark:hover:text-[#efd395] hover:border-slate-300 dark:hover:border-[#efd395]/50 transition-colors cursor-pointer";
+        "pointer-events-auto focus-visible:ring-2 rounded-md border border-slate-200 dark:border-[#4b4a48]/80 bg-slate-50/90 dark:bg-[#262625] px-2 py-0.5 font-mono text-[11px] text-slate-600 dark:text-[#a4a4a4] hover:text-slate-950 dark:hover:text-[#efd395] hover:border-slate-300 dark:hover:border-[#efd395]/50 transition-colors cursor-pointer";
 
       let timer: ReturnType<typeof setTimeout> | undefined;
       const onClick = async () => {
@@ -52,7 +53,8 @@ export default function BlogArticleBody({
             btn.textContent = "Copy";
           }, 1800);
         } catch {
-          // Ignore clipboard denial in restricted environments.
+          if (timer) clearTimeout(timer);
+          btn.textContent = "Copy failed";
         }
       };
 

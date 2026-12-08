@@ -205,3 +205,20 @@
 .prose-blog .katex-display {
   @apply overflow-x-auto overflow-y-hidden py-2 my-4;
 }
+@layer base {
+  :where(a[href], button) {
+    min-height: 24px;
+    min-width: 24px;
+  }
+  :where(a[href]):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+}
+
+@media (pointer: coarse) {
+  :is(a[href], button) {
+    min-height: 36px;
+    min-width: 36px;
+  }
+}

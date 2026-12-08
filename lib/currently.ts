@@ -56,7 +56,7 @@ export const books: BookItem[] = [
       "We're more than the sum total of our choices, that all the paths we might have taken factor somehow into the math of our identity.",
     cover: "/books/dark-matter.jpg",
     spineTone:
-      "bg-[#e64438] border-[#b73228] text-[#171211] dark:bg-[#c83a30] dark:border-[#e65c52] dark:text-[#16100f]",
+      "bg-[#982f27] border-[#b73228] text-[#fff8ef] dark:bg-[#952c24] dark:border-[#e65c52] dark:text-[#fff8ef]",
     spineHeight: "h-36",
   },
   {
@@ -70,8 +70,8 @@ export const books: BookItem[] = [
     quote: "And you must return before the coffee goes cold.",
     cover: "/books/before-the-coffee-gets-cold.jpg",
     spineTone:
-      "bg-[#4f9196] border-[#397175] text-[#f9f6f0] dark:bg-[#2a5458] dark:border-[#4b8a8f] dark:text-[#eef6f6]",
-    spineHeight: "h-34",
+      "bg-[#33676b] border-[#397175] text-[#f9f6f0] dark:bg-[#2a5458] dark:border-[#4b8a8f] dark:text-[#eef6f6]",
+    spineHeight: "h-44",
   },
   {
     id: "hero-of-ages",
@@ -127,10 +127,10 @@ export const tracks: TrackItem[] = [
     artist:
       "Shashwat Sachdev, Shahzad Ali, Subhadeep Das Chowdhury, Armaan Khan",
     release: "Dhurandhar OST · 2025",
-    duration: "04:48",
+    duration: "04:10",
     accent: "#fda4af",
     spotifyUrl:
-      "https://open.spotify.com/search/Ishq%20Jalakar%20-%20Karvaan%20Shashwat%20Sachdev",
+      "https://open.spotify.com/track/0dkQAG6lAsZvRCeG8QwVwR",
   },
   {
     id: "dilruba-dilnasheen",

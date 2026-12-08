@@ -11,6 +11,7 @@ import { SITE_EMAIL, SOCIAL_LINKS, type SocialId } from "@/lib/site";
 const heroSocialOrder: SocialId[] = ["github", "linkedin", "x"];
 
 export default function Hero() {
+  const [copyFailed, setCopyFailed] = useState(false);
   const [copied, setCopied] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -23,11 +24,12 @@ export default function Hero() {
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(SITE_EMAIL);
+      setCopyFailed(false);
       setCopied(true);
       if (timerRef.current) clearTimeout(timerRef.current);
       timerRef.current = setTimeout(() => setCopied(false), 2000);
     } catch {
-      window.location.href = `mailto:${SITE_EMAIL}`;
+      setCopyFailed(true);
     }
   };
 
@@ -64,8 +66,7 @@ export default function Hero() {
           transition={{ duration: 0.4, delay: 0.06, ease: EASE_FLUID }}
           className="text-slate-600 dark:text-[#a4a4a4] text-base sm:text-lg leading-relaxed mt-6"
         >
-          A software engineer based in Bangalore, building for the web and
-          exploring the engineering behind it.
+          Software Engineer at Capgemini in Bangalore. I build web applications and systems, from encrypted file sharing to Synapse.
         </motion.p>
 
         <motion.div
@@ -78,7 +79,7 @@ export default function Hero() {
             type="button"
             whileTap={{ scale: 0.97 }}
             onClick={handleCopyEmail}
-            aria-label="Copy my email address"
+            aria-label={copied ? "Email copied" : "Copy my email address"}
             className="inline-flex items-center gap-1.5 bg-slate-950 hover:bg-slate-800 dark:bg-[#efd395] dark:hover:bg-[#f5dfa9] font-mono text-xs font-medium rounded-full px-5 py-2.5 text-white dark:text-[#131313] cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#131313]"
           >
             <AnimatePresence mode="wait" initial={false}>
@@ -107,6 +108,7 @@ export default function Hero() {
               )}
             </AnimatePresence>
           </motion.button>
+          <span role="status" className="font-mono text-xs">{copyFailed ? "Copy failed. Select the address: " : ""}{SITE_EMAIL}<span className="sr-only">{copied ? " copied" : ""}</span></span>
 
           <a
             href="/resume.pdf"

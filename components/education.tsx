@@ -62,7 +62,7 @@ const Education = () => {
               }
             >
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400 dark:text-[#777674]">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-slate-600 dark:text-[#92908c]">
                   {item.category}
                 </p>
                 <h3 className="text-base font-medium text-slate-950 dark:text-[#f2efe8] mt-0.5">
@@ -72,7 +72,7 @@ const Education = () => {
                   {item.detail}
                 </p>
               </div>
-              <time className="font-mono text-xs text-slate-500 dark:text-[#777674] shrink-0">
+              <time className="font-mono text-xs text-slate-500 dark:text-[#92908c] shrink-0">
                 {item.period}
               </time>
             </motion.li>
