@@ -290,6 +290,13 @@ export default function Footer() {
         <div className="mt-7 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-mono text-[11px] text-slate-600 dark:text-[#92908c]">
           <span>Bangalore{istTime ? ` · ${istTime} IST` : ", IN"}</span>
           <span aria-hidden="true">·</span>
+          <Link
+            href="/privacy"
+            className="hover:text-slate-800 dark:hover:text-[#efd395] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 focus-visible:ring-offset-slate-50 dark:focus-visible:ring-offset-[#131313] rounded-sm"
+          >
+            Privacy
+          </Link>
+          <span aria-hidden="true">·</span>
           <button
             type="button"
             onClick={handleBackToTop}
