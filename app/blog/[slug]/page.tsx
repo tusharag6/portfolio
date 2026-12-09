@@ -15,6 +15,7 @@ import { getProjectBySlug } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 import BlogReadingProgress from "@/components/blog-reading-progress";
 import BlogArticleBody from "@/components/blog-article-body";
+import ArticleLink from "@/components/article-link";
 import BlogToc from "@/components/blog-toc";
 
 export function generateStaticParams() {
@@ -62,64 +63,74 @@ export default async function BlogPostPage({
   }
 
   const linkedProject = post.project ? getProjectBySlug(post.project) : null;
-  const hasToc = post.headings.length >= 2;
+  const editorial = slug === "implementing-cp-abe";
+  const hasToc = !editorial && post.headings.length >= 2;
 
   return (
     <main id="main-content" tabIndex={-1} className="pt-4 pb-14 outline-none">
+
       <BackLink href="/blog">All posts</BackLink>
 
-      <div className={hasToc ? "mt-8" : "mt-8 max-w-prose"}>
+      <div className={hasToc || editorial ? "mt-8" : "mt-8 max-w-prose"}>
         <BlogReadingProgress
           className={
-            hasToc
+            editorial ? "editorial-article min-w-0" : hasToc
               ? "min-w-0 lg:grid lg:grid-cols-[minmax(0,65ch)_208px] lg:justify-between lg:gap-x-10 lg:items-start lg:[&>*:not(aside)]:col-start-1"
               : "min-w-0"
           }
         >
-          <header className="pb-6 border-b border-slate-200/80 dark:border-[#4b4a48]/45">
-            <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-500 dark:text-[#92908c]">
-              <time dateTime={post.date}>{formatPostDate(post.date)}</time>
-              <span aria-hidden="true">·</span>
-              <span>{post.readingTime}</span>
-            </div>
-
-            <h1 className="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight text-slate-950 dark:text-[#f2efe8] leading-[1.15] text-balance break-words">
-              {post.title}
-            </h1>
-
-            {post.summary && (
-              <p className="mt-3.5 text-lg text-slate-600 dark:text-[#a4a4a4] leading-relaxed text-pretty">
-                {post.summary}
-              </p>
-            )}
-
-            {(post.tags.length > 0 || linkedProject) && (
-              <div className="mt-5 flex flex-wrap items-center gap-2">
-                {post.tags.map((tag) => (
-                  <Badge key={tag} variant="tagOutline" size="sm">
-                    {tag}
-                  </Badge>
-                ))}
-
-                {linkedProject && (
-                  <Badge
-                    asChild
-                    variant="tech"
-                    size="sm"
-                    className={cn(
-                      "text-slate-700 dark:text-[#efd395] hover:bg-slate-200/70 dark:hover:border-[#efd395]/50 transition-colors",
-                      FOCUS_RING
-                    )}
-                  >
-                    <Link href={`/projects/${linkedProject.slug}`}>
-                      Project: {linkedProject.title}
-                      <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
-                    </Link>
-                  </Badge>
-                )}
+          {editorial ? (
+            <header className="py-8 text-left">
+              <h1 className="text-balance text-4xl leading-tight tracking-tight sm:text-5xl">
+                {post.title}
+              </h1>
+            </header>
+          ) : (
+            <header className="pb-6 border-b border-slate-200/80 dark:border-[#4b4a48]/45">
+              <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-500 dark:text-[#92908c]">
+                <time dateTime={post.date}>{formatPostDate(post.date)}</time>
+                <span aria-hidden="true">·</span>
+                <span>{post.readingTime}</span>
               </div>
-            )}
-          </header>
+
+              <h1 className="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight text-slate-950 dark:text-[#f2efe8] leading-[1.15] text-balance break-words">
+                {post.title}
+              </h1>
+
+              {post.summary && (
+                <p className="mt-3.5 text-lg text-slate-600 dark:text-[#a4a4a4] leading-relaxed text-pretty">
+                  {post.summary}
+                </p>
+              )}
+
+              {(post.tags.length > 0 || linkedProject) && (
+                <div className="mt-5 flex flex-wrap items-center gap-2">
+                  {post.tags.map((tag) => (
+                    <Badge key={tag} variant="tagOutline" size="sm">
+                      {tag}
+                    </Badge>
+                  ))}
+
+                  {linkedProject && (
+                    <Badge
+                      asChild
+                      variant="tech"
+                      size="sm"
+                      className={cn(
+                        "text-slate-700 dark:text-[#efd395] hover:bg-slate-200/70 dark:hover:border-[#efd395]/50 transition-colors",
+                        FOCUS_RING
+                      )}
+                    >
+                      <Link href={`/projects/${linkedProject.slug}`}>
+                        Project: {linkedProject.title}
+                        <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                      </Link>
+                    </Badge>
+                  )}
+                </div>
+              )}
+            </header>
+          )}
 
           {hasToc && (
             <aside className="mt-6 lg:mt-0 lg:col-start-2 lg:row-start-1 lg:row-span-4 lg:sticky lg:top-10">
@@ -127,11 +138,22 @@ export default async function BlogPostPage({
             </aside>
           )}
 
+          {editorial && (
+            <div className="article-meta flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-muted-foreground">
+              <time dateTime={post.date}>{formatPostDate(post.date)}</time>
+              <span>{post.readingTime}</span>
+              <ArticleLink />
+            </div>
+          )}
+
           <BlogArticleBody html={post.contentHtml} />
 
           <nav
             aria-label="Article navigation"
-            className="mt-8 pt-6 border-t border-slate-200/80 dark:border-[#4b4a48]/55 flex items-center justify-between font-mono text-xs text-slate-500 dark:text-[#a4a4a4]"
+            className={cn(
+              "mt-8 pt-6 flex items-center justify-between font-mono text-xs text-slate-500 dark:text-[#a4a4a4]",
+              !editorial && "border-t border-slate-200/80 dark:border-[#4b4a48]/55"
+            )}
           >
             <Link
               href="/blog"

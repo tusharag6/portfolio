@@ -84,6 +84,61 @@
   @apply text-slate-700 dark:text-[#c7c4bc] text-base leading-[1.7] max-w-xl;
 }
 
+.editorial-article {
+  position: relative;
+  --figure-bleed: min(28px, 3vw);
+}
+
+.article-meta {
+  margin: 1rem auto 0;
+  max-width: 42rem;
+}
+
+.editorial-article .prose-blog {
+  max-width: none;
+  overflow-wrap: anywhere;
+}
+
+.editorial-article .prose-blog > * {
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.editorial-article .prose-blog > :is(figure, .code-block, .table-scroll, p:has(img)) {
+  width: calc(100% + 2 * var(--figure-bleed));
+  max-width: none;
+  margin-inline: calc(-1 * var(--figure-bleed));
+}
+
+.editorial-article .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: .35rem;
+}
+
+.editorial-article .prose-blog p:has(img) img {
+  width: 100%;
+  margin-bottom: 0;
+}
+
+.editorial-article .prose-blog p:has(img) + p:has(> em:only-child) {
+  margin-top: .65rem;
+  text-align: center;
+  font-size: .875rem;
+  color: var(--muted-foreground);
+}
+
+@media (min-width: 80rem) {
+  .editorial-article .article-meta {
+    position: absolute;
+    left: calc(100% + 2rem);
+    width: 8rem;
+    margin-top: 2rem;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
 .prose-blog > * + * {
   @apply mt-5;
 }
@@ -140,7 +195,7 @@
 }
 
 .prose-blog .table-scroll {
-  @apply max-w-full overflow-x-auto my-6;
+  @apply my-6 max-w-full overflow-x-auto rounded-xl border border-neutral-200 bg-neutral-100 p-px shadow-xs dark:border-[#4b4a48] dark:bg-[#262625];
 }
 
 .prose-blog .code-block {
@@ -152,15 +207,41 @@
 }
 
 .prose-blog table {
-  @apply w-full border-collapse text-sm;
+  @apply w-full border-separate border-spacing-0 text-sm leading-relaxed;
+  overflow-wrap: normal;
 }
 
 .prose-blog th {
-  @apply text-left font-medium text-slate-950 dark:text-[#f2efe8] border-b border-slate-300 dark:border-[#4b4a48] py-2 pr-4;
+  @apply px-3.5 py-2 text-left align-bottom text-xs font-medium text-neutral-600 dark:text-[#b6b4af];
 }
 
 .prose-blog td {
-  @apply border-b border-slate-200 dark:border-[#4b4a48]/55 py-2 pr-4 align-top;
+  @apply border-t border-neutral-100 bg-white px-3.5 py-3 align-top text-neutral-700 dark:border-[#393937] dark:bg-[#1b1b1a] dark:text-[#c7c4bc];
+}
+
+.prose-blog tbody tr:first-child td {
+  @apply border-neutral-200 dark:border-[#4b4a48];
+}
+
+.prose-blog tbody tr:first-child td:first-child {
+  @apply rounded-tl-xl;
+}
+
+.prose-blog tbody tr:first-child td:last-child {
+  @apply rounded-tr-xl;
+}
+
+.prose-blog tbody tr:last-child td:first-child {
+  @apply rounded-bl-xl;
+}
+
+.prose-blog tbody tr:last-child td:last-child {
+  @apply rounded-br-xl;
+}
+
+.prose-blog td code {
+  background-color: var(--muted);
+  box-decoration-break: clone;
 }
 
 .prose-blog :not(pre) > code {
@@ -168,8 +249,36 @@
 }
 
 .prose-blog pre {
-  @apply relative font-mono text-xs sm:text-sm leading-relaxed rounded-xl border border-slate-200/90 dark:border-[#4b4a48]/60 bg-white dark:bg-[#262625] p-4 pt-14 overflow-x-auto shadow-2xs;
+  @apply overflow-x-auto rounded-xl border border-neutral-200 bg-white py-3.5 pl-4 pr-11 font-mono text-xs leading-relaxed dark:border-[#4b4a48] dark:bg-[#1b1b1a];
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--foreground) 4%, transparent);
 }
+
+.code-copy {
+  @apply absolute right-1.5 top-1.5 grid size-8 cursor-pointer place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground;
+}
+
+.code-copy::before,
+.code-copy::after {
+  content: "";
+  grid-area: 1 / 1;
+  width: 9px;
+  height: 9px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+}
+
+.code-copy::before { transform: translate(-2px, -2px); }
+.code-copy::after { background: var(--card); transform: translate(1px, 1px); }
+.code-copy:not([data-state="idle"])::before { display: none; }
+.code-copy:not([data-state="idle"])::after {
+  width: auto;
+  height: auto;
+  border: none;
+  background: transparent;
+  transform: none;
+}
+.code-copy[data-state="success"]::after { content: "\2713"; }
+.code-copy[data-state="error"]::after { content: "!"; }
 
 .prose-blog pre code {
   @apply bg-transparent p-0 text-inherit;

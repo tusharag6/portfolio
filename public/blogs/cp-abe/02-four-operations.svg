@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="770" viewBox="0 0 1200 770">
+<title>How the four operations fit together</title>
+<desc>Setup creates two paths that meet again when a reader decrypts a file.</desc>
+<defs>
+<marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#14665d" stroke-width="2"/></marker>
+<marker id="wa" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#934320" stroke-width="2"/></marker>
+</defs>
+<rect width="1200" height="770" fill="#fcfbf7"/>
+<text x="54" y="48" text-anchor="start" font-family="DejaVu Sans" font-weight="700" font-size="17" fill="#14665d">CP–ABE   /   FIGURE 02</text>
+<text x="54" y="110" text-anchor="start" font-family="DejaVu Sans" font-weight="700" font-size="43" fill="#172f38">How the four operations fit together</text>
+<text x="56" y="154" text-anchor="start" font-family="DejaVu Sans" font-weight="400" font-size="23" fill="#415b62">Setup creates two paths that meet again when a reader decrypts a file.</text>
+<polyline points="54,184 1146,184" fill="none" stroke="#bfd0cc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="622" y="216" width="510" height="296" rx="20" fill="#f0f6f1" stroke="#14665d" stroke-width="2" stroke-dasharray="8 7"/>
+<text x="646" y="248" text-anchor="start" font-family="DejaVu Sans" font-weight="700" font-size="16" fill="#14665d">TRUSTED AUTHORITY</text>
+<rect x="674" y="265" width="408" height="65" rx="14" fill="white" stroke="#bfd0cc" stroke-width="2" />
+<text x="878.0" y="304.5" text-anchor="middle" font-family="DejaVu Sans" font-weight="700" font-size="26" fill="#172f38">1   Setup</text>
+<rect x="674" y="427" width="408" height="64" rx="14" fill="white" stroke="#bfd0cc" stroke-width="2" />
+<text x="878.0" y="466.0" text-anchor="middle" font-family="DejaVu Sans" font-weight="700" font-size="26" fill="#172f38">2   Issue Ananya’s key</text>
+<polyline points="877,330 877,425" fill="none" stroke="#14665d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ar)"/>
+<text x="891" y="370" text-anchor="start" font-family="DejaVu Sans" font-weight="400" font-size="18" fill="#415b62">Public parameters</text>
+<text x="891" y="397" text-anchor="start" font-family="DejaVu Sans" font-weight="400" font-size="18" fill="#415b62">+ master secret</text>
+<polyline points="674,297 290,297 290,426" fill="none" stroke="#14665d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ar)"/>
+<text x="83" y="282" text-anchor="start" font-family="DejaVu Sans" font-weight="400" font-size="21" fill="#415b62">Public parameters</text>
+<rect x="77" y="427" width="426" height="64" rx="14" fill="white" stroke="#bfd0cc" stroke-width="2" />
+<text x="290.0" y="466.0" text-anchor="middle" font-family="DejaVu Sans" font-weight="700" font-size="26" fill="#172f38">3   Encrypt the file</text>
+<polyline points="290,491 290,570 494,570" fill="none" stroke="#14665d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ar)"/>
+<polyline points="878,491 878,570 706,570" fill="none" stroke="#14665d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ar)"/>
+<text x="372" y="547" text-anchor="middle" font-family="DejaVu Sans" font-weight="400" font-size="21" fill="#172f38">Ciphertext</text>
+<text x="960" y="547" text-anchor="middle" font-family="DejaVu Sans" font-weight="400" font-size="21" fill="#172f38">Private key</text>
+<rect x="497" y="532" width="207" height="77" rx="14" fill="#e1f2eb" stroke="#bfd0cc" stroke-width="2" />
+<text x="600.5" y="577.5" text-anchor="middle" font-family="DejaVu Sans" font-weight="700" font-size="26" fill="#14665d">4   Decrypt</text>
+<text x="600" y="660" text-anchor="middle" font-family="DejaVu Sans" font-weight="400" font-size="22" fill="#172f38">A qualifying key recovers the file secret.</text>
+<polyline points="54,693 1146,693" fill="none" stroke="#bfd0cc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="56" y="737" text-anchor="start" font-family="DejaVu Sans" font-weight="400" font-size="21" fill="#415b62">The author can encrypt before or after the authority issues a reader’s key.</text>
+</svg>

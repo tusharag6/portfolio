@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="770" viewBox="0 0 1200 770">
+<title>What belongs in the encrypted file?</title>
+<desc>The reviewed writer keeps original key material. The proposed format removes that field.</desc>
+<defs>
+<marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#14665d" stroke-width="2"/></marker>
+<marker id="wa" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#934320" stroke-width="2"/></marker>
+</defs>
+<rect width="1200" height="770" fill="#fcfbf7"/>
+<text x="54" y="48" text-anchor="start" font-family="DejaVu Sans" font-weight="700" font-size="17" fill="#14665d">CP–ABE   /   FIGURE 06</text>
+<text x="54" y="110" text-anchor="start" font-family="DejaVu Sans" font-weight="700" font-size="43" fill="#172f38">What belongs in the encrypted file?</text>
+<text x="56" y="154" text-anchor="start" font-family="DejaVu Sans" font-weight="400" font-size="23" fill="#415b62">The reviewed writer keeps original key material. The proposed format removes that field.</text>
+<polyline points="54,184 1146,184" fill="none" stroke="#bfd0cc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="57" y="244" text-anchor="start" font-family="DejaVu Sans" font-weight="700" font-size="26" fill="#172f38">Reviewed .cpabe container</text>
+<rect x="57" y="268" width="263" height="100" rx="14" fill="white" stroke="#bfd0cc" stroke-width="2" />
+<text x="188" y="312" text-anchor="middle" font-family="DejaVu Sans" font-weight="700" font-size="22" fill="#172f38">ABE ciphertext</text>
+<text x="188" y="345" text-anchor="middle" font-family="DejaVu Sans" font-weight="400" font-size="19" fill="#415b62">serialized tree + elements</text>
+<rect x="331" y="268" width="263" height="100" rx="14" fill="#fbe9dd" stroke="#bfd0cc" stroke-width="2" />
+<text x="462" y="312" text-anchor="middle" font-family="DejaVu Sans" font-weight="700" font-size="22" fill="#934320">Original secret</text>
+<text x="462" y="345" text-anchor="middle" font-family="DejaVu Sans" font-weight="400" font-size="19" fill="#415b62">key material</text>
+<rect x="605" y="268" width="263" height="100" rx="14" fill="white" stroke="#bfd0cc" stroke-width="2" />
+<text x="736" y="312" text-anchor="middle" font-family="DejaVu Sans" font-weight="700" font-size="22" fill="#172f38">AES payload</text>
+<text x="736" y="345" text-anchor="middle" font-family="DejaVu Sans" font-weight="400" font-size="19" fill="#415b62">encrypted file bytes</text>
+<rect x="879" y="268" width="263" height="100" rx="14" fill="white" stroke="#bfd0cc" stroke-width="2" />
+<text x="1010" y="312" text-anchor="middle" font-family="DejaVu Sans" font-weight="700" font-size="22" fill="#172f38">File type</text>
+<text x="1010" y="345" text-anchor="middle" font-family="DejaVu Sans" font-weight="400" font-size="19" fill="#415b62">original extension</text>
+<text x="58" y="408" text-anchor="start" font-family="DejaVu Sans" font-weight="700" font-size="22" fill="#934320">Each field has a length prefix. The second field exposes the file-key material.</text>
+<polyline points="56,447 1143,447" fill="none" stroke="#bfd0cc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="57" y="500" text-anchor="start" font-family="DejaVu Sans" font-weight="700" font-size="26" fill="#172f38">Proposed versioned envelope</text>
+<rect x="57" y="525" width="263" height="100" rx="14" fill="#e1f2eb" stroke="#bfd0cc" stroke-width="2" />
+<text x="188" y="569" text-anchor="middle" font-family="DejaVu Sans" font-weight="700" font-size="22" fill="#172f38">Version + suite</text>
+<text x="188" y="602" text-anchor="middle" font-family="DejaVu Sans" font-weight="400" font-size="19" fill="#415b62">format identification</text>
+<rect x="331" y="525" width="263" height="100" rx="14" fill="#e1f2eb" stroke="#bfd0cc" stroke-width="2" />
+<text x="462" y="569" text-anchor="middle" font-family="DejaVu Sans" font-weight="700" font-size="22" fill="#172f38">ABE header</text>
+<text x="462" y="602" text-anchor="middle" font-family="DejaVu Sans" font-weight="400" font-size="19" fill="#415b62">protects the secret</text>
+<rect x="605" y="525" width="263" height="100" rx="14" fill="#e1f2eb" stroke="#bfd0cc" stroke-width="2" />
+<text x="736" y="569" text-anchor="middle" font-family="DejaVu Sans" font-weight="700" font-size="22" fill="#172f38">Unique nonce</text>
+<text x="736" y="602" text-anchor="middle" font-family="DejaVu Sans" font-weight="400" font-size="19" fill="#415b62">for this AES-GCM key</text>
+<rect x="879" y="525" width="263" height="100" rx="14" fill="#e1f2eb" stroke="#bfd0cc" stroke-width="2" />
+<text x="1010" y="569" text-anchor="middle" font-family="DejaVu Sans" font-weight="700" font-size="22" fill="#172f38">Sealed payload</text>
+<text x="1010" y="602" text-anchor="middle" font-family="DejaVu Sans" font-weight="400" font-size="19" fill="#415b62">ciphertext + tag</text>
+<text x="59" y="660" text-anchor="start" font-family="DejaVu Sans" font-weight="400" font-size="21" fill="#415b62">Authenticate relevant metadata and header context in the revised design.</text>
+<polyline points="54,693 1146,693" fill="none" stroke="#bfd0cc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="56" y="737" text-anchor="start" font-family="DejaVu Sans" font-weight="400" font-size="21" fill="#415b62">The decoder’s policy check cannot protect a secret already present in the container.</text>
+</svg>
