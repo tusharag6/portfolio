@@ -81,19 +81,26 @@
 }
 
 .prose-blog {
-  @apply text-slate-700 dark:text-[#c7c4bc] text-base leading-relaxed;
+  @apply text-slate-700 dark:text-[#c7c4bc] text-base leading-[1.7] max-w-xl;
 }
 
 .prose-blog > * + * {
   @apply mt-5;
 }
 
+.prose-blog p,
+.prose-blog li {
+  text-wrap: pretty;
+}
+
 .prose-blog h2 {
-  @apply text-2xl font-semibold tracking-tight text-slate-950 dark:text-[#f2efe8] mt-10 mb-3 scroll-mt-10;
+  @apply text-2xl font-semibold tracking-tight text-slate-950 dark:text-[#f2efe8] mt-12 mb-3 scroll-mt-10;
+  text-wrap: balance;
 }
 
 .prose-blog h3 {
-  @apply text-xl font-semibold tracking-tight text-slate-950 dark:text-[#f2efe8] mt-8 mb-2 scroll-mt-10;
+  @apply text-lg sm:text-xl font-semibold tracking-tight text-slate-950 dark:text-[#f2efe8] mt-8 mb-2 scroll-mt-10;
+  text-wrap: balance;
 }
 
 .prose-blog a {
@@ -112,20 +119,28 @@
   @apply list-decimal pl-6 space-y-2;
 }
 
+.prose-blog li::marker {
+  @apply text-slate-400 dark:text-[#92908c];
+}
+
 .prose-blog blockquote {
-  @apply border-l-2 border-slate-300 dark:border-[#efd395]/60 pl-4 italic text-slate-600 dark:text-[#a4a4a4];
+  @apply border-l-2 border-slate-300 dark:border-[#efd395]/60 pl-4 my-6 italic text-slate-600 dark:text-[#a4a4a4];
 }
 
 .prose-blog hr {
-  @apply border-0 border-t border-slate-200/90 dark:border-[#4b4a48]/55 my-8;
+  @apply border-0 border-t border-slate-200/90 dark:border-[#4b4a48]/55 my-10;
 }
 
 .prose-blog img {
   @apply rounded-xl border border-slate-200/90 dark:border-[#4b4a48]/60 shadow-xs my-6;
 }
 
+.prose-blog figcaption {
+  @apply -mt-3 mb-6 font-mono text-xs text-slate-500 dark:text-[#92908c];
+}
+
 .prose-blog .table-scroll {
-  @apply max-w-full overflow-x-auto;
+  @apply max-w-full overflow-x-auto my-6;
 }
 
 .prose-blog .code-block {
@@ -133,7 +148,7 @@
 }
 
 .prose-blog .heading-anchor {
-  @apply ml-2 inline-flex items-center justify-center align-middle font-mono text-sm text-slate-600 dark:text-[#a4a4a4] no-underline;
+  @apply ml-2 inline-flex items-center justify-center align-middle font-mono text-sm text-slate-400 dark:text-[#777674] hover:text-slate-950 dark:hover:text-[#efd395] no-underline transition-colors opacity-60 hover:opacity-100 focus-visible:opacity-100;
 }
 
 .prose-blog table {

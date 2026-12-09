@@ -3,7 +3,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import ThemeToggle from "@/components/theme-toggle";
+import { FOCUS_RING_LINK } from "@/components/ui/styles";
 import { EASE_FLUID } from "@/lib/motion";
+import { cn } from "@/lib/utils";
 
 const navItems = [
   { href: "/#projects", label: "Projects" },
@@ -24,7 +26,10 @@ export default function SiteHeader() {
       <Link
         href="/"
         aria-label="Tushar Agrawal - Home"
-        className="inline-flex items-center text-base font-mono font-semibold tracking-tight text-slate-950 hover:text-slate-700 dark:text-[#f2efe8] dark:hover:text-[#efd395] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 focus-visible:ring-offset-slate-50 dark:focus-visible:ring-offset-[#131313] rounded-sm"
+        className={cn(
+          "inline-flex items-center text-base font-mono font-semibold tracking-tight text-slate-950 hover:text-slate-700 dark:text-[#f2efe8] dark:hover:text-[#efd395] transition-colors",
+          FOCUS_RING_LINK
+        )}
       >
         ta
       </Link>
@@ -43,7 +48,10 @@ export default function SiteHeader() {
                   ? "location"
                   : undefined
               }
-              className="inline-flex items-center aria-[current]:underline underline-offset-4 aria-[current]:text-slate-950 dark:aria-[current]:text-[#efd395] hover:text-slate-950 dark:hover:text-[#f2efe8] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 focus-visible:ring-offset-slate-50 dark:focus-visible:ring-offset-[#131313] rounded-sm"
+              className={cn(
+                "inline-flex items-center aria-[current]:underline underline-offset-4 aria-[current]:text-slate-950 dark:aria-[current]:text-[#efd395] hover:text-slate-950 dark:hover:text-[#f2efe8] transition-colors",
+                FOCUS_RING_LINK
+              )}
             >
               {item.label}
             </Link>

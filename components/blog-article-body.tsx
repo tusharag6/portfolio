@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect, useRef } from "react";
+import { FOCUS_RING_CARD } from "@/components/ui/styles";
 
 export default function BlogArticleBody({
   html,
@@ -40,22 +41,26 @@ export default function BlogArticleBody({
       btn.type = "button";
       btn.textContent = "Copy";
       btn.setAttribute("aria-live", "polite");
-      btn.className =
-        "pointer-events-auto focus-visible:ring-2 rounded-md border border-slate-200 dark:border-[#4b4a48]/80 bg-slate-50/90 dark:bg-[#262625] px-2 py-0.5 font-mono text-[11px] text-slate-600 dark:text-[#a4a4a4] hover:text-slate-950 dark:hover:text-[#efd395] hover:border-slate-300 dark:hover:border-[#efd395]/50 transition-colors cursor-pointer";
+      btn.className = `pointer-events-auto ${FOCUS_RING_CARD} rounded-md border border-slate-200 dark:border-[#4b4a48]/80 bg-slate-50/90 dark:bg-[#262625] px-2 py-0.5 font-mono text-[11px] text-slate-600 dark:text-[#a4a4a4] hover:text-slate-950 dark:hover:text-[#efd395] hover:border-slate-300 dark:hover:border-[#efd395]/50 transition-colors cursor-pointer`;
 
       let timer: ReturnType<typeof setTimeout> | undefined;
       const onClick = async () => {
         const text = codeEl?.textContent ?? "";
+        if (timer) clearTimeout(timer);
         try {
+          if (!navigator?.clipboard?.writeText) {
+            throw new Error("Clipboard API unavailable");
+          }
           await navigator.clipboard.writeText(text);
           btn.textContent = "Copied";
-          if (timer) clearTimeout(timer);
           timer = setTimeout(() => {
             btn.textContent = "Copy";
           }, 1800);
         } catch {
-          if (timer) clearTimeout(timer);
           btn.textContent = "Copy failed";
+          timer = setTimeout(() => {
+            btn.textContent = "Copy";
+          }, 2400);
         }
       };
 

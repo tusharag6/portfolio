@@ -3,7 +3,9 @@ import Link from "next/link";
 import React, { useMemo } from "react";
 import { ArrowRight } from "lucide-react";
 import { motion } from "motion/react";
+import { FOCUS_RING, FOCUS_RING_LINK } from "@/components/ui/styles";
 import type { BlogPostMeta } from "@/lib/blog";
+import { cn } from "@/lib/utils";
 import { formatPostDate } from "@/lib/date";
 import {
   SPRING_PILL,
@@ -55,11 +57,13 @@ export default function BlogArchiveList({
                   href={{ pathname: "/blog", query: key === null ? filterQuery : { ...filterQuery, tag: key } }}
                   scroll={false}
                   aria-current={active ? "true" : undefined}
-                  className={`relative inline-flex items-center rounded-full px-3 py-1 font-mono text-xs transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] ${
+                  className={cn(
+                    "relative inline-flex items-center rounded-full px-3 py-1 font-mono text-xs transition-colors cursor-pointer",
+                    FOCUS_RING,
                     active
                       ? "text-white dark:text-[#131313] font-medium"
                       : "border border-slate-200 dark:border-[#4b4a48]/80 bg-white dark:bg-[#262625] text-slate-600 dark:text-[#a4a4a4] hover:text-slate-950 dark:hover:text-[#f2efe8]"
-                  }`}
+                  )}
                 >
                   {active && (
                     <motion.span
@@ -90,7 +94,7 @@ export default function BlogArchiveList({
           <motion.li key={post.slug} variants={STAGGER_ITEM} className="py-6">
             <Link
               href={`/blog/${post.slug}`}
-              className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 dark:focus-visible:ring-offset-[#131313] rounded-md"
+              className={cn("group block rounded-md", FOCUS_RING_LINK)}
             >
               <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-500 dark:text-[#92908c]">
                 <time dateTime={post.date}>{formatPostDate(post.date)}</time>
@@ -99,7 +103,7 @@ export default function BlogArchiveList({
               </div>
 
               <div className="mt-1.5 flex items-baseline justify-between gap-4">
-                <h2 className="text-xl font-semibold tracking-tight text-slate-950 dark:text-[#f2efe8] group-hover:text-slate-700 dark:group-hover:text-[#efd395] transition-colors">
+                <h2 className="text-xl font-semibold tracking-tight text-slate-950 dark:text-[#f2efe8] group-hover:text-slate-700 dark:group-hover:text-[#efd395] transition-colors text-balance">
                   {post.title}
                 </h2>
                 <ArrowRight
@@ -109,7 +113,7 @@ export default function BlogArchiveList({
               </div>
 
               {post.summary && (
-                <p className="mt-2 text-sm sm:text-base text-slate-600 dark:text-[#a4a4a4] leading-relaxed">
+                <p className="mt-2 text-sm sm:text-base text-slate-600 dark:text-[#a4a4a4] leading-relaxed text-pretty">
                   {post.summary}
                 </p>
               )}

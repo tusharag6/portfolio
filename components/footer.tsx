@@ -1,11 +1,14 @@
 "use client";
 import Link from "next/link";
-import React, { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
+import React, { useId, useRef, useSyncExternalStore } from "react";
 import { ArrowUp, Check, Mail } from "lucide-react";
 import { AnimatePresence, motion, useInView } from "motion/react";
 import SocialIcon from "@/components/social-icons";
+import { FOCUS_RING_LINK } from "@/components/ui/styles";
 import { EASE_SMOOTH } from "@/lib/motion";
 import { REPO_URL, SITE_EMAIL, SOCIAL_LINKS, SOCIAL_ORDER } from "@/lib/site";
+import { useCopyToClipboard } from "@/lib/use-copy-to-clipboard";
+import { cn } from "@/lib/utils";
 
 const SIGNATURE_STROKES = [
   {
@@ -142,34 +145,14 @@ function AnimatedSignature({ active }: { active: boolean }) {
 
 /** Site-wide editorial footer with animated signature break line, social links, copy email, IST clock, and back-to-top action. */
 export default function Footer() {
-  const [copyFailed, setCopyFailed] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const { copied, copyFailed, copy } = useCopyToClipboard();
   const istTime = useSyncExternalStore(
     subscribeIstClock,
     getIstTimeSnapshot,
     getIstTimeServerSnapshot
   );
-  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const breakRef = useRef<HTMLDivElement>(null);
   const isBreakInView = useInView(breakRef, { once: true, amount: 0.25 });
-
-  useEffect(() => {
-    return () => {
-      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
-    };
-  }, []);
-
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(SITE_EMAIL);
-      setCopyFailed(false);
-      setCopied(true);
-      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
-      copyTimerRef.current = setTimeout(() => setCopied(false), 2000);
-    } catch {
-      setCopyFailed(true);
-    }
-  };
 
   const handleBackToTop = () => {
     window.scrollTo({ top: 0 });
@@ -219,7 +202,10 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={item.label}
-                className="inline-flex items-center gap-1.5 text-sm text-slate-500 dark:text-[#a4a4a4] hover:text-slate-950 dark:hover:text-[#efd395] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 focus-visible:ring-offset-slate-50 dark:focus-visible:ring-offset-[#131313] rounded-sm"
+                className={cn(
+                  "inline-flex items-center gap-1.5 text-sm text-slate-500 dark:text-[#a4a4a4] hover:text-slate-950 dark:hover:text-[#efd395] transition-colors",
+                  FOCUS_RING_LINK
+                )}
               >
                 <SocialIcon id={item.id} variant="outline" className="w-4 h-4" />
                 <span>{item.name}</span>
@@ -229,9 +215,12 @@ export default function Footer() {
 
           <button
             type="button"
-            onClick={handleCopyEmail}
+            onClick={() => copy(SITE_EMAIL)}
             aria-label={copied ? "Email copied" : "Copy email address"}
-            className="inline-flex items-center gap-1.5 text-sm text-slate-500 dark:text-[#a4a4a4] hover:text-slate-950 dark:hover:text-[#efd395] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 focus-visible:ring-offset-slate-50 dark:focus-visible:ring-offset-[#131313] rounded-sm"
+            className={cn(
+              "inline-flex items-center gap-1.5 text-sm text-slate-500 dark:text-[#a4a4a4] hover:text-slate-950 dark:hover:text-[#efd395] transition-colors cursor-pointer",
+              FOCUS_RING_LINK
+            )}
           >
             <AnimatePresence mode="wait" initial={false}>
               {copied ? (
@@ -266,8 +255,19 @@ export default function Footer() {
               )}
             </AnimatePresence>
           </button>
-          <span role="status" className={copyFailed ? "font-mono text-xs" : "sr-only"}>
-            {copyFailed ? "Could not copy the email address. Try again." : copied ? "Email copied" : ""}
+          <span
+            role="status"
+            className={
+              copyFailed
+                ? "font-mono text-xs text-amber-800 dark:text-[#efd395]"
+                : "sr-only"
+            }
+          >
+            {copyFailed
+              ? `Clipboard unavailable — email ${SITE_EMAIL}`
+              : copied
+                ? "Email copied"
+                : ""}
           </span>
         </div>
 
@@ -279,7 +279,10 @@ export default function Footer() {
               href={REPO_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center text-slate-800 dark:text-[#f2efe8] underline decoration-dotted decoration-2 decoration-slate-400 dark:decoration-[#a4a4a4]/80 underline-offset-[5px] hover:text-slate-950 dark:hover:text-[#efd395] hover:decoration-slate-950 dark:hover:decoration-[#efd395] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 focus-visible:ring-offset-slate-50 dark:focus-visible:ring-offset-[#131313] rounded-sm"
+              className={cn(
+                "inline-flex items-center text-slate-800 dark:text-[#f2efe8] underline decoration-dotted decoration-2 decoration-slate-400 dark:decoration-[#a4a4a4]/80 underline-offset-[5px] hover:text-slate-950 dark:hover:text-[#efd395] hover:decoration-slate-950 dark:hover:decoration-[#efd395] transition-colors",
+                FOCUS_RING_LINK
+              )}
             >
               code
             </Link>
@@ -292,15 +295,31 @@ export default function Footer() {
           <span aria-hidden="true">·</span>
           <Link
             href="/privacy"
-            className="inline-flex items-center hover:text-slate-800 dark:hover:text-[#efd395] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 focus-visible:ring-offset-slate-50 dark:focus-visible:ring-offset-[#131313] rounded-sm"
+            className={cn(
+              "inline-flex items-center hover:text-slate-800 dark:hover:text-[#efd395] transition-colors",
+              FOCUS_RING_LINK
+            )}
           >
             Privacy
+          </Link>
+          <span aria-hidden="true">·</span>
+          <Link
+            href="/terms"
+            className={cn(
+              "inline-flex items-center hover:text-slate-800 dark:hover:text-[#efd395] transition-colors",
+              FOCUS_RING_LINK
+            )}
+          >
+            Terms
           </Link>
           <span aria-hidden="true">·</span>
           <button
             type="button"
             onClick={handleBackToTop}
-            className="group inline-flex items-center gap-1 hover:text-slate-800 dark:hover:text-[#efd395] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 focus-visible:ring-offset-slate-50 dark:focus-visible:ring-offset-[#131313] rounded-sm"
+            className={cn(
+              "group inline-flex items-center gap-1 hover:text-slate-800 dark:hover:text-[#efd395] transition-colors cursor-pointer",
+              FOCUS_RING_LINK
+            )}
           >
             <span>Back to top</span>
             <ArrowUp

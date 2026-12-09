@@ -2,6 +2,9 @@
 import Image from "next/image";
 import React, { useState } from "react";
 import { ZoomIn } from "lucide-react";
+import { Card } from "@/components/ui/card";
+import { FOCUS_RING_WELL } from "@/components/ui/styles";
+import { cn } from "@/lib/utils";
 import ImageLightbox from "@/components/image-lightbox";
 
 type ProjectPreviewProps = {
@@ -19,12 +22,15 @@ export default function ProjectPreview({
 
   return (
     <>
-      <div className="mt-8 rounded-2xl border border-slate-200/90 dark:border-[#4b4a48]/60 bg-slate-100/75 dark:bg-[#1b1b1a] p-4 sm:p-8">
+      <Card variant="well" radius="2xl" className="mt-8 p-4 sm:p-8">
         <button
           type="button"
           onClick={() => setIsOpen(true)}
           aria-label={`Zoom ${title} screenshot`}
-          className="group relative block aspect-[16/10] w-full overflow-hidden rounded-xl border border-slate-200/90 dark:border-[#4b4a48]/70 bg-white dark:bg-[#1b1b1a] shadow-sm cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#1b1b1a]"
+          className={cn(
+            "group relative block aspect-[16/10] w-full overflow-hidden rounded-xl border border-slate-200/90 dark:border-[#4b4a48]/70 bg-white dark:bg-[#1b1b1a] shadow-sm cursor-zoom-in",
+            FOCUS_RING_WELL
+          )}
         >
           <Image
             src={src}
@@ -39,7 +45,7 @@ export default function ProjectPreview({
             <span>Zoom</span>
           </span>
         </button>
-      </div>
+      </Card>
 
       <ImageLightbox
         screens={[{ src, alt, caption: title }]}
