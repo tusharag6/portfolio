@@ -141,7 +141,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.06, ease: EASE_FLUID }}
-          className="justify-self-start sm:justify-self-end p-2 rounded-[1.25rem] border border-slate-200/90 dark:border-[#4b4a48]/70 bg-white/80 dark:bg-[#1b1b1a]/80"
+          className="hidden sm:block sm:justify-self-end p-2 rounded-[1.25rem] border border-slate-200/90 dark:border-[#4b4a48]/70 bg-white/80 dark:bg-[#1b1b1a]/80"
         >
           <Image
             src="/dp.png"
