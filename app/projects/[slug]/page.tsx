@@ -13,6 +13,7 @@ import { BackLink } from "@/components/ui/back-link";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { PillButton } from "@/components/ui/pill-button";
+import { SlideArrow } from "@/components/ui/slide-arrow";
 import {
   FOCUS_RING,
   FOCUS_RING_LINK,
@@ -132,10 +133,7 @@ export default async function ProjectPage({
                   rel="noopener noreferrer"
                 >
                   View source
-                  <ArrowUpRight
-                    className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    aria-hidden="true"
-                  />
+                  <SlideArrow direction="up-right" />
                 </Link>
               </PillButton>
             )}
@@ -147,10 +145,7 @@ export default async function ProjectPage({
                   rel="noopener noreferrer"
                 >
                   {project.secondaryRepoLabel ?? "Related repo"}
-                  <ArrowUpRight
-                    className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    aria-hidden="true"
-                  />
+                  <SlideArrow direction="up-right" />
                 </Link>
               </PillButton>
             )}

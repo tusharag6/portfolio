@@ -4,7 +4,6 @@ import Image from "next/image";
 import React, { useState, useSyncExternalStore } from "react";
 import {
   ArrowRight,
-  ArrowUpRight,
   Home,
   LayoutGrid,
   Lock,
@@ -17,6 +16,7 @@ import { motion } from "motion/react";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { pillButtonVariants } from "@/components/ui/pill-button";
+import { SlideArrow } from "@/components/ui/slide-arrow";
 import {
   FOCUS_RING,
   FOCUS_RING_BASE,
@@ -461,10 +461,7 @@ function ProjectGridView() {
               )}
             >
               Read more
-              <ArrowRight
-                className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
+              <SlideArrow direction="right" />
             </Link>
             {featuredProject.repoUrl && (
               <Link
@@ -477,10 +474,7 @@ function ProjectGridView() {
                 )}
               >
                 View source
-                <ArrowUpRight
-                  className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  aria-hidden="true"
-                />
+                <SlideArrow direction="up-right" />
               </Link>
             )}
           </div>

@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import { FOCUS_RING, FOCUS_RING_CARD } from "@/components/ui/styles";
 
 export const pillButtonVariants = cva(
-  "group inline-flex items-center justify-center gap-1 rounded-[6px] font-medium tracking-[-0.01em] transition-all cursor-pointer disabled:pointer-events-none disabled:opacity-40",
+  "ax-arrow-btn group/btn inline-flex items-center justify-center gap-1 rounded-[6px] font-medium tracking-[-0.01em] transition-all cursor-pointer disabled:pointer-events-none disabled:opacity-40",
   {
     variants: {
       variant: {

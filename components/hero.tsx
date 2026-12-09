@@ -1,10 +1,11 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import SocialIcon from "@/components/social-icons";
 import { PillButton } from "@/components/ui/pill-button";
+import { SlideArrow } from "@/components/ui/slide-arrow";
 import { FOCUS_RING_LINK } from "@/components/ui/styles";
 import { EASE_FLUID } from "@/lib/motion";
 import { SITE_EMAIL, SOCIAL_LINKS, SOCIAL_ORDER } from "@/lib/site";
@@ -102,10 +103,7 @@ export default function Hero() {
                   View résumé
                   <span className="sr-only"> (PDF, opens in new tab)</span>
                 </span>
-                <ArrowUpRight
-                  className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  aria-hidden="true"
-                />
+                <SlideArrow direction="up-right" />
               </a>
             </PillButton>
 

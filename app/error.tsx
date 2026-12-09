@@ -2,9 +2,10 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import { ArrowLeft, RotateCcw } from "lucide-react";
+import { RotateCcw } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { PillButton } from "@/components/ui/pill-button";
+import { SlideArrow } from "@/components/ui/slide-arrow";
 
 export default function Error({
   error,
@@ -63,7 +64,7 @@ export default function Error({
           }}
         >
           <RotateCcw
-            className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-rotate-45"
+            className="w-3.5 h-3.5 transition-transform duration-200 group-hover/btn:-rotate-45"
             aria-hidden="true"
           />
           Try again
@@ -71,10 +72,7 @@ export default function Error({
 
         <PillButton asChild variant="secondary" size="md">
           <Link href="/">
-            <ArrowLeft
-              className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-0.5"
-              aria-hidden="true"
-            />
+            <SlideArrow direction="left" />
             Back home
           </Link>
         </PillButton>

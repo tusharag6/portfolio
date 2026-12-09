@@ -333,3 +333,58 @@
     min-width: 44px;
   }
 }
+
+@keyframes ax-arrow-out-right {
+  from { translate: 0 0; opacity: 1; }
+  to { translate: 125% 0; opacity: 0; }
+}
+
+@keyframes ax-arrow-in-right {
+  from { translate: -125% 0; opacity: 0; }
+  to { translate: 0 0; opacity: 1; }
+}
+
+@keyframes ax-arrow-out-up-right {
+  from { translate: 0 0; opacity: 1; }
+  to { translate: 125% -125%; opacity: 0; }
+}
+
+@keyframes ax-arrow-in-up-right {
+  from { translate: -125% 125%; opacity: 0; }
+  to { translate: 0 0; opacity: 1; }
+}
+
+@keyframes ax-arrow-out-left {
+  from { translate: 0 0; opacity: 1; }
+  to { translate: -125% 0; opacity: 0; }
+}
+
+@keyframes ax-arrow-in-left {
+  from { translate: 125% 0; opacity: 0; }
+  to { translate: 0 0; opacity: 1; }
+}
+
+.ax-arrow-in {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ax-arrow-btn:is(:hover, :focus-visible) .ax-arrow-out[data-dir="right"] {
+    animation: ax-arrow-out-right 200ms ease-in forwards;
+  }
+  .ax-arrow-btn:is(:hover, :focus-visible) .ax-arrow-in[data-dir="right"] {
+    animation: ax-arrow-in-right 300ms 75ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .ax-arrow-btn:is(:hover, :focus-visible) .ax-arrow-out[data-dir="up-right"] {
+    animation: ax-arrow-out-up-right 200ms ease-in forwards;
+  }
+  .ax-arrow-btn:is(:hover, :focus-visible) .ax-arrow-in[data-dir="up-right"] {
+    animation: ax-arrow-in-up-right 300ms 75ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .ax-arrow-btn:is(:hover, :focus-visible) .ax-arrow-out[data-dir="left"] {
+    animation: ax-arrow-out-left 200ms ease-in forwards;
+  }
+  .ax-arrow-btn:is(:hover, :focus-visible) .ax-arrow-in[data-dir="left"] {
+    animation: ax-arrow-in-left 300ms 75ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
