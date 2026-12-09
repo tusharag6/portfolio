@@ -5,9 +5,7 @@ import { ArrowUp, Check, Mail } from "lucide-react";
 import { AnimatePresence, motion, useInView } from "motion/react";
 import SocialIcon from "@/components/social-icons";
 import { EASE_SMOOTH } from "@/lib/motion";
-import { REPO_URL, SITE_EMAIL, SOCIAL_LINKS, type SocialId } from "@/lib/site";
-
-const footerOrder: SocialId[] = ["x", "github", "linkedin"];
+import { REPO_URL, SITE_EMAIL, SOCIAL_LINKS, SOCIAL_ORDER } from "@/lib/site";
 
 const SIGNATURE_STROKES = [
   {
@@ -212,7 +210,7 @@ export default function Footer() {
         className="flex flex-col items-center"
       >
         <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5">
-          {footerOrder.map((id) => {
+          {SOCIAL_ORDER.map((id) => {
             const item = SOCIAL_LINKS[id];
             return (
               <Link
@@ -221,7 +219,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={item.label}
-                className="inline-flex items-center gap-1.5 text-sm text-slate-500 dark:text-[#a4a4a4] hover:text-slate-950 dark:hover:text-[#efd395] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 dark:focus-visible:ring-offset-[#131313] rounded-sm"
+                className="inline-flex items-center gap-1.5 text-sm text-slate-500 dark:text-[#a4a4a4] hover:text-slate-950 dark:hover:text-[#efd395] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 focus-visible:ring-offset-slate-50 dark:focus-visible:ring-offset-[#131313] rounded-sm"
               >
                 <SocialIcon id={item.id} variant="outline" className="w-4 h-4" />
                 <span>{item.name}</span>
@@ -233,7 +231,7 @@ export default function Footer() {
             type="button"
             onClick={handleCopyEmail}
             aria-label={copied ? "Email copied" : "Copy email address"}
-            className="inline-flex items-center gap-1.5 text-sm text-slate-500 dark:text-[#a4a4a4] hover:text-slate-950 dark:hover:text-[#efd395] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 dark:focus-visible:ring-offset-[#131313] rounded-sm"
+            className="inline-flex items-center gap-1.5 text-sm text-slate-500 dark:text-[#a4a4a4] hover:text-slate-950 dark:hover:text-[#efd395] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 focus-visible:ring-offset-slate-50 dark:focus-visible:ring-offset-[#131313] rounded-sm"
           >
             <AnimatePresence mode="wait" initial={false}>
               {copied ? (
@@ -281,7 +279,7 @@ export default function Footer() {
               href={REPO_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center text-slate-800 dark:text-[#f2efe8] underline decoration-dotted decoration-2 decoration-slate-400 dark:decoration-[#a4a4a4]/80 underline-offset-[5px] hover:text-slate-950 dark:hover:text-[#efd395] hover:decoration-slate-950 dark:hover:decoration-[#efd395] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 dark:focus-visible:ring-offset-[#131313] rounded-sm"
+              className="inline-flex items-center text-slate-800 dark:text-[#f2efe8] underline decoration-dotted decoration-2 decoration-slate-400 dark:decoration-[#a4a4a4]/80 underline-offset-[5px] hover:text-slate-950 dark:hover:text-[#efd395] hover:decoration-slate-950 dark:hover:decoration-[#efd395] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 focus-visible:ring-offset-slate-50 dark:focus-visible:ring-offset-[#131313] rounded-sm"
             >
               code
             </Link>
@@ -295,7 +293,7 @@ export default function Footer() {
           <button
             type="button"
             onClick={handleBackToTop}
-            className="group inline-flex items-center gap-1 hover:text-slate-800 dark:hover:text-[#efd395] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 dark:focus-visible:ring-offset-[#131313] rounded-sm"
+            className="group inline-flex items-center gap-1 hover:text-slate-800 dark:hover:text-[#efd395] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 focus-visible:ring-offset-slate-50 dark:focus-visible:ring-offset-[#131313] rounded-sm"
           >
             <span>Back to top</span>
             <ArrowUp

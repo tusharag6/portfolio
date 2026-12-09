@@ -57,6 +57,30 @@ typography:
     fontWeight: 500
     lineHeight: 1.33
     letterSpacing: "0.04em"
+  caption:
+    fontFamily: "JetBrains Mono, ui-monospace, SFMono-Regular, monospace"
+    fontSize: "0.6875rem"
+    fontWeight: 500
+    lineHeight: 1.33
+    letterSpacing: "0.02em"
+  micro:
+    fontFamily: "JetBrains Mono, ui-monospace, SFMono-Regular, monospace"
+    fontSize: "0.625rem"
+    fontWeight: 500
+    lineHeight: 1.33
+    letterSpacing: "0.04em"
+  subhead:
+    fontFamily: "Saans, system-ui, -apple-system, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 600
+    lineHeight: 1.4
+    letterSpacing: "-0.015em"
+  signature:
+    fontFamily: "Satisfy, cursive"
+    fontSize: "2.125rem"
+    fontWeight: 400
+    lineHeight: 1
+    letterSpacing: "0em"
 rounded:
   sm: "4px"
   md: "6px"
@@ -149,7 +173,7 @@ A restrained single-accent system that shifts polarity from crisp monochrome sla
 
 ### Primary
 - **Champagne Gold** (#efd395): Dark-mode spotlight accent used for primary CTA fills (`Copy my email`, `Read more`, `View source`, `Back home`), active pill controls (`ThemeToggle`, view switcher, tag filter), uppercase section kickers, hover link text, reading-progress hairline, and focus-visible rings.
-- **Champagne Gold Hover** (#f5dfa9): Hover state fill on dark-mode primary pill buttons (also `#f5deaa` on the 404 primary CTA).
+- **Champagne Gold Hover** (#f5dfa9): Hover state fill on dark-mode primary pill buttons.
 - **Deep Ink** (#020617): Light-mode primary CTA fill, display/section headings, active navigation hover, reading-progress bar, and focus-visible outlines.
 - **Deep Ink Hover** (#1d293d): Hover state fill on light-mode primary pill buttons.
 
@@ -267,7 +291,7 @@ Components feel tactile and restrained — pill buttons, spring-driven segmented
 - **Structure (`Currently`):** Pairs two equal-height `16px`-rounded (`20px` padding) tonal cards (`Crisp White` at `80%` / `Smoked Stone` at `85%`). The left shelf renders 5 interactive book spines (custom cloth-spine palettes with `Bookmark` markers and `-8px` / `-2deg` selection lift) above a `2:3` cover detail pane (`AnimatePresence` horizontal slide); the right turntable pairs a `112px` rotating vinyl platter (`useAnimationFrame`, damped deceleration, `useReducedMotion` guard, animated tonearm, `Pause`/`Spin` pill) with a 4-track Spotify queue carrying per-track center-label color accents (`#efd395`, `#7dd3fc`, `#fda4af`, `#a7f3d0`).
 
 ### Editorial Footer & Animated Signature
-- **Structure (`Footer` + `AnimatedSignature`):** Opens with dual tapering horizontal gradient hairlines (scaling horizontally outward from the center signature) flanking a stroke-masked `Satisfy` (`34px`) handwritten `"Tushar"` SVG animation (`prefers-reduced-motion` falls back to static text). Below sit outline social links (`X`, `GitHub`, `LinkedIn`) + inline `Copy email` confirmation, candid two-line colophon, live `Asia/Kolkata` IST minute clock, and `Back to top` button.
+- **Structure (`Footer` + `AnimatedSignature`):** Opens with dual tapering horizontal gradient hairlines (scaling horizontally outward from the center signature) flanking a stroke-masked `Satisfy` (`34px`) handwritten `"Tushar"` SVG animation (`prefers-reduced-motion` falls back to static text). Below sit outline social links (`GitHub`, `LinkedIn`, `X`) + inline `Copy email` confirmation, candid two-line colophon, live `Asia/Kolkata` IST minute clock, and `Back to top` button.
 
 ## Do's and Don'ts
 

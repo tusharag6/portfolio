@@ -3,6 +3,8 @@ export const REPO_URL = "https://github.com/tusharag6/portfolio";
 
 export type SocialId = "github" | "linkedin" | "x";
 
+export const SOCIAL_ORDER: SocialId[] = ["github", "linkedin", "x"];
+
 export type SocialLink = {
   id: SocialId;
   name: string;

@@ -78,7 +78,7 @@ export default async function ProjectPage({
     : project.article;
 
   return (
-    <main className="pt-4 pb-12">
+    <main id="main-content" tabIndex={-1} className="pt-4 pb-14 outline-none">
       <Link
         href="/#projects"
         className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-500 dark:text-[#a4a4a4] hover:text-slate-950 dark:hover:text-[#efd395] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 dark:focus-visible:ring-offset-[#131313] rounded-sm"
@@ -258,7 +258,7 @@ export default async function ProjectPage({
               {project.technologies.map((tech) => (
                 <span
                   key={tech}
-                  className="font-mono text-xs text-slate-700 dark:text-[#c7c4bc] bg-white dark:bg-[#262625] border border-slate-200 dark:border-[#4b4a48]/60 px-2.5 py-1 rounded-md"
+                  className="font-mono text-xs text-slate-700 dark:text-[#c7c4bc] bg-slate-100 dark:bg-[#262625] border border-slate-200 dark:border-[#4b4a48]/60 px-2.5 py-1 rounded-md"
                 >
                   {tech}
                 </span>
@@ -305,22 +305,22 @@ export default async function ProjectPage({
       {/* Sibling navigation */}
       <nav
         aria-label="Project navigation"
-        className="mt-8 flex items-center justify-between gap-4"
+        className="mt-8 border-t border-slate-200/80 dark:border-[#4b4a48]/55 pt-8 flex items-center justify-between gap-4"
       >
         {prevProject ? (
           <Link
             href={`/projects/${prevProject.slug}`}
-            className="group inline-flex items-center gap-2 text-sm text-slate-600 dark:text-[#a4a4a4] hover:text-slate-950 dark:hover:text-[#f2efe8] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 dark:focus-visible:ring-offset-[#131313] rounded-sm"
+            className="group inline-flex min-w-0 items-center gap-2 text-sm text-slate-600 dark:text-[#a4a4a4] hover:text-slate-950 dark:hover:text-[#f2efe8] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 focus-visible:ring-offset-slate-50 dark:focus-visible:ring-offset-[#131313] rounded-sm"
           >
             <ArrowLeft
-              className="w-4 h-4 transition-transform group-hover:-translate-x-0.5"
+              className="w-4 h-4 shrink-0 transition-transform group-hover:-translate-x-0.5"
               aria-hidden="true"
             />
-            <span>
+            <span className="min-w-0">
               <span className="block font-mono text-[11px] uppercase tracking-wider text-slate-600 dark:text-[#92908c]">
                 Previous
               </span>
-              <span className="font-medium">{prevProject.title}</span>
+              <span className="block font-medium truncate">{prevProject.title}</span>
             </span>
           </Link>
         ) : (
@@ -330,16 +330,16 @@ export default async function ProjectPage({
         {nextProject ? (
           <Link
             href={`/projects/${nextProject.slug}`}
-            className="group inline-flex items-center gap-2 text-right text-sm text-slate-600 dark:text-[#a4a4a4] hover:text-slate-950 dark:hover:text-[#f2efe8] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 dark:focus-visible:ring-offset-[#131313] rounded-sm"
+            className="group inline-flex min-w-0 items-center gap-2 text-right text-sm text-slate-600 dark:text-[#a4a4a4] hover:text-slate-950 dark:hover:text-[#f2efe8] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 focus-visible:ring-offset-slate-50 dark:focus-visible:ring-offset-[#131313] rounded-sm"
           >
-            <span>
+            <span className="min-w-0">
               <span className="block font-mono text-[11px] uppercase tracking-wider text-slate-600 dark:text-[#92908c]">
                 Next
               </span>
-              <span className="font-medium">{nextProject.title}</span>
+              <span className="block font-medium truncate">{nextProject.title}</span>
             </span>
             <ArrowRight
-              className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
+              className="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-0.5"
               aria-hidden="true"
             />
           </Link>

@@ -27,7 +27,7 @@ export default async function BlogIndexPage({ searchParams }: PageProps<"/blog">
   const posts = getPublishedPosts();
 
   return (
-    <main className="pt-4 pb-14">
+    <main id="main-content" tabIndex={-1} className="pt-4 pb-14 outline-none">
       <Link
         href="/"
         className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-500 dark:text-[#a4a4a4] hover:text-slate-950 dark:hover:text-[#efd395] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 dark:focus-visible:ring-offset-[#131313] rounded-sm"
