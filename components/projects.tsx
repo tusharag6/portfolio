@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import React, { useState } from "react";
+import React, { useState, useSyncExternalStore } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -34,8 +34,35 @@ import { cn } from "@/lib/utils";
 
 type ViewMode = "list" | "grid";
 
-// Retain the chosen view when the visitor returns from a case study.
+const VIEW_STORAGE_KEY = "projects-view-mode";
+
+// Retain the chosen view across client navigations and reloads in this tab.
 let lastProjectView: ViewMode = "grid";
+const viewListeners = new Set<() => void>();
+
+function subscribeProjectView(listener: () => void) {
+  viewListeners.add(listener);
+  return () => {
+    viewListeners.delete(listener);
+  };
+}
+
+function readProjectViewSnapshot(): ViewMode {
+  try {
+    const saved = sessionStorage.getItem(VIEW_STORAGE_KEY);
+    if (saved === "list" || saved === "grid") {
+      lastProjectView = saved;
+      return saved;
+    }
+  } catch {
+    // Storage may be unavailable in restricted contexts.
+  }
+  return lastProjectView;
+}
+
+function getProjectViewServerSnapshot(): ViewMode {
+  return "grid";
+}
 
 type ProjectVisualMeta = {
   icon: React.ComponentType<{ className?: string }>;
@@ -401,7 +428,7 @@ function ProjectGridView() {
               <Link
                 href={`/projects/${featuredProject.slug}`}
                 className={cn(
-                  "hover:text-slate-700 dark:hover:text-[#efd395] transition-colors focus-visible:ring-offset-4 rounded-sm after:absolute after:inset-0",
+                  "hover:text-slate-700 dark:hover:text-[#efd395] transition-colors focus-visible:ring-offset-4 rounded-sm",
                   FOCUS_RING_CARD
                 )}
               >
@@ -426,8 +453,8 @@ function ProjectGridView() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 shrink-0 self-start md:self-end">
-            <span
-              aria-hidden="true"
+            <Link
+              href={`/projects/${featuredProject.slug}`}
               className={cn(
                 pillButtonVariants({ variant: "primary", size: "default", surface: "card" }),
                 "group-hover:bg-slate-800 dark:group-hover:bg-[#f5dfa9]"
@@ -438,7 +465,7 @@ function ProjectGridView() {
                 className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
                 aria-hidden="true"
               />
-            </span>
+            </Link>
             {featuredProject.repoUrl && (
               <Link
                 href={featuredProject.repoUrl}
@@ -507,13 +534,15 @@ function ProjectGridView() {
                       </Badge>
                     )}
                     {project.privateRepo && (
-                      <span
-                        className="inline-flex items-center gap-1 text-slate-600 dark:text-[#92908c] shrink-0"
+                      <Badge
+                        variant="mutedPill"
+                        size="sm"
                         title="Private repository"
+                        className="shrink-0"
                       >
-                        <span className="text-[11px]">Private<span className="sr-only"> repository</span></span>
-                        <Lock className="w-3 h-3" aria-hidden="true" />
-                      </span>
+                        <Lock className="w-2.5 h-2.5" aria-hidden="true" />
+                        Private<span className="sr-only"> repository</span>
+                      </Badge>
                     )}
                   </div>
 
@@ -551,8 +580,25 @@ function ProjectGridView() {
 
 /** Home Projects section with card grid default and List/Grid toggle. */
 const Projects = () => {
-  const [viewMode, setViewMode] = useState<ViewMode>(lastProjectView);
+  const viewMode = useSyncExternalStore(
+    subscribeProjectView,
+    readProjectViewSnapshot,
+    getProjectViewServerSnapshot
+  );
   const [activeSlug, setActiveSlug] = useState<string | null>(null);
+
+  const handleSelectView = (next: ViewMode) => {
+    setActiveSlug(null);
+    lastProjectView = next;
+    try {
+      sessionStorage.setItem(VIEW_STORAGE_KEY, next);
+    } catch {
+      // Ignore storage errors.
+    }
+    for (const listener of viewListeners) {
+      listener();
+    }
+  };
 
   return (
     <section
@@ -579,16 +625,12 @@ const Projects = () => {
         >
           <button
             type="button"
-            onClick={() => {
-              setActiveSlug(null);
-              lastProjectView = "list";
-              setViewMode("list");
-            }}
+            onClick={() => handleSelectView("list")}
             aria-label="Compact list view"
             aria-pressed={viewMode === "list"}
             title="List view"
             className={cn(
-              "relative inline-flex items-center justify-center rounded-md p-1.5 transition-colors cursor-pointer",
+              "relative inline-flex h-8 w-8 items-center justify-center rounded-md transition-colors cursor-pointer",
               FOCUS_RING_BASE,
               viewMode === "list"
                 ? "text-slate-950 dark:text-[#efd395]"
@@ -607,16 +649,12 @@ const Projects = () => {
           </button>
           <button
             type="button"
-            onClick={() => {
-              setActiveSlug(null);
-              lastProjectView = "grid";
-              setViewMode("grid");
-            }}
+            onClick={() => handleSelectView("grid")}
             aria-label="Card grid view"
             aria-pressed={viewMode === "grid"}
             title="Grid view"
             className={cn(
-              "relative inline-flex items-center justify-center rounded-md p-1.5 transition-colors cursor-pointer",
+              "relative inline-flex h-8 w-8 items-center justify-center rounded-md transition-colors cursor-pointer",
               FOCUS_RING_BASE,
               viewMode === "grid"
                 ? "text-slate-950 dark:text-[#efd395]"

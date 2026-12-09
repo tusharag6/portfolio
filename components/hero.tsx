@@ -16,134 +16,141 @@ export default function Hero() {
 
   return (
     <section className="pt-4 pb-14 mb-14">
-      <div className="max-w-2xl">
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, ease: EASE_FLUID }}
-          className="flex items-start justify-between gap-6"
-        >
-          <div>
+      <div className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto] items-center gap-6 sm:gap-10">
+        <div className="max-w-xl min-w-0">
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, ease: EASE_FLUID }}
+          >
             <h1 className="font-semibold text-3xl sm:text-4xl tracking-tight text-slate-950 dark:text-[#f2efe8] text-balance">
               Hello, I&apos;m Tushar.
             </h1>
             <p className="mt-2 text-slate-500 dark:text-[#a4a4a4] font-normal text-xl sm:text-2xl tracking-tight">
               Internet native. Endlessly curious.
             </p>
-          </div>
-          <Image
-            src="/dp.png"
-            width={80}
-            height={80}
-            preload
-            alt="Portrait of Tushar Agrawal"
-            className="rounded-2xl shrink-0 ring-1 ring-slate-200/80 dark:ring-[#4b4a48]/80 shadow-xs object-cover"
-          />
-        </motion.div>
+          </motion.div>
 
-        <motion.p
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, delay: 0.06, ease: EASE_FLUID }}
-          className="text-slate-600 dark:text-[#a4a4a4] text-base sm:text-lg leading-relaxed text-pretty mt-6"
-        >
-          A software engineer based in Bangalore, building for the web and
-          exploring the engineering behind it.
-        </motion.p>
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.06, ease: EASE_FLUID }}
+            className="text-slate-600 dark:text-[#a4a4a4] text-base sm:text-lg leading-relaxed text-pretty mt-6"
+          >
+            A software engineer based in Bangalore, building for the web and
+            exploring the engineering behind it.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.12, ease: EASE_FLUID }}
+            className="flex flex-wrap items-center gap-x-4 gap-y-3 mt-8"
+          >
+            <PillButton asChild variant="primary" size="lg">
+              <motion.button
+                type="button"
+                whileTap={{ scale: 0.97 }}
+                onClick={() => copy(SITE_EMAIL)}
+                aria-label={copied ? "Email copied" : "Copy my email address"}
+              >
+                <AnimatePresence mode="wait" initial={false}>
+                  {copied ? (
+                    <motion.span
+                      key="copied"
+                      initial={{ opacity: 0, y: 3 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -3 }}
+                      transition={{ duration: 0.15 }}
+                      className="inline-flex items-center gap-1.5"
+                    >
+                      <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Copied</span>
+                    </motion.span>
+                  ) : (
+                    <motion.span
+                      key="copy"
+                      initial={{ opacity: 0, y: 3 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -3 }}
+                      transition={{ duration: 0.15 }}
+                    >
+                      Copy my email
+                    </motion.span>
+                  )}
+                </AnimatePresence>
+              </motion.button>
+            </PillButton>
+            <span
+              role="status"
+              className={
+                copyFailed
+                  ? "font-mono text-xs text-amber-800 dark:text-[#efd395]"
+                  : "sr-only"
+              }
+            >
+              {copyFailed
+                ? `Clipboard unavailable — email ${SITE_EMAIL}`
+                : copied
+                  ? "Email copied"
+                  : ""}
+            </span>
+
+            <PillButton asChild variant="secondary" size="md">
+              <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
+                <span>
+                  View résumé
+                  <span className="sr-only"> (PDF, opens in new tab)</span>
+                </span>
+                <ArrowUpRight
+                  className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </a>
+            </PillButton>
+
+            <div className="flex items-center gap-3.5 pl-1">
+              {SOCIAL_ORDER.map((id) => {
+                const item = SOCIAL_LINKS[id];
+                return (
+                  <Link
+                    key={item.id}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={item.label}
+                    title={item.name}
+                    className={cn(
+                      "inline-flex items-center justify-center text-slate-500 hover:text-slate-950 dark:text-[#a4a4a4] dark:hover:text-[#efd395] transition-colors",
+                      FOCUS_RING_LINK
+                    )}
+                  >
+                    <SocialIcon
+                      id={item.id}
+                      variant="solid"
+                      className="w-5 h-5"
+                    />
+                  </Link>
+                );
+              })}
+            </div>
+          </motion.div>
+        </div>
 
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, delay: 0.12, ease: EASE_FLUID }}
-          className="flex flex-wrap items-center gap-x-4 gap-y-3 mt-8"
+          transition={{ duration: 0.4, delay: 0.06, ease: EASE_FLUID }}
+          className="justify-self-start sm:justify-self-end p-2 rounded-[1.25rem] border border-slate-200/90 dark:border-[#4b4a48]/70 bg-white/80 dark:bg-[#1b1b1a]/80"
         >
-          <PillButton asChild variant="primary" size="lg">
-            <motion.button
-              type="button"
-              whileTap={{ scale: 0.97 }}
-              onClick={() => copy(SITE_EMAIL)}
-              aria-label={copied ? "Email copied" : "Copy my email address"}
-            >
-              <AnimatePresence mode="wait" initial={false}>
-                {copied ? (
-                  <motion.span
-                    key="copied"
-                    initial={{ opacity: 0, y: 3 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -3 }}
-                    transition={{ duration: 0.15 }}
-                    className="inline-flex items-center gap-1.5"
-                  >
-                    <Check className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Copied</span>
-                  </motion.span>
-                ) : (
-                  <motion.span
-                    key="copy"
-                    initial={{ opacity: 0, y: 3 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -3 }}
-                    transition={{ duration: 0.15 }}
-                  >
-                    Copy my email
-                  </motion.span>
-                )}
-              </AnimatePresence>
-            </motion.button>
-          </PillButton>
-          <span
-            role="status"
-            className={
-              copyFailed
-                ? "font-mono text-xs text-amber-800 dark:text-[#efd395]"
-                : "sr-only"
-            }
-          >
-            {copyFailed
-              ? `Clipboard unavailable — email ${SITE_EMAIL}`
-              : copied
-                ? "Email copied"
-                : ""}
-          </span>
-
-          <PillButton asChild variant="secondary" size="md">
-            <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
-              <span>
-                View résumé
-                <span className="sr-only"> (PDF, opens in new tab)</span>
-              </span>
-              <ArrowUpRight
-                className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                aria-hidden="true"
-              />
-            </a>
-          </PillButton>
-
-          <div className="flex items-center gap-3.5 pl-1">
-            {SOCIAL_ORDER.map((id) => {
-              const item = SOCIAL_LINKS[id];
-              return (
-                <Link
-                  key={item.id}
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={item.label}
-                  title={item.name}
-                  className={cn(
-                    "inline-flex items-center justify-center text-slate-500 hover:text-slate-950 dark:text-[#a4a4a4] dark:hover:text-[#efd395] transition-colors",
-                    FOCUS_RING_LINK
-                  )}
-                >
-                  <SocialIcon
-                    id={item.id}
-                    variant="solid"
-                    className="w-5 h-5"
-                  />
-                </Link>
-              );
-            })}
-          </div>
+          <Image
+            src="/dp.png"
+            width={112}
+            height={112}
+            preload
+            alt="Portrait of Tushar Agrawal"
+            className="w-[112px] h-[112px] rounded-xl ring-1 ring-slate-200/80 dark:ring-[#4b4a48]/80 object-cover"
+          />
         </motion.div>
       </div>
     </section>

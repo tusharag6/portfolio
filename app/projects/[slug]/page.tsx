@@ -1,4 +1,3 @@
-import { SITE_EMAIL } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -17,13 +16,13 @@ import { PillButton } from "@/components/ui/pill-button";
 import {
   FOCUS_RING,
   FOCUS_RING_LINK,
-  INLINE_LINK,
 } from "@/components/ui/styles";
 import { getProjectBySlug, projects } from "@/lib/projects";
 import { getPublishedPosts } from "@/lib/blog";
 import { cn } from "@/lib/utils";
 import ProjectGallery from "@/components/project-gallery";
 import ProjectPreview from "@/components/project-preview";
+import CopyEmailLink from "@/components/copy-email-link";
 import ProjectDetailsLayout from "@/components/project-details-layout";
 
 export function generateStaticParams() {
@@ -120,14 +119,7 @@ export default async function ProjectPage({
 
         {!project.repoUrl && !project.secondaryRepoUrl && (
           <p className="mt-4 text-sm text-slate-600 dark:text-[#a4a4a4]">
-            Private repository.{" "}
-            <a
-              className={cn("inline-flex items-center", INLINE_LINK)}
-              href={`mailto:${SITE_EMAIL}`}
-            >
-              Request a walkthrough
-            </a>
-            .
+            Private repository. <CopyEmailLink label="Request a walkthrough" />.
           </p>
         )}
         {(project.repoUrl || project.secondaryRepoUrl) && (

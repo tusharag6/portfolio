@@ -3,21 +3,31 @@ import React from "react";
 import { Code2 } from "lucide-react";
 import { motion } from "motion/react";
 import {
-  EASE_FLUID,
   SECTION_REVEAL,
   STAGGER_CHIP,
   VIEWPORT_ONCE,
   makeStaggerContainer,
 } from "@/lib/motion";
 
+type TechCategory = "Languages" | "Frontend" | "Backend" | "Data & Tooling";
+
 type TechItem = {
   name: string;
+  category: TechCategory;
   icon: React.ReactNode;
 };
+
+const CATEGORY_ORDER: TechCategory[] = [
+  "Languages",
+  "Frontend",
+  "Backend",
+  "Data & Tooling",
+];
 
 const techStack: TechItem[] = [
   {
     name: "TypeScript",
+    category: "Languages",
     icon: (
       <svg viewBox="0 0 32 32" className="w-9 h-9" aria-hidden="true">
         <rect width="32" height="32" rx="5" fill="#3178C6" />
@@ -38,6 +48,7 @@ const techStack: TechItem[] = [
   },
   {
     name: "JavaScript",
+    category: "Languages",
     icon: (
       <svg viewBox="0 0 32 32" className="w-9 h-9" aria-hidden="true">
         <rect width="32" height="32" rx="5" fill="#F7DF1E" />
@@ -58,6 +69,7 @@ const techStack: TechItem[] = [
   },
   {
     name: "React",
+    category: "Frontend",
     icon: (
       <svg viewBox="0 0 32 32" className="w-9 h-9" aria-hidden="true">
         <circle cx="16" cy="16" r="2.6" fill="#06B6D4" />
@@ -95,6 +107,7 @@ const techStack: TechItem[] = [
   },
   {
     name: "Next.js",
+    category: "Frontend",
     icon: (
       <svg
         viewBox="0 0 180 180"
@@ -163,6 +176,7 @@ const techStack: TechItem[] = [
   },
   {
     name: "Tailwind CSS",
+    category: "Frontend",
     icon: (
       <svg viewBox="0 0 54 33" className="w-9 h-auto" aria-hidden="true">
         <path
@@ -176,6 +190,7 @@ const techStack: TechItem[] = [
   },
   {
     name: "Node.js",
+    category: "Backend",
     icon: (
       <svg viewBox="0 0 32 32" className="w-9 h-9" aria-hidden="true">
         <polygon
@@ -195,6 +210,7 @@ const techStack: TechItem[] = [
   },
   {
     name: "Express",
+    category: "Backend",
     icon: (
       <svg
         viewBox="0 0 32 32"
@@ -227,6 +243,7 @@ const techStack: TechItem[] = [
   },
   {
     name: "Spring Boot",
+    category: "Backend",
     icon: (
       <svg viewBox="0 0 32 32" className="w-9 h-9" aria-hidden="true">
         <polygon
@@ -254,6 +271,7 @@ const techStack: TechItem[] = [
   },
   {
     name: "PostgreSQL",
+    category: "Data & Tooling",
     icon: (
       <svg viewBox="0 0 32 32" className="w-9 h-9" aria-hidden="true">
         <path
@@ -289,6 +307,7 @@ const techStack: TechItem[] = [
   },
   {
     name: "MongoDB",
+    category: "Data & Tooling",
     icon: (
       <svg viewBox="0 0 32 32" className="w-9 h-9" aria-hidden="true">
         <path
@@ -305,6 +324,7 @@ const techStack: TechItem[] = [
   },
   {
     name: "Docker",
+    category: "Data & Tooling",
     icon: (
       <svg viewBox="0 0 32 32" className="w-9 h-9" aria-hidden="true">
         <g fill="#2496ED">
@@ -324,6 +344,7 @@ const techStack: TechItem[] = [
   },
   {
     name: "Git",
+    category: "Data & Tooling",
     icon: (
       <svg viewBox="0 0 32 32" className="w-9 h-9" aria-hidden="true">
         <rect
@@ -370,30 +391,40 @@ export default function TechStack() {
           </h2>
         </div>
 
-        <motion.ul
-          variants={gridVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={VIEWPORT_ONCE}
-          className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-y-8 gap-x-6"
-        >
-          {techStack.map((item) => (
-            <motion.li
-              key={item.name}
-              variants={STAGGER_CHIP}
-              whileHover={{ y: -2 }}
-              transition={{ duration: 0.2, ease: EASE_FLUID }}
-              className="group flex flex-col items-center gap-2.5 text-center"
-            >
-              <div className="flex h-10 w-10 items-center justify-center">
-                {item.icon}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-10">
+          {CATEGORY_ORDER.map((category) => {
+            const items = techStack.filter((item) => item.category === category);
+            return (
+              <div key={category}>
+                <h3 className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-[#efd395] mb-4">
+                  {category}
+                </h3>
+                <motion.ul
+                  variants={gridVariants}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={VIEWPORT_ONCE}
+                  className="grid grid-cols-4 gap-4"
+                >
+                  {items.map((item) => (
+                    <motion.li
+                      key={item.name}
+                      variants={STAGGER_CHIP}
+                      className="flex flex-col items-center gap-2 text-center"
+                    >
+                      <div className="flex h-10 w-10 items-center justify-center">
+                        {item.icon}
+                      </div>
+                      <span className="text-xs text-slate-600 dark:text-[#a4a4a4]">
+                        {item.name}
+                      </span>
+                    </motion.li>
+                  ))}
+                </motion.ul>
               </div>
-              <span className="text-xs sm:text-sm text-slate-600 dark:text-[#a4a4a4] group-hover:text-slate-950 dark:group-hover:text-[#f2efe8] transition-colors">
-                {item.name}
-              </span>
-            </motion.li>
-          ))}
-        </motion.ul>
+            );
+          })}
+        </div>
       </motion.div>
     </section>
   );

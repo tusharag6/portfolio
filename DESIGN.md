@@ -162,6 +162,9 @@ Rules:
 - The Warmth Parity Rule. Dark mode never uses pure black (#000000) or cool blue-grays.
 - The Mono-For-Chrome Rule. JetBrains Mono is restricted to navigation links, pill actions, timestamps, section indices (01 - 04), uppercase tracking kickers, and technical tags.
 - The Single-Signature Rule. Satisfy cursive appears only once across the entire site — as the animated handwritten "Tushar" sign-off in the footer — never in hero headings, nav marks, or pull quotes.
+- Light-Default Theme Rule. Initial theme defaults to `light` whenever `localStorage` has no saved preference (do not auto-switch to `dark` via `prefers-color-scheme`).
+- Hero Copy Rule. Keep the Hero intro as `"A software engineer based in Bangalore, building for the web and exploring the engineering behind it."` (do not insert employer name into the Hero).
+- Turntable Equalizer Rule. Keep the animated 3-bar equalizer next to `SPINNING` on the `Off the clock` vinyl turntable as an intentional visual accent.
 - (+2 more)
 Elevation:
 - Micro Edge Lift: 0 1px rgb(0 0 0 / 0.05)

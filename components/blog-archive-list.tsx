@@ -34,6 +34,7 @@ export default function BlogArchiveList({
 
   const tagParam = Array.isArray(query.tag) ? query.tag[0] : query.tag;
   const selectedTag = tagParam && tags.includes(tagParam) ? tagParam : null;
+  const unknownTag = Boolean(tagParam && !tags.includes(tagParam));
   const filterQuery = { ...query };
   delete filterQuery.tag;
   const filteredPosts = selectedTag
@@ -42,6 +43,23 @@ export default function BlogArchiveList({
 
   return (
     <div className="mt-6">
+      {unknownTag && (
+        <p
+          role="status"
+          className="mb-4 rounded-lg border border-slate-200/90 bg-white px-3.5 py-2.5 text-xs font-mono text-slate-600 dark:border-[#4b4a48]/60 dark:bg-[#1b1b1a] dark:text-[#a4a4a4]"
+        >
+          No posts tagged &ldquo;{tagParam}&rdquo; — showing all posts.{" "}
+          <Link
+            href={{ pathname: "/blog", query: filterQuery }}
+            className={cn(
+              "underline underline-offset-4 text-slate-950 dark:text-[#efd395]",
+              FOCUS_RING_LINK
+            )}
+          >
+            Clear filter
+          </Link>
+        </p>
+      )}
       {tags.length > 0 && (
         <div
           role="group"
