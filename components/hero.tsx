@@ -6,9 +6,7 @@ import { ArrowUpRight, Check } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import SocialIcon from "@/components/social-icons";
 import { EASE_FLUID } from "@/lib/motion";
-import { SITE_EMAIL, SOCIAL_LINKS, type SocialId } from "@/lib/site";
-
-const heroSocialOrder: SocialId[] = ["github", "linkedin", "x"];
+import { SITE_EMAIL, SOCIAL_LINKS, SOCIAL_ORDER } from "@/lib/site";
 
 export default function Hero() {
   const [copyFailed, setCopyFailed] = useState(false);
@@ -81,7 +79,7 @@ export default function Hero() {
             whileTap={{ scale: 0.97 }}
             onClick={handleCopyEmail}
             aria-label={copied ? "Email copied" : "Copy my email address"}
-            className="inline-flex items-center gap-1.5 bg-slate-950 hover:bg-slate-800 dark:bg-[#efd395] dark:hover:bg-[#f5dfa9] font-mono text-xs font-medium rounded-full px-5 py-2.5 text-white dark:text-[#131313] cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#131313]"
+            className="inline-flex items-center gap-1.5 bg-slate-950 hover:bg-slate-800 dark:bg-[#efd395] dark:hover:bg-[#f5dfa9] font-mono text-xs font-medium rounded-full px-5 py-2.5 text-white dark:text-[#131313] cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-2 focus-visible:ring-offset-slate-50 dark:focus-visible:ring-offset-[#131313]"
           >
             <AnimatePresence mode="wait" initial={false}>
               {copied ? (
@@ -117,9 +115,12 @@ export default function Hero() {
             href="/resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-1.5 font-mono text-xs font-medium text-slate-700 hover:text-slate-950 dark:text-[#f2efe8] dark:hover:text-[#efd395] border border-slate-300 dark:border-[#4b4a48]/80 bg-white hover:bg-slate-100/70 dark:bg-[#1b1b1a] dark:hover:bg-[#262625] rounded-full px-4 py-2.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#131313]"
+            className="group inline-flex items-center gap-1.5 font-mono text-xs font-medium text-slate-700 hover:text-slate-950 dark:text-[#f2efe8] dark:hover:text-[#efd395] border border-slate-300 dark:border-[#4b4a48]/80 bg-white hover:bg-slate-100/70 dark:bg-[#1b1b1a] dark:hover:bg-[#262625] rounded-full px-4 py-2.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-2 focus-visible:ring-offset-slate-50 dark:focus-visible:ring-offset-[#131313]"
           >
-            <span>View résumé</span>
+            <span>
+              View résumé
+              <span className="sr-only"> (PDF, opens in new tab)</span>
+            </span>
             <ArrowUpRight
               className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               aria-hidden="true"
@@ -127,7 +128,7 @@ export default function Hero() {
           </a>
 
           <div className="flex items-center gap-3.5 pl-1">
-            {heroSocialOrder.map((id) => {
+            {SOCIAL_ORDER.map((id) => {
               const item = SOCIAL_LINKS[id];
               return (
                 <Link
@@ -137,7 +138,7 @@ export default function Hero() {
                   rel="noopener noreferrer"
                   aria-label={item.label}
                   title={item.name}
-                  className="inline-flex items-center justify-center text-slate-500 hover:text-slate-950 dark:text-[#a4a4a4] dark:hover:text-[#efd395] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 dark:focus-visible:ring-offset-[#131313] rounded-sm"
+                  className="inline-flex items-center justify-center text-slate-500 hover:text-slate-950 dark:text-[#a4a4a4] dark:hover:text-[#efd395] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 focus-visible:ring-offset-slate-50 dark:focus-visible:ring-offset-[#131313] rounded-sm"
                 >
                   <SocialIcon
                     id={item.id}

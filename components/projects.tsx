@@ -362,12 +362,9 @@ function ProjectGridView() {
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: EASE_FLUID }}
         viewport={VIEWPORT_ONCE}
-        className="rounded-2xl border border-slate-200/90 dark:border-[#4b4a48]/60 bg-white dark:bg-[#262625]/95 overflow-hidden shadow-[0_1px_2px_rgba(15,23,42,0.03)] dark:shadow-[inset_0_1px_0_rgba(239,211,149,0.09)] hover:border-slate-300 dark:hover:border-[#4b4a48] transition-colors"
+        className="group relative rounded-2xl border border-slate-200/90 dark:border-[#4b4a48]/60 bg-white dark:bg-[#262625]/95 overflow-hidden shadow-[0_1px_2px_rgba(15,23,42,0.03)] dark:shadow-[inset_0_1px_0_rgba(239,211,149,0.09)] hover:border-slate-300 dark:hover:border-[#4b4a48] transition-colors"
       >
-        <Link
-          href={`/projects/${featuredProject.slug}`}
-          className="block bg-slate-100/75 dark:bg-[#1b1b1a] border-b border-slate-200/80 dark:border-[#4b4a48]/55 pt-4 px-4 sm:pt-7 sm:px-8 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-inset"
-        >
+        <div className="block bg-slate-100/75 dark:bg-[#1b1b1a] border-b border-slate-200/80 dark:border-[#4b4a48]/55 pt-4 px-4 sm:pt-7 sm:px-8">
           <div className="relative aspect-[16/9] w-full overflow-hidden rounded-t-xl border border-b-0 border-slate-200/90 dark:border-[#4b4a48]/70 bg-white dark:bg-[#1b1b1a] shadow-sm">
             <Image
               src={featuredProject.image}
@@ -377,7 +374,7 @@ function ProjectGridView() {
               className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.015]"
             />
           </div>
-        </Link>
+        </div>
 
         <div className="p-6 sm:p-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-xl">
@@ -387,7 +384,7 @@ function ProjectGridView() {
             <h3 className="text-2xl font-semibold tracking-tight text-slate-950 dark:text-[#f2efe8] mt-1.5">
               <Link
                 href={`/projects/${featuredProject.slug}`}
-                className="hover:text-slate-700 dark:hover:text-[#efd395] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 dark:focus-visible:ring-offset-[#262625] rounded-sm"
+                className="hover:text-slate-700 dark:hover:text-[#efd395] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#262625] rounded-sm after:absolute after:inset-0"
               >
                 {featuredProject.title}
               </Link>
@@ -413,22 +410,22 @@ function ProjectGridView() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 shrink-0 self-start md:self-end">
-            <Link
-              href={`/projects/${featuredProject.slug}`}
-              className="group inline-flex items-center justify-center gap-1.5 rounded-full bg-slate-950 dark:bg-[#efd395] px-4 py-2 font-mono text-xs font-medium text-white dark:text-[#131313] hover:bg-slate-800 dark:hover:bg-[#f5dfa9] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#262625]"
+            <span
+              aria-hidden="true"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-slate-950 dark:bg-[#efd395] px-4 py-2 font-mono text-xs font-medium text-white dark:text-[#131313] group-hover:bg-slate-800 dark:group-hover:bg-[#f5dfa9] transition-colors"
             >
               Read more
               <ArrowRight
                 className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
                 aria-hidden="true"
               />
-            </Link>
+            </span>
             {featuredProject.repoUrl && (
               <Link
                 href={featuredProject.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-300 dark:border-[#4b4a48]/80 bg-white dark:bg-[#1b1b1a] px-4 py-2 font-mono text-xs font-medium text-slate-900 dark:text-[#f2efe8] hover:bg-slate-100/70 dark:hover:bg-[#4b4a48]/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#262625]"
+                className="relative z-10 inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-300 dark:border-[#4b4a48]/80 bg-white dark:bg-[#1b1b1a] px-4 py-2 font-mono text-xs font-medium text-slate-900 dark:text-[#f2efe8] hover:bg-slate-100/70 dark:hover:bg-[#4b4a48]/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#262625]"
               >
                 View source
                 <ArrowUpRight

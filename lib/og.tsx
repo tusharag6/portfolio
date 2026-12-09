@@ -126,7 +126,7 @@ export function renderDarkOgImage({
                   style={{
                     display: "flex",
                     padding: "6px 14px",
-                    borderRadius: "8px",
+                    borderRadius: "6px",
                     backgroundColor: "#262625",
                     border: "1px solid #4b4a48",
                     color: "#f2efe8",

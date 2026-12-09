@@ -73,6 +73,12 @@ export default function RootLayout({
           "min-h-screen bg-slate-50 text-slate-950 dark:bg-[#131313] dark:text-[#f2efe8] dark:bg-[radial-gradient(ellipse_75%_40%_at_50%_-10%,rgba(239,211,149,0.08),transparent)] transition-colors duration-200"
         )}
       >
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-slate-950 focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-medium focus:text-white focus:outline-none focus:ring-2 focus:ring-slate-950 focus:ring-offset-2 focus:ring-offset-slate-50 dark:focus:bg-[#efd395] dark:focus:text-[#131313] dark:focus:ring-[#efd395] dark:focus:ring-offset-[#131313]"
+        >
+          Skip to main content
+        </a>
         <div className="max-w-4xl mx-auto px-6 sm:px-10">
           <MotionProvider>
             <SiteHeader />

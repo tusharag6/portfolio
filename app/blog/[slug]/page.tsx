@@ -62,7 +62,7 @@ export default async function BlogPostPage({
 
   return (
     <>
-      <main className="pt-4 pb-14">
+      <main id="main-content" tabIndex={-1} className="pt-4 pb-14 outline-none">
         <Link
           href="/blog"
           className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-500 dark:text-[#a4a4a4] hover:text-slate-950 dark:hover:text-[#efd395] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 dark:focus-visible:ring-offset-[#131313] rounded-sm"
@@ -96,26 +96,28 @@ export default async function BlogPostPage({
                 </p>
               )}
 
-              <div className="mt-5 flex flex-wrap items-center gap-2">
-                {post.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="font-mono text-[11px] text-slate-600 dark:text-[#a4a4a4] bg-white dark:bg-[#262625] border border-slate-200 dark:border-[#4b4a48]/70 px-2.5 py-0.5 rounded-md"
-                  >
-                    {tag}
-                  </span>
-                ))}
+              {(post.tags.length > 0 || linkedProject) && (
+                <div className="mt-5 flex flex-wrap items-center gap-2">
+                  {post.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="font-mono text-[11px] text-slate-600 dark:text-[#a4a4a4] bg-white dark:bg-[#262625] border border-slate-200 dark:border-[#4b4a48]/70 px-2.5 py-0.5 rounded-md"
+                    >
+                      {tag}
+                    </span>
+                  ))}
 
-                {linkedProject && (
-                  <Link
-                    href={`/projects/${linkedProject.slug}`}
-                    className="inline-flex items-center focus-visible:ring-2 gap-1 font-mono text-[11px] text-slate-700 dark:text-[#efd395] bg-slate-100 dark:bg-[#262625] dark:border dark:border-[#4b4a48]/70 hover:bg-slate-200/70 dark:hover:border-[#efd395]/50 px-2.5 py-0.5 rounded-md transition-colors"
-                  >
-                    Project: {linkedProject.title}
-                    <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
-                  </Link>
-                )}
-              </div>
+                  {linkedProject && (
+                    <Link
+                      href={`/projects/${linkedProject.slug}`}
+                      className="inline-flex items-center gap-1 font-mono text-[11px] text-slate-700 dark:text-[#efd395] bg-slate-100 dark:bg-[#262625] dark:border dark:border-[#4b4a48]/70 hover:bg-slate-200/70 dark:hover:border-[#efd395]/50 px-2.5 py-0.5 rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-2 focus-visible:ring-offset-slate-50 dark:focus-visible:ring-offset-[#131313]"
+                    >
+                      Project: {linkedProject.title}
+                      <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                    </Link>
+                  )}
+                </div>
+              )}
             </header>
 
             {hasToc && (

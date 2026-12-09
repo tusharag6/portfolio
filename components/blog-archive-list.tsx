@@ -115,14 +115,12 @@ export default function BlogArchiveList({
               )}
 
               {post.tags.length > 0 && (
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {post.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="font-mono text-[11px] text-slate-600 dark:text-[#a4a4a4] bg-slate-100 dark:bg-[#1b1b1a] dark:border dark:border-[#4b4a48]/60 px-2 py-0.5 rounded"
-                    >
-                      {tag}
-                    </span>
+                <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] text-slate-500 dark:text-[#92908c]">
+                  {post.tags.map((tag, index) => (
+                    <React.Fragment key={tag}>
+                      {index > 0 && <span aria-hidden="true">·</span>}
+                      <span>{tag}</span>
+                    </React.Fragment>
                   ))}
                 </div>
               )}
