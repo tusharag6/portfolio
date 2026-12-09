@@ -34,6 +34,7 @@ const Blogs = ({ posts = [] }: { posts?: BlogPostMeta[] }) => {
             Notes on engineering, side projects, and lessons from building.
           </p>
 
+          {posts.length > 0 && (
             <Link
               href="/blog"
               className={cn(
@@ -47,6 +48,7 @@ const Blogs = ({ posts = [] }: { posts?: BlogPostMeta[] }) => {
                 aria-hidden="true"
               />
             </Link>
+          )}
         </div>
 
         <div className="md:col-span-2">

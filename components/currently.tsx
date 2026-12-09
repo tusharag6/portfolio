@@ -7,9 +7,7 @@ import {
   ArrowUpRight,
   BookOpen,
   Bookmark,
-  Headphones,
-  Pause,
-  Play,
+  Disc3,
   Quote,
 } from "lucide-react";
 import {
@@ -37,6 +35,8 @@ export default function Currently() {
   const [spinning, setSpinning] = useState(false);
   const prefersReduced = useReducedMotion();
   const deckRef = useRef<HTMLDivElement>(null);
+  const bookRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const trackRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const inView = useInView(deckRef);
   const discRotation = useMotionValue(0);
   const spinVelocityRef = useRef(0);
@@ -64,6 +64,28 @@ export default function Currently() {
   const handleSelectBook = (id: string, idx: number) => {
     setDirection(idx >= activeBookIndex ? 1 : -1);
     setSelectedBookId(id);
+  };
+
+  const handleBookKeyDown = (e: React.KeyboardEvent, idx: number) => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    e.preventDefault();
+    const nextIdx =
+      e.key === "ArrowRight"
+        ? (idx + 1) % books.length
+        : (idx - 1 + books.length) % books.length;
+    handleSelectBook(books[nextIdx].id, nextIdx);
+    bookRefs.current[nextIdx]?.focus();
+  };
+
+  const handleTrackKeyDown = (e: React.KeyboardEvent, idx: number) => {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    e.preventDefault();
+    const nextIdx =
+      e.key === "ArrowDown"
+        ? (idx + 1) % tracks.length
+        : (idx - 1 + tracks.length) % tracks.length;
+    setActiveTrackId(tracks[nextIdx].id);
+    trackRefs.current[nextIdx]?.focus();
   };
 
   const slideVariants = {
@@ -100,7 +122,7 @@ export default function Currently() {
                 <span>On the shelf</span>
               </h3>
               <span className="font-mono text-[11px] text-slate-600 dark:text-[#92908c]">
-                Tap a spine
+                Select a spine
               </span>
             </div>
 
@@ -111,9 +133,14 @@ export default function Currently() {
                   return (
                     <motion.button
                       key={book.id}
+                      ref={(el) => {
+                        bookRefs.current[idx] = el;
+                      }}
                       type="button"
                       onClick={() => handleSelectBook(book.id, idx)}
+                      onKeyDown={(e) => handleBookKeyDown(e, idx)}
                       aria-label={`${book.title} by ${book.author}`}
+                      title={`${book.title} — ${book.author}`}
                       aria-pressed={selected}
                       animate={{
                         y: selected ? -8 : 0,
@@ -256,10 +283,10 @@ export default function Currently() {
           <div className="flex flex-col">
             <div className="min-h-7 flex items-center justify-between mb-3.5">
               <h3 className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-[#efd395]">
-                <Headphones className="w-3.5 h-3.5" aria-hidden="true" />
+                <Disc3 className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>On loop</span>
               </h3>
-              <PillButton asChild variant="subtle" size="xs" className="min-w-[76px] dark:bg-[#262625] dark:text-[#f2efe8] text-slate-700">
+              <PillButton asChild variant="subtle" size="xs" className="min-w-[68px] dark:bg-[#262625] dark:text-[#f2efe8] text-slate-700">
                 <motion.button
                   type="button"
                   onClick={() => setSpinning((prev) => !prev)}
@@ -269,7 +296,7 @@ export default function Currently() {
                 >
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.span
-                    key={spinning ? "pause" : "spin"}
+                    key={spinning ? "stop" : "spin"}
                     initial={
                       prefersReduced
                         ? { opacity: 0 }
@@ -284,17 +311,7 @@ export default function Currently() {
                     transition={{ duration: 0.18, ease: EASE_SMOOTH }}
                     className="inline-flex items-center gap-1.5"
                   >
-                    {spinning ? (
-                      <>
-                        <Pause className="w-3 h-3" aria-hidden="true" />
-                        <span>Pause</span>
-                      </>
-                    ) : (
-                      <>
-                        <Play className="w-3 h-3" aria-hidden="true" />
-                        <span>Spin</span>
-                      </>
-                    )}
+                    <span>{spinning ? "Stop" : "Spin"}</span>
                   </motion.span>
                 </AnimatePresence>
                 </motion.button>
@@ -417,7 +434,13 @@ export default function Currently() {
                     const active = track.id === activeTrack.id;
                     return (
                       <div key={track.id} className="flex items-center gap-2">
-                        <button type="button" onClick={() => setActiveTrackId(track.id)}
+                        <button
+                          ref={(el) => {
+                            trackRefs.current[idx] = el;
+                          }}
+                          type="button"
+                          onClick={() => setActiveTrackId(track.id)}
+                          onKeyDown={(e) => handleTrackKeyDown(e, idx)}
                           aria-pressed={active} aria-label={`Cue ${track.title}`}
                           className={cn(
                             "group min-w-0 flex-1 px-2.5 py-1.5 rounded-lg flex items-center justify-between gap-3 transition-colors cursor-pointer",

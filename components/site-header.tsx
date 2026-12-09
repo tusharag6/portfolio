@@ -45,7 +45,7 @@ export default function SiteHeader() {
               aria-current={
                 (item.href === "/blog" && (pathname === "/blog" || pathname.startsWith("/blog/"))) ||
                 (item.href === "/#projects" && pathname.startsWith("/projects/"))
-                  ? "location"
+                  ? "page"
                   : undefined
               }
               className={cn(

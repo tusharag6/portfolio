@@ -109,7 +109,7 @@ export default function ThemeToggle() {
             aria-label={option.label}
             aria-pressed={isActive}
             title={option.label}
-            className={`relative inline-flex h-6 w-6 items-center justify-center rounded-full transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] ${
+            className={`relative inline-flex h-8 w-8 items-center justify-center rounded-full transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] ${
               isActive
                 ? "text-slate-950 dark:text-[#efd395]"
                 : "text-slate-600 hover:text-slate-900 dark:text-[#92908c] dark:hover:text-[#f2efe8]"

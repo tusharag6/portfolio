@@ -156,6 +156,7 @@ export default function Footer() {
 
   const handleBackToTop = () => {
     window.scrollTo({ top: 0 });
+    document.getElementById("main-content")?.focus({ preventScroll: true });
   };
 
   return (
