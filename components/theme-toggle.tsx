@@ -16,14 +16,29 @@ function notifyThemeChange() {
   }
 }
 
-function readStoredTheme(): ThemeMode {
+function readSystemTheme(): ThemeMode {
+  if (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-color-scheme: dark)").matches
+  ) {
+    return "dark";
+  }
+  return "light";
+}
+
+function readExplicitTheme(): ThemeMode | null {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved === "light" || saved === "dark") return saved;
   } catch {
     // Storage can be unavailable in private browsing.
   }
-  return sessionTheme ?? "light";
+  return sessionTheme;
+}
+
+function readStoredTheme(): ThemeMode {
+  return readExplicitTheme() ?? readSystemTheme();
 }
 
 function getThemeServerSnapshot(): ThemeMode | null {
@@ -48,10 +63,24 @@ function subscribeTheme(onStoreChange: () => void) {
     }
   };
 
+  const mediaQuery =
+    typeof window.matchMedia === "function"
+      ? window.matchMedia("(prefers-color-scheme: dark)")
+      : null;
+
+  const handleSystemChange = () => {
+    if (readExplicitTheme() === null) {
+      applyTheme(readSystemTheme());
+      onStoreChange();
+    }
+  };
+
   window.addEventListener("storage", handleStorage);
+  mediaQuery?.addEventListener("change", handleSystemChange);
   return () => {
     themeListeners.delete(onStoreChange);
     window.removeEventListener("storage", handleStorage);
+    mediaQuery?.removeEventListener("change", handleSystemChange);
   };
 }
 

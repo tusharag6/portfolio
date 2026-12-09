@@ -49,7 +49,7 @@ const themeInitScript = `
 (function() {
   var saved;
   try { saved = localStorage.getItem('theme'); } catch {}
-  var isDark = saved === 'dark';
+  var isDark = saved === 'dark' || (saved !== 'light' && typeof window.matchMedia === 'function' && window.matchMedia('(prefers-color-scheme: dark)').matches);
   document.documentElement.classList.toggle('dark', isDark);
   document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
 })();
