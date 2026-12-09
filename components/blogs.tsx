@@ -4,7 +4,9 @@ import Link from "next/link";
 import React from "react";
 import { ArrowRight } from "lucide-react";
 import { motion } from "motion/react";
+import { FOCUS_RING_LINK } from "@/components/ui/styles";
 import type { BlogPostMeta } from "@/lib/blog";
+import { cn } from "@/lib/utils";
 import { formatPostDate } from "@/lib/date";
 import {
   SECTION_REVEAL,
@@ -34,7 +36,10 @@ const Blogs = ({ posts = [] }: { posts?: BlogPostMeta[] }) => {
 
             <Link
               href="/blog"
-              className="group mt-4 inline-flex items-center gap-1 font-mono text-xs text-slate-600 dark:text-[#a4a4a4] hover:text-slate-950 dark:hover:text-[#efd395] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 dark:focus-visible:ring-offset-[#131313] rounded-sm"
+              className={cn(
+                "group mt-4 inline-flex items-center gap-1 font-mono text-xs text-slate-600 dark:text-[#a4a4a4] hover:text-slate-950 dark:hover:text-[#efd395] transition-colors",
+                FOCUS_RING_LINK
+              )}
             >
               All posts ({posts.length})
               <ArrowRight
@@ -63,7 +68,7 @@ const Blogs = ({ posts = [] }: { posts?: BlogPostMeta[] }) => {
                 >
                   <Link
                     href={`/blog/${post.slug}`}
-                    className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 dark:focus-visible:ring-offset-[#131313] rounded-md"
+                    className={cn("group block rounded-md", FOCUS_RING_LINK)}
                   >
                     <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-500 dark:text-[#92908c]">
                       <time dateTime={post.date}>
@@ -73,7 +78,7 @@ const Blogs = ({ posts = [] }: { posts?: BlogPostMeta[] }) => {
                       <span>{post.readingTime}</span>
                     </div>
                     <div className="mt-1 flex items-baseline justify-between gap-4">
-                      <h3 className="text-base sm:text-lg font-medium text-slate-950 dark:text-[#f2efe8] group-hover:text-slate-700 dark:group-hover:text-[#efd395] transition-colors">
+                      <h3 className="text-base sm:text-lg font-medium text-slate-950 dark:text-[#f2efe8] group-hover:text-slate-700 dark:group-hover:text-[#efd395] transition-colors text-balance">
                         {post.title}
                       </h3>
                       <ArrowRight
@@ -82,7 +87,7 @@ const Blogs = ({ posts = [] }: { posts?: BlogPostMeta[] }) => {
                       />
                     </div>
                     {post.summary && (
-                      <p className="mt-1.5 text-sm text-slate-600 dark:text-[#a4a4a4] leading-relaxed">
+                      <p className="mt-1.5 text-sm text-slate-600 dark:text-[#a4a4a4] leading-relaxed text-pretty">
                         {post.summary}
                       </p>
                     )}

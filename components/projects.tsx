@@ -14,6 +14,14 @@ import {
   ShoppingBag,
 } from "lucide-react";
 import { motion } from "motion/react";
+import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
+import { pillButtonVariants } from "@/components/ui/pill-button";
+import {
+  FOCUS_RING,
+  FOCUS_RING_BASE,
+  FOCUS_RING_CARD,
+} from "@/components/ui/styles";
 import {
   EASE_FLUID,
   EASE_SMOOTH,
@@ -22,6 +30,7 @@ import {
   VIEWPORT_ONCE,
 } from "@/lib/motion";
 import { projects, type Project } from "@/lib/projects";
+import { cn } from "@/lib/utils";
 
 type ViewMode = "list" | "grid";
 
@@ -285,11 +294,13 @@ function ProjectListRow({
             onClear();
           }
         }}
-        className={`group block -mx-3 sm:-mx-4 px-3 sm:px-4 rounded-2xl border transition-[background-color,border-color,box-shadow] duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#131313] ${
+        className={cn(
+          "group block -mx-3 sm:-mx-4 px-3 sm:px-4 rounded-2xl border transition-[background-color,border-color,box-shadow] duration-300 ease-out",
+          FOCUS_RING,
           active
             ? "border-slate-200/90 dark:border-[#4b4a48]/60 bg-white dark:bg-[#262625]/95 shadow-xs dark:shadow-[0_12px_32px_rgba(0,0,0,0.45)]"
             : "border-transparent bg-transparent shadow-none"
-        }`}
+        )}
       >
         <div>
           <div className="py-3.5 flex items-center justify-between gap-4">
@@ -308,9 +319,9 @@ function ProjectListRow({
                     {project.title}
                   </h3>
                   {project.wip && (
-                    <span className="inline-flex items-center rounded-full bg-amber-50 dark:bg-[#efd395]/12 px-2 py-0.5 font-mono text-[10px] font-medium text-amber-800 dark:text-[#efd395] ring-1 ring-inset ring-amber-600/20 dark:ring-[#efd395]/35 shrink-0">
+                    <Badge variant="status" size="sm">
                       Active
-                    </span>
+                    </Badge>
                   )}
                   {project.privateRepo && (
                     <span
@@ -357,13 +368,18 @@ function ProjectGridView() {
 
   return (
     <>
-      <motion.article
-        initial={{ opacity: 0, y: 12 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, ease: EASE_FLUID }}
-        viewport={VIEWPORT_ONCE}
-        className="group relative rounded-2xl border border-slate-200/90 dark:border-[#4b4a48]/60 bg-white dark:bg-[#262625]/95 overflow-hidden shadow-[0_1px_2px_rgba(15,23,42,0.03)] dark:shadow-[inset_0_1px_0_rgba(239,211,149,0.09)] hover:border-slate-300 dark:hover:border-[#4b4a48] transition-colors"
+      <Card
+        asChild
+        variant="elevated"
+        radius="2xl"
+        className="group relative overflow-hidden shadow-[0_1px_2px_rgba(15,23,42,0.03)] dark:shadow-[inset_0_1px_0_rgba(239,211,149,0.09)] hover:border-slate-300 dark:hover:border-[#4b4a48] transition-colors"
       >
+        <motion.article
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, ease: EASE_FLUID }}
+          viewport={VIEWPORT_ONCE}
+        >
         <div className="block bg-slate-100/75 dark:bg-[#1b1b1a] border-b border-slate-200/80 dark:border-[#4b4a48]/55 pt-4 px-4 sm:pt-7 sm:px-8">
           <div className="relative aspect-[16/9] w-full overflow-hidden rounded-t-xl border border-b-0 border-slate-200/90 dark:border-[#4b4a48]/70 bg-white dark:bg-[#1b1b1a] shadow-sm">
             <Image
@@ -384,22 +400,22 @@ function ProjectGridView() {
             <h3 className="text-2xl font-semibold tracking-tight text-slate-950 dark:text-[#f2efe8] mt-1.5">
               <Link
                 href={`/projects/${featuredProject.slug}`}
-                className="hover:text-slate-700 dark:hover:text-[#efd395] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-4 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#262625] rounded-sm after:absolute after:inset-0"
+                className={cn(
+                  "hover:text-slate-700 dark:hover:text-[#efd395] transition-colors focus-visible:ring-offset-4 rounded-sm after:absolute after:inset-0",
+                  FOCUS_RING_CARD
+                )}
               >
                 {featuredProject.title}
               </Link>
             </h3>
-            <p className="mt-2.5 text-sm sm:text-base text-slate-600 dark:text-[#a4a4a4] leading-relaxed">
+            <p className="mt-2.5 text-sm sm:text-base text-slate-600 dark:text-[#a4a4a4] leading-relaxed text-pretty">
               {featuredProject.description}
             </p>
             <div className="flex flex-wrap gap-1.5 mt-4">
               {featuredProject.technologies.slice(0, 4).map((tech) => (
-                <span
-                  key={tech}
-                  className="font-mono text-[11px] text-slate-600 dark:text-[#c7c4bc] bg-slate-100 dark:bg-[#4b4a48]/35 dark:border dark:border-[#4b4a48]/60 px-2.5 py-1 rounded-md"
-                >
+                <Badge key={tech} variant="techSurface" size="md">
                   {tech}
-                </span>
+                </Badge>
               ))}
               {featuredProject.technologies.length > 4 && (
                 <span className="self-center font-mono text-[11px] text-slate-600 dark:text-[#c7c4bc]">
@@ -412,7 +428,10 @@ function ProjectGridView() {
           <div className="flex flex-wrap items-center gap-2.5 shrink-0 self-start md:self-end">
             <span
               aria-hidden="true"
-              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-slate-950 dark:bg-[#efd395] px-4 py-2 font-mono text-xs font-medium text-white dark:text-[#131313] group-hover:bg-slate-800 dark:group-hover:bg-[#f5dfa9] transition-colors"
+              className={cn(
+                pillButtonVariants({ variant: "primary", size: "default", surface: "card" }),
+                "group-hover:bg-slate-800 dark:group-hover:bg-[#f5dfa9]"
+              )}
             >
               Read more
               <ArrowRight
@@ -425,7 +444,10 @@ function ProjectGridView() {
                 href={featuredProject.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="relative z-10 inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-300 dark:border-[#4b4a48]/80 bg-white dark:bg-[#1b1b1a] px-4 py-2 font-mono text-xs font-medium text-slate-900 dark:text-[#f2efe8] hover:bg-slate-100/70 dark:hover:bg-[#4b4a48]/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#262625]"
+                className={cn(
+                  pillButtonVariants({ variant: "secondary", size: "default", surface: "card" }),
+                  "relative z-10 text-slate-900 dark:hover:bg-[#4b4a48]/40 dark:hover:text-[#f2efe8]"
+                )}
               >
                 View source
                 <ArrowUpRight
@@ -436,7 +458,8 @@ function ProjectGridView() {
             )}
           </div>
         </div>
-      </motion.article>
+        </motion.article>
+      </Card>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
         {remainingProjects.map((project, index) => (
@@ -452,10 +475,16 @@ function ProjectGridView() {
             viewport={VIEWPORT_ONCE}
             className="h-full"
           >
-            <Link
-              href={`/projects/${project.slug}`}
-              className="group flex flex-col h-full rounded-xl border border-slate-200/90 dark:border-[#4b4a48]/60 bg-white dark:bg-[#262625]/95 dark:shadow-[inset_0_1px_0_rgba(239,211,149,0.08)] overflow-hidden transition-all duration-200 hover:border-slate-300 dark:hover:border-[#efd395]/45 hover:shadow-md dark:hover:shadow-[0_12px_32px_rgba(0,0,0,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#131313]"
+            <Card
+              asChild
+              variant="interactive"
+              radius="xl"
+              className={cn(
+                "group flex flex-col h-full overflow-hidden",
+                FOCUS_RING
+              )}
             >
+              <Link href={`/projects/${project.slug}`}>
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100 dark:bg-[#1b1b1a] border-b border-slate-200/70 dark:border-[#4b4a48]/55">
                 <Image
                   src={project.image}
@@ -473,17 +502,17 @@ function ProjectGridView() {
                       {project.title}
                     </h3>
                     {project.wip && (
-                      <span className="inline-flex items-center rounded-full bg-amber-50 dark:bg-[#efd395]/12 px-2 py-0.5 font-mono text-[11px] font-medium text-amber-800 dark:text-[#efd395] ring-1 ring-inset ring-amber-600/20 dark:ring-[#efd395]/35 shrink-0">
+                      <Badge variant="status" size="sm">
                         Active
-                      </span>
+                      </Badge>
                     )}
                     {project.privateRepo && (
                       <span
-                        className="inline-flex items-center text-slate-600 dark:text-[#92908c] shrink-0"
+                        className="inline-flex items-center gap-1 text-slate-600 dark:text-[#92908c] shrink-0"
                         title="Private repository"
                       >
                         <span className="text-[11px]">Private<span className="sr-only"> repository</span></span>
-                      <Lock className="w-3 h-3" aria-hidden="true" />
+                        <Lock className="w-3 h-3" aria-hidden="true" />
                       </span>
                     )}
                   </div>
@@ -494,18 +523,15 @@ function ProjectGridView() {
                   />
                 </div>
 
-                <p className="mt-2 text-sm text-slate-600 dark:text-[#a4a4a4] leading-relaxed flex-1">
+                <p className="mt-2 text-sm text-slate-600 dark:text-[#a4a4a4] leading-relaxed text-pretty flex-1">
                   {project.description}
                 </p>
 
                 <div className="flex flex-wrap gap-1.5 mt-4 pt-3 border-t border-slate-100 dark:border-[#4b4a48]/45">
                   {project.technologies.slice(0, 4).map((tech) => (
-                    <span
-                      key={tech}
-                      className="font-mono text-[11px] text-slate-600 dark:text-[#c7c4bc] bg-slate-100/80 dark:bg-[#4b4a48]/35 px-2 py-0.5 rounded"
-                    >
+                    <Badge key={tech} variant="techSurface" size="xs" className="text-[11px]">
                       {tech}
-                    </span>
+                    </Badge>
                   ))}
                   {project.technologies.length > 4 && (
                     <span className="self-center font-mono text-[11px] text-slate-600 dark:text-[#c7c4bc]">
@@ -514,7 +540,8 @@ function ProjectGridView() {
                   )}
                 </div>
               </div>
-            </Link>
+              </Link>
+            </Card>
           </motion.div>
         ))}
       </div>
@@ -560,11 +587,13 @@ const Projects = () => {
             aria-label="Compact list view"
             aria-pressed={viewMode === "list"}
             title="List view"
-            className={`relative inline-flex items-center justify-center rounded-md p-1.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] ${
+            className={cn(
+              "relative inline-flex items-center justify-center rounded-md p-1.5 transition-colors cursor-pointer",
+              FOCUS_RING_BASE,
               viewMode === "list"
                 ? "text-slate-950 dark:text-[#efd395]"
                 : "text-slate-400 hover:text-slate-700 dark:text-[#777674] dark:hover:text-[#f2efe8]"
-            }`}
+            )}
           >
             {viewMode === "list" && (
               <motion.span
@@ -586,11 +615,13 @@ const Projects = () => {
             aria-label="Card grid view"
             aria-pressed={viewMode === "grid"}
             title="Grid view"
-            className={`relative inline-flex items-center justify-center rounded-md p-1.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] ${
+            className={cn(
+              "relative inline-flex items-center justify-center rounded-md p-1.5 transition-colors cursor-pointer",
+              FOCUS_RING_BASE,
               viewMode === "grid"
                 ? "text-slate-950 dark:text-[#efd395]"
                 : "text-slate-400 hover:text-slate-700 dark:text-[#777674] dark:hover:text-[#f2efe8]"
-            }`}
+            )}
           >
             {viewMode === "grid" && (
               <motion.span

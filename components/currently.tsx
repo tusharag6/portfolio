@@ -20,8 +20,12 @@ import {
   useInView,
   useReducedMotion,
 } from "motion/react";
+import { Card } from "@/components/ui/card";
+import { PillButton } from "@/components/ui/pill-button";
+import { FOCUS_RING_BASE, FOCUS_RING_LINK } from "@/components/ui/styles";
 import { books, tracks } from "@/lib/currently";
 import { EASE_FLUID, EASE_SMOOTH, SECTION_REVEAL } from "@/lib/motion";
+import { cn } from "@/lib/utils";
 
 const VINYL_TARGET_DPS = 72;
 
@@ -100,8 +104,8 @@ export default function Currently() {
               </span>
             </div>
 
-            <div className="flex-1 flex flex-col rounded-2xl border border-slate-200/90 dark:border-[#4b4a48]/60 bg-white/80 dark:bg-[#1b1b1a]/85 p-5 shadow-2xs">
-              <div className="flex items-end justify-between gap-2 sm:gap-2.5 border-b-4 border-slate-300/90 dark:border-[#3a3833] pt-2 pb-1">
+            <Card variant="subtle" radius="2xl" className="flex-1 flex flex-col p-5">
+              <div className="flex items-end justify-between gap-1.5 sm:gap-2.5 border-b-4 border-slate-300/90 dark:border-[#3a3833] pt-2 pb-1">
                 {books.map((book, idx) => {
                   const selected = book.id === activeBook.id;
                   return (
@@ -233,7 +237,7 @@ export default function Currently() {
                       </p>
 
                       {activeBook.quote ? (
-                        <p className="relative z-10 mt-2 text-xs italic text-slate-600 dark:text-[#c7c4bc] leading-snug">
+                        <p className="relative z-10 mt-2 text-xs italic text-slate-600 dark:text-[#c7c4bc] leading-snug text-pretty">
                           &ldquo;{activeBook.quote}&rdquo;
                         </p>
                       ) : (
@@ -245,7 +249,7 @@ export default function Currently() {
                   </motion.div>
                 </AnimatePresence>
               </div>
-            </div>
+            </Card>
           </div>
 
           {/* Right: Vinyl Turntable & Spotify Tracklist */}
@@ -255,14 +259,14 @@ export default function Currently() {
                 <Headphones className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>On loop</span>
               </h3>
-              <motion.button
-                type="button"
-                onClick={() => setSpinning((prev) => !prev)}
-                tabIndex={0}
-                whileTap={prefersReduced ? undefined : { scale: 0.96 }}
-                aria-pressed={spinning}
-                className="inline-flex min-w-[76px] items-center justify-center rounded-full border border-slate-200 dark:border-[#4b4a48]/70 bg-white dark:bg-[#262625] px-2.5 py-0.5 font-mono text-[11px] leading-5 text-slate-700 dark:text-[#f2efe8] hover:border-slate-300 dark:hover:border-[#efd395]/50 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395]"
-              >
+              <PillButton asChild variant="subtle" size="xs" className="min-w-[76px] dark:bg-[#262625] dark:text-[#f2efe8] text-slate-700">
+                <motion.button
+                  type="button"
+                  onClick={() => setSpinning((prev) => !prev)}
+                  tabIndex={0}
+                  whileTap={prefersReduced ? undefined : { scale: 0.96 }}
+                  aria-pressed={spinning}
+                >
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.span
                     key={spinning ? "pause" : "spin"}
@@ -293,10 +297,11 @@ export default function Currently() {
                     )}
                   </motion.span>
                 </AnimatePresence>
-              </motion.button>
+                </motion.button>
+              </PillButton>
             </div>
 
-            <div className="flex-1 flex flex-col justify-between rounded-2xl border border-slate-200/90 dark:border-[#4b4a48]/60 bg-white/80 dark:bg-[#1b1b1a]/85 p-5 shadow-2xs">
+            <Card variant="subtle" radius="2xl" className="flex-1 flex flex-col justify-between p-5">
               <div ref={deckRef} className="rounded-xl bg-slate-50/90 dark:bg-[#131313]/75 p-4 flex items-center gap-5">
                 {/* Vinyl Platter */}
                 <div className="relative w-28 h-28 shrink-0 flex items-center justify-center">
@@ -414,11 +419,13 @@ export default function Currently() {
                       <div key={track.id} className="flex items-center gap-2">
                         <button type="button" onClick={() => setActiveTrackId(track.id)}
                           aria-pressed={active} aria-label={`Cue ${track.title}`}
-                          className={`group min-w-0 flex-1 px-2.5 py-1.5 rounded-lg flex items-center justify-between gap-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] ${
+                          className={cn(
+                            "group min-w-0 flex-1 px-2.5 py-1.5 rounded-lg flex items-center justify-between gap-3 transition-colors cursor-pointer",
+                            FOCUS_RING_BASE,
                             active
                               ? "bg-slate-100/90 dark:bg-[#262625] text-slate-950 dark:text-[#f2efe8] shadow-2xs"
                               : "text-slate-600 dark:text-[#a4a4a4] hover:bg-slate-100/60 dark:hover:bg-[#262625]/60"
-                          }`}
+                          )}
                         >
                           <span className="flex items-center gap-2.5 min-w-0">
                             <span className="font-mono text-[11px] text-slate-600 dark:text-[#92908c] tabular-nums shrink-0">
@@ -435,7 +442,10 @@ export default function Currently() {
                         </button>
                         <Link href={track.spotifyUrl} target="_blank" rel="noopener noreferrer"
                           aria-label={`Open ${track.title} on Spotify`}
-                          className="inline-flex items-center gap-1 font-mono text-xs">
+                          className={cn(
+                            "inline-flex items-center gap-1 px-1 font-mono text-xs text-slate-500 dark:text-[#a4a4a4] hover:text-slate-950 dark:hover:text-[#efd395] transition-colors shrink-0",
+                            FOCUS_RING_LINK
+                          )}>
                           Spotify <ArrowUpRight size={14} aria-hidden="true" />
                         </Link>
                       </div>
@@ -443,7 +453,7 @@ export default function Currently() {
                   })}
                 </div>
               </div>
-            </div>
+            </Card>
           </div>
         </div>
       </motion.div>
