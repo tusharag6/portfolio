@@ -19,11 +19,11 @@ export default function NotFound() {
         404 · Not found
       </Badge>
 
-      <h1 className="mt-5 text-3xl sm:text-4xl font-semibold tracking-tight text-slate-950 dark:text-[#f2efe8] text-balance">
+      <h1 className="mt-5 text-3xl sm:text-4xl font-semibold tracking-tight text-slate-950 dark:text-[color:var(--ax-ink)] text-balance">
         This page doesn&apos;t exist.
       </h1>
 
-      <p className="mt-3 text-base sm:text-lg text-slate-600 dark:text-[#a4a4a4] leading-relaxed text-pretty">
+      <p className="mt-3 text-base sm:text-lg text-slate-600 dark:text-[color:var(--ax-muted)] leading-relaxed text-pretty">
         The link may be outdated or the route might have moved. You can head
         back home, explore my projects, or browse the blog.
       </p>

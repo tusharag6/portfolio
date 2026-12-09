@@ -35,7 +35,7 @@ const Education = () => {
         className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-10"
       >
         <div>
-          <h2 className="font-semibold text-2xl tracking-tight text-slate-950 dark:text-[#f2efe8]">
+          <h2 className="font-semibold text-2xl tracking-tight text-slate-950 dark:text-[color:var(--ax-ink)]">
             Background
           </h2>
         </div>
@@ -45,7 +45,7 @@ const Education = () => {
           initial="hidden"
           whileInView="visible"
           viewport={VIEWPORT_ONCE}
-          className="md:col-span-2 divide-y divide-slate-200/80 dark:divide-[#4b4a48]/55"
+          className="md:col-span-2 divide-y divide-slate-200/80 dark:divide-[var(--ax-line)]/55"
         >
           {backgroundItems.map((item, index) => (
             <motion.li
@@ -58,17 +58,17 @@ const Education = () => {
               }
             >
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-wider text-slate-600 dark:text-[#92908c]">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-slate-600 dark:text-[color:var(--ax-subtle)]">
                   {item.category}
                 </p>
-                <h3 className="text-base font-medium text-slate-950 dark:text-[#f2efe8] mt-0.5">
+                <h3 className="text-base font-medium text-slate-950 dark:text-[color:var(--ax-ink)] mt-0.5">
                   {item.title}
                 </h3>
-                <p className="mt-0.5 text-sm text-slate-600 dark:text-[#a4a4a4]">
+                <p className="mt-0.5 text-sm text-slate-600 dark:text-[color:var(--ax-muted)]">
                   {item.detail}
                 </p>
               </div>
-              <time className="font-mono text-xs text-slate-500 dark:text-[#92908c] shrink-0">
+              <time className="font-mono text-xs text-slate-500 dark:text-[color:var(--ax-subtle)] shrink-0">
                 {item.period}
               </time>
             </motion.li>

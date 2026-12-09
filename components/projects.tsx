@@ -102,7 +102,7 @@ const PROJECT_VISUALS: Record<string, ProjectVisualMeta> = {
   homestead: {
     icon: Home,
     badgeClass:
-      "bg-amber-50 border-amber-200/80 text-amber-700 dark:bg-[#efd395]/10 dark:border-[#efd395]/30 dark:text-[#efd395]",
+      "bg-amber-50 border-amber-200/80 text-amber-700 dark:bg-[var(--ax-accent)]/10 dark:border-[var(--ax-accent)]/30 dark:text-[color:var(--ax-accent)]",
     rightCue: "React Native",
     secondaryCard: {
       kind: "image",
@@ -126,7 +126,7 @@ const PROJECT_VISUALS: Record<string, ProjectVisualMeta> = {
 const DEFAULT_VISUAL: ProjectVisualMeta = {
   icon: LayoutGrid,
   badgeClass:
-    "bg-slate-100 border-slate-200 text-slate-700 dark:bg-[#262625] dark:border-[#4b4a48]/60 dark:text-[#efd395]",
+    "bg-slate-100 border-slate-200 text-slate-700 dark:bg-[var(--ax-panel)] dark:border-[var(--ax-line)]/60 dark:text-[color:var(--ax-accent)]",
   rightCue: "Project",
   secondaryCard: {
     kind: "note",
@@ -137,7 +137,7 @@ const DEFAULT_VISUAL: ProjectVisualMeta = {
 };
 
 const FAN_CARD_CLASS =
-  "relative w-[106px] h-[78px] rounded-xl border border-slate-200/90 dark:border-[#4b4a48]/80 bg-white dark:bg-[#1b1b1a] shadow-md dark:shadow-[0_8px_20px_rgba(0,0,0,0.45)] overflow-hidden shrink-0";
+  "relative w-[106px] h-[78px] rounded-xl border border-slate-200/90 dark:border-[var(--ax-line)]/80 bg-white dark:bg-[var(--ax-surface)] shadow-md dark:shadow-[0_8px_20px_rgba(0,0,0,0.45)] overflow-hidden shrink-0";
 
 /** Decorative 4-card fanned preview tray revealed at the bottom edge of a hovered row. */
 function ProjectHoverFan({
@@ -192,13 +192,13 @@ function ProjectHoverFan({
           />
         ) : (
           <div className="p-2.5 flex flex-col gap-1">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-[#efd395]">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-[color:var(--ax-accent)]">
               {visual.secondaryCard.heading}
             </span>
             {visual.secondaryCard.lines.map((line) => (
               <span
                 key={line}
-                className="text-[11px] font-medium text-slate-800 dark:text-[#f2efe8] leading-tight truncate"
+                className="text-[11px] font-medium text-slate-800 dark:text-[color:var(--ax-ink)] leading-tight truncate"
               >
                 {line}
               </span>
@@ -217,8 +217,8 @@ function ProjectHoverFan({
           key={tech}
           className={
             idx === 0
-              ? "text-[11px] font-medium text-slate-900 dark:text-[#f2efe8] leading-tight truncate"
-              : "font-mono text-[10px] text-slate-500 dark:text-[#a4a4a4] leading-tight truncate"
+              ? "text-[11px] font-medium text-slate-900 dark:text-[color:var(--ax-ink)] leading-tight truncate"
+              : "font-mono text-[10px] text-slate-500 dark:text-[color:var(--ax-muted)] leading-tight truncate"
           }
         >
           {tech}
@@ -233,10 +233,10 @@ function ProjectHoverFan({
       extraClass: "-ml-3 p-2.5 flex flex-col gap-1",
       content: (
         <>
-          <span className="text-[11px] font-medium text-slate-900 dark:text-[#efd395] leading-tight truncate">
+          <span className="text-[11px] font-medium text-slate-900 dark:text-[color:var(--ax-accent)] leading-tight truncate">
             {visual.metaLines[0]}
           </span>
-          <span className="font-mono text-[10px] text-slate-500 dark:text-[#a4a4a4] leading-tight truncate">
+          <span className="font-mono text-[10px] text-slate-500 dark:text-[color:var(--ax-muted)] leading-tight truncate">
             {visual.metaLines[1]}
           </span>
         </>
@@ -325,7 +325,7 @@ function ProjectListRow({
           "group block -mx-3 sm:-mx-4 px-3 sm:px-4 rounded-2xl border transition-[background-color,border-color,box-shadow] duration-300 ease-out",
           FOCUS_RING,
           active
-            ? "border-slate-200/90 dark:border-[#4b4a48]/60 bg-white dark:bg-[#262625]/95 shadow-xs dark:shadow-[0_12px_32px_rgba(0,0,0,0.45)]"
+            ? "border-slate-200/90 dark:border-[var(--ax-line)]/60 bg-white dark:bg-[var(--ax-panel)]/95 shadow-xs dark:shadow-[0_12px_32px_rgba(0,0,0,0.45)]"
             : "border-transparent bg-transparent shadow-none"
         )}
       >
@@ -342,7 +342,7 @@ function ProjectListRow({
 
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <h3 className="text-base sm:text-[17px] font-semibold tracking-tight text-slate-950 dark:text-[#f2efe8] truncate">
+                  <h3 className="text-base sm:text-[17px] font-semibold tracking-tight text-slate-950 dark:text-[color:var(--ax-ink)] truncate">
                     {project.title}
                   </h3>
                   {project.wip && (
@@ -352,7 +352,7 @@ function ProjectListRow({
                   )}
                   {project.privateRepo && (
                     <span
-                      className="inline-flex items-center text-slate-400 dark:text-[#777674] shrink-0"
+                      className="inline-flex items-center text-slate-400 dark:text-[color:var(--ax-subtle)] shrink-0"
                       title="Private repository"
                     >
                       <Lock className="w-3 h-3" aria-hidden="true" />
@@ -360,21 +360,21 @@ function ProjectListRow({
                   )}
                 </div>
 
-                <p className="mt-0.5 text-sm text-slate-600 dark:text-[#a4a4a4] truncate">
+                <p className="mt-0.5 text-sm text-slate-600 dark:text-[color:var(--ax-muted)] truncate">
                   {project.tagline}
                 </p>
               </div>
             </div>
 
             <div className="flex items-center gap-2.5 shrink-0">
-              <span className="hidden sm:inline font-mono text-xs text-slate-500 dark:text-[#777674]">
+              <span className="hidden sm:inline font-mono text-xs text-slate-500 dark:text-[color:var(--ax-subtle)]">
                 {visual.rightCue}
               </span>
               <ArrowRight
                 className={`w-4 h-4 transition-all duration-300 ease-out ${
                   active
-                    ? "text-slate-950 dark:text-[#efd395] translate-x-0.5 opacity-100"
-                    : "text-slate-400 dark:text-[#777674] sm:opacity-0 sm:-translate-x-1"
+                    ? "text-slate-950 dark:text-[color:var(--ax-accent)] translate-x-0.5 opacity-100"
+                    : "text-slate-400 dark:text-[color:var(--ax-subtle)] sm:opacity-0 sm:-translate-x-1"
                 }`}
                 aria-hidden="true"
               />
@@ -399,7 +399,7 @@ function ProjectGridView() {
         asChild
         variant="elevated"
         radius="2xl"
-        className="group relative overflow-hidden shadow-[0_1px_2px_rgba(15,23,42,0.03)] dark:shadow-[inset_0_1px_0_rgba(239,211,149,0.09)] hover:border-slate-300 dark:hover:border-[#4b4a48] transition-colors"
+        className="group relative overflow-hidden shadow-[0_1px_2px_rgba(15,23,42,0.03)] dark:shadow-[inset_0_1px_0_var(--ax-rim)] hover:border-slate-300 dark:hover:border-[var(--ax-line)] transition-colors"
       >
         <motion.article
           initial={{ opacity: 0, y: 12 }}
@@ -407,8 +407,8 @@ function ProjectGridView() {
           transition={{ duration: 0.4, ease: EASE_FLUID }}
           viewport={VIEWPORT_ONCE}
         >
-        <div className="block bg-slate-100/75 dark:bg-[#1b1b1a] border-b border-slate-200/80 dark:border-[#4b4a48]/55 pt-4 px-4 sm:pt-7 sm:px-8">
-          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-t-xl border border-b-0 border-slate-200/90 dark:border-[#4b4a48]/70 bg-white dark:bg-[#1b1b1a] shadow-sm">
+        <div className="block bg-slate-100/75 dark:bg-[var(--ax-surface)] border-b border-slate-200/80 dark:border-[var(--ax-line)]/55 pt-4 px-4 sm:pt-7 sm:px-8">
+          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-t-xl border border-b-0 border-slate-200/90 dark:border-[var(--ax-line)]/70 bg-white dark:bg-[var(--ax-surface)] shadow-sm">
             <Image
               src={featuredProject.image}
               alt={featuredProject.imageAlt}
@@ -421,21 +421,21 @@ function ProjectGridView() {
 
         <div className="p-6 sm:p-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-xl">
-            <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-[#efd395]">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-[color:var(--ax-accent)]">
               Featured Project
             </p>
-            <h3 className="text-2xl font-semibold tracking-tight text-slate-950 dark:text-[#f2efe8] mt-1.5">
+            <h3 className="text-2xl font-semibold tracking-tight text-slate-950 dark:text-[color:var(--ax-ink)] mt-1.5">
               <Link
                 href={`/projects/${featuredProject.slug}`}
                 className={cn(
-                  "hover:text-slate-700 dark:hover:text-[#efd395] transition-colors focus-visible:ring-offset-4 rounded-sm",
+                  "hover:text-slate-700 dark:hover:text-[color:var(--ax-accent)] transition-colors focus-visible:ring-offset-4 rounded-sm",
                   FOCUS_RING_CARD
                 )}
               >
                 {featuredProject.title}
               </Link>
             </h3>
-            <p className="mt-2.5 text-sm sm:text-base text-slate-600 dark:text-[#a4a4a4] leading-relaxed text-pretty">
+            <p className="mt-2.5 text-sm sm:text-base text-slate-600 dark:text-[color:var(--ax-muted)] leading-relaxed text-pretty">
               {featuredProject.description}
             </p>
             <div className="flex flex-wrap gap-1.5 mt-4">
@@ -445,7 +445,7 @@ function ProjectGridView() {
                 </Badge>
               ))}
               {featuredProject.technologies.length > 4 && (
-                <span className="self-center font-mono text-[11px] text-slate-600 dark:text-[#c7c4bc]">
+                <span className="self-center font-mono text-[11px] text-slate-600 dark:text-[color:var(--ax-body)]">
                   +{featuredProject.technologies.length - 4}<span className="sr-only"> more technologies</span>
                 </span>
               )}
@@ -457,7 +457,7 @@ function ProjectGridView() {
               href={`/projects/${featuredProject.slug}`}
               className={cn(
                 pillButtonVariants({ variant: "primary", size: "default", surface: "card" }),
-                "group-hover:bg-slate-800 dark:group-hover:bg-[#f5dfa9]"
+                "group-hover:bg-slate-800 dark:group-hover:opacity-90"
               )}
             >
               Read more
@@ -473,7 +473,7 @@ function ProjectGridView() {
                 rel="noopener noreferrer"
                 className={cn(
                   pillButtonVariants({ variant: "secondary", size: "default", surface: "card" }),
-                  "relative z-10 text-slate-900 dark:hover:bg-[#4b4a48]/40 dark:hover:text-[#f2efe8]"
+                  "relative z-10 text-slate-900"
                 )}
               >
                 View source
@@ -512,7 +512,7 @@ function ProjectGridView() {
               )}
             >
               <Link href={`/projects/${project.slug}`}>
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100 dark:bg-[#1b1b1a] border-b border-slate-200/70 dark:border-[#4b4a48]/55">
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100 dark:bg-[var(--ax-surface)] border-b border-slate-200/70 dark:border-[var(--ax-line)]/55">
                 <Image
                   src={project.image}
                   alt={project.imageAlt}
@@ -525,7 +525,7 @@ function ProjectGridView() {
               <div className="p-5 flex flex-col flex-1">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
-                    <h3 className="text-lg font-semibold tracking-tight text-slate-950 dark:text-[#f2efe8] truncate">
+                    <h3 className="text-lg font-semibold tracking-tight text-slate-950 dark:text-[color:var(--ax-ink)] truncate">
                       {project.title}
                     </h3>
                     {project.wip && (
@@ -547,23 +547,23 @@ function ProjectGridView() {
                   </div>
 
                   <ArrowRight
-                    className="w-4 h-4 text-slate-600 dark:text-[#92908c] shrink-0 transition-all duration-200 group-hover:text-slate-950 dark:group-hover:text-[#efd395] group-hover:translate-x-0.5"
+                    className="w-4 h-4 text-slate-600 dark:text-[color:var(--ax-subtle)] shrink-0 transition-all duration-200 group-hover:text-slate-950 dark:group-hover:text-[color:var(--ax-accent)] group-hover:translate-x-0.5"
                     aria-hidden="true"
                   />
                 </div>
 
-                <p className="mt-2 text-sm text-slate-600 dark:text-[#a4a4a4] leading-relaxed text-pretty flex-1">
+                <p className="mt-2 text-sm text-slate-600 dark:text-[color:var(--ax-muted)] leading-relaxed text-pretty flex-1">
                   {project.description}
                 </p>
 
-                <div className="flex flex-wrap gap-1.5 mt-4 pt-3 border-t border-slate-100 dark:border-[#4b4a48]/45">
+                <div className="flex flex-wrap gap-1.5 mt-4 pt-3 border-t border-slate-100 dark:border-[var(--ax-line)]/45">
                   {project.technologies.slice(0, 4).map((tech) => (
                     <Badge key={tech} variant="techSurface" size="xs" className="text-[11px]">
                       {tech}
                     </Badge>
                   ))}
                   {project.technologies.length > 4 && (
-                    <span className="self-center font-mono text-[11px] text-slate-600 dark:text-[#c7c4bc]">
+                    <span className="self-center font-mono text-[11px] text-slate-600 dark:text-[color:var(--ax-body)]">
                       +{project.technologies.length - 4}<span className="sr-only"> more technologies</span>
                     </span>
                   )}
@@ -610,10 +610,10 @@ const Projects = () => {
         className="flex items-center justify-between gap-4 mb-7"
       >
         <div className="flex items-baseline gap-3">
-          <h2 className="font-semibold text-2xl tracking-tight text-slate-950 dark:text-[#f2efe8]">
+          <h2 className="font-semibold text-2xl tracking-tight text-slate-950 dark:text-[color:var(--ax-ink)]">
             Projects
           </h2>
-          <span className="font-mono text-xs text-slate-500 dark:text-[#777674]">
+          <span className="font-mono text-xs text-slate-500 dark:text-[color:var(--ax-subtle)]">
             01 - 04
           </span>
         </div>
@@ -621,7 +621,7 @@ const Projects = () => {
         <div
           role="group"
           aria-label="Project view mode"
-          className="inline-flex items-center gap-0.5 rounded-lg border border-slate-200/90 dark:border-[#4b4a48]/60 bg-white dark:bg-[#1b1b1a] p-0.5"
+          className="inline-flex items-center gap-0.5 rounded-lg border border-slate-200/90 dark:border-[var(--ax-line)]/60 bg-white dark:bg-[var(--ax-surface)] p-0.5"
         >
           <button
             type="button"
@@ -633,8 +633,8 @@ const Projects = () => {
               "relative inline-flex h-8 w-8 items-center justify-center rounded-md transition-colors cursor-pointer",
               FOCUS_RING_BASE,
               viewMode === "list"
-                ? "text-slate-950 dark:text-[#efd395]"
-                : "text-slate-400 hover:text-slate-700 dark:text-[#777674] dark:hover:text-[#f2efe8]"
+                ? "text-slate-950 dark:text-[color:var(--ax-accent)]"
+                : "text-slate-400 hover:text-slate-700 dark:text-[color:var(--ax-subtle)] dark:hover:text-[color:var(--ax-ink)]"
             )}
           >
             {viewMode === "list" && (
@@ -642,7 +642,7 @@ const Projects = () => {
                 layoutId="projects-view-pill"
                 transition={SPRING_PILL}
                 aria-hidden="true"
-                className="absolute inset-0 rounded-md bg-slate-100 dark:bg-[#262625]"
+                className="absolute inset-0 rounded-md bg-slate-100 dark:bg-[var(--ax-panel)]"
               />
             )}
             <Menu className="relative z-10 w-4 h-4" aria-hidden="true" />
@@ -657,8 +657,8 @@ const Projects = () => {
               "relative inline-flex h-8 w-8 items-center justify-center rounded-md transition-colors cursor-pointer",
               FOCUS_RING_BASE,
               viewMode === "grid"
-                ? "text-slate-950 dark:text-[#efd395]"
-                : "text-slate-400 hover:text-slate-700 dark:text-[#777674] dark:hover:text-[#f2efe8]"
+                ? "text-slate-950 dark:text-[color:var(--ax-accent)]"
+                : "text-slate-400 hover:text-slate-700 dark:text-[color:var(--ax-subtle)] dark:hover:text-[color:var(--ax-ink)]"
             )}
           >
             {viewMode === "grid" && (
@@ -666,7 +666,7 @@ const Projects = () => {
                 layoutId="projects-view-pill"
                 transition={SPRING_PILL}
                 aria-hidden="true"
-                className="absolute inset-0 rounded-md bg-slate-100 dark:bg-[#262625]"
+                className="absolute inset-0 rounded-md bg-slate-100 dark:bg-[var(--ax-panel)]"
               />
             )}
             <LayoutGrid className="relative z-10 w-4 h-4" aria-hidden="true" />

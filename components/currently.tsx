@@ -101,14 +101,14 @@ export default function Currently() {
       <motion.div {...SECTION_REVEAL}>
         <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 mb-8">
           <div>
-            <h2 className="font-semibold text-2xl tracking-tight text-slate-950 dark:text-[#f2efe8]">
+            <h2 className="font-semibold text-2xl tracking-tight text-slate-950 dark:text-[color:var(--ax-ink)]">
               Off the clock
             </h2>
-            <p className="mt-1.5 text-sm text-slate-500 dark:text-[#a4a4a4] leading-relaxed">
+            <p className="mt-1.5 text-sm text-slate-500 dark:text-[color:var(--ax-muted)] leading-relaxed">
               Books on my shelf and tracks on heavy rotation.
             </p>
           </div>
-          <p className="font-mono text-[11px] text-slate-600 dark:text-[#92908c] shrink-0">
+          <p className="font-mono text-[11px] text-slate-600 dark:text-[color:var(--ax-subtle)] shrink-0">
             Updated Dec 2026
           </p>
         </div>
@@ -117,11 +117,11 @@ export default function Currently() {
           {/* Left: Tactile Bookshelf */}
           <div className="flex flex-col">
             <div className="min-h-7 flex items-center justify-between mb-3.5">
-              <h3 className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-[#efd395]">
+              <h3 className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-[color:var(--ax-accent)]">
                 <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>On the shelf</span>
               </h3>
-              <span className="font-mono text-[11px] text-slate-600 dark:text-[#92908c]">
+              <span className="font-mono text-[11px] text-slate-600 dark:text-[color:var(--ax-subtle)]">
                 Select a spine
               </span>
             </div>
@@ -148,13 +148,13 @@ export default function Currently() {
                       }}
                       whileHover={{ y: selected ? -10 : -4 }}
                       transition={{ duration: 0.34, ease: EASE_SMOOTH }}
-                      className={`group relative flex-1 min-w-0 ${book.spineHeight} overflow-hidden rounded-t-md border cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#1b1b1a] ${
+                      className={`group relative flex-1 min-w-0 ${book.spineHeight} overflow-hidden rounded-t-md border cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[var(--ax-accent)] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[var(--ax-surface)] ${
                         book.spineImage
-                          ? "border-slate-300/80 dark:border-[#4b4a48]/80 bg-slate-900"
+                          ? "border-slate-300/80 dark:border-[var(--ax-line)]/80 bg-slate-900"
                           : book.spineTone
                       } ${
                         selected
-                          ? "shadow-lg ring-1 ring-slate-600/60 dark:ring-[#efd395]/50"
+                          ? "shadow-lg ring-1 ring-slate-600/60 dark:ring-[var(--ax-accent)]/50"
                           : "hover:shadow-sm"
                       }`}
                     >
@@ -224,7 +224,7 @@ export default function Currently() {
                     transition={{ duration: 0.32, ease: EASE_SMOOTH }}
                     className="flex items-start gap-4"
                   >
-                    <div className="relative w-[76px] aspect-[2/3] rounded-lg overflow-hidden border border-slate-200/90 dark:border-[#4b4a48]/70 bg-slate-100 dark:bg-[#262625] shrink-0 shadow-sm">
+                    <div className="relative w-[76px] aspect-[2/3] rounded-lg overflow-hidden border border-slate-200/90 dark:border-[var(--ax-line)]/70 bg-slate-100 dark:bg-[var(--ax-panel)] shrink-0 shadow-sm">
                       <Image
                         src={activeBook.cover}
                         alt={`${activeBook.title} cover`}
@@ -243,32 +243,32 @@ export default function Currently() {
                       )}
 
                       <div className="flex items-center justify-between gap-2">
-                        <span className={activeBook.status === "reading" ? "font-mono text-[11px] uppercase text-slate-950 dark:text-[#efd395]" : "font-mono text-[11px] uppercase text-slate-600 dark:text-[#a4a4a4]"}>
+                        <span className={activeBook.status === "reading" ? "font-mono text-[11px] uppercase text-slate-950 dark:text-[color:var(--ax-accent)]" : "font-mono text-[11px] uppercase text-slate-600 dark:text-[color:var(--ax-muted)]"}>
                           {activeBook.status === "reading"
                             ? "Reading now"
                             : "Finished"}
                         </span>
-                        <span className="font-mono text-[11px] text-slate-600 dark:text-[#92908c]">
+                        <span className="font-mono text-[11px] text-slate-600 dark:text-[color:var(--ax-subtle)]">
                           {activeBook.year}
                         </span>
                       </div>
 
-                      <h4 className="mt-0.5 text-base font-semibold tracking-tight text-slate-950 dark:text-[#f2efe8] truncate">
+                      <h4 className="mt-0.5 text-base font-semibold tracking-tight text-slate-950 dark:text-[color:var(--ax-ink)] truncate">
                         {activeBook.title}
                       </h4>
 
-                      <p className="text-xs text-slate-500 dark:text-[#a4a4a4]">
+                      <p className="text-xs text-slate-500 dark:text-[color:var(--ax-muted)]">
                         {activeBook.series
                           ? `${activeBook.author} · ${activeBook.series}`
                           : activeBook.author}
                       </p>
 
                       {activeBook.quote ? (
-                        <p className="relative z-10 mt-2 text-xs italic text-slate-600 dark:text-[#c7c4bc] leading-snug text-pretty">
+                        <p className="relative z-10 mt-2 text-xs italic text-slate-600 dark:text-[color:var(--ax-body)] leading-snug text-pretty">
                           &ldquo;{activeBook.quote}&rdquo;
                         </p>
                       ) : (
-                        <p className="relative z-10 mt-2 font-mono text-xs text-slate-500 dark:text-[#a4a4a4]">
+                        <p className="relative z-10 mt-2 font-mono text-xs text-slate-500 dark:text-[color:var(--ax-muted)]">
                           {activeBook.genre}
                         </p>
                       )}
@@ -282,11 +282,11 @@ export default function Currently() {
           {/* Right: Vinyl Turntable & Spotify Tracklist */}
           <div className="flex flex-col">
             <div className="min-h-7 flex items-center justify-between mb-3.5">
-              <h3 className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-[#efd395]">
+              <h3 className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-[color:var(--ax-accent)]">
                 <Disc3 className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>On loop</span>
               </h3>
-              <PillButton asChild variant="subtle" size="xs" className="min-w-[68px] dark:bg-[#262625] dark:text-[#f2efe8] text-slate-700">
+              <PillButton asChild variant="subtle" size="xs" className="min-w-[68px] dark:bg-[var(--ax-panel)] dark:text-[color:var(--ax-ink)] text-slate-700">
                 <motion.button
                   type="button"
                   onClick={() => setSpinning((prev) => !prev)}
@@ -319,12 +319,12 @@ export default function Currently() {
             </div>
 
             <Card variant="subtle" radius="2xl" className="flex-1 flex flex-col justify-between p-5">
-              <div ref={deckRef} className="rounded-xl bg-slate-50/90 dark:bg-[#131313]/75 p-4 flex items-center gap-5">
+              <div ref={deckRef} className="rounded-xl bg-slate-50/90 dark:bg-[var(--ax-canvas)]/75 p-4 flex items-center gap-5">
                 {/* Vinyl Platter */}
                 <div className="relative w-28 h-28 shrink-0 flex items-center justify-center">
                   <motion.div
                     style={{ rotate: discRotation }}
-                    className="w-28 h-28 rounded-full bg-slate-900 dark:bg-[#0d0d0d] border border-slate-700 dark:border-[#4b4a48] shadow-md flex items-center justify-center relative overflow-hidden"
+                    className="w-28 h-28 rounded-full bg-slate-900 dark:bg-[#0d0d0d] border border-slate-700 dark:border-[var(--ax-line)] shadow-md flex items-center justify-center relative overflow-hidden"
                   >
                     <div
                       aria-hidden="true"
@@ -332,7 +332,7 @@ export default function Currently() {
                     />
                     <div className="absolute inset-2 rounded-full border border-white/10" />
                     <div className="absolute inset-4 rounded-full border border-white/10" />
-                    <div className="absolute inset-6 rounded-full border border-[#efd395]/25" />
+                    <div className="absolute inset-6 rounded-full border border-[var(--ax-accent)]/25" />
                     <div
                       className="relative z-10 w-9 h-9 rounded-full flex items-center justify-center border border-black/20 transition-colors duration-300"
                       style={{ backgroundColor: activeTrack.accent }}
@@ -346,7 +346,7 @@ export default function Currently() {
                     aria-hidden="true"
                     animate={{ rotate: spinning ? 22 : 4 }}
                     transition={{ duration: 0.55, ease: EASE_SMOOTH }}
-                    className="origin-top-right absolute -top-1 right-0 w-1 h-16 rounded-full bg-slate-400 dark:bg-[#efd395]/80 shadow-xs"
+                    className="origin-top-right absolute -top-1 right-0 w-1 h-16 rounded-full bg-slate-400 dark:bg-[var(--ax-accent)]/80 shadow-xs"
                   />
                 </div>
 
@@ -369,7 +369,7 @@ export default function Currently() {
                         transition={{ duration: 0.18, ease: EASE_SMOOTH }}
                         className="flex items-center gap-2"
                       >
-                        <span className="font-mono text-[11px] text-slate-700 dark:text-[#efd395]">
+                        <span className="font-mono text-[11px] text-slate-700 dark:text-[color:var(--ax-accent)]">
                           {spinning ? "SPINNING" : "STOPPED"}
                         </span>
                         {spinning && inView && !prefersReduced && (
@@ -386,7 +386,7 @@ export default function Currently() {
                                   duration: 0.9 + i * 0.15,
                                   ease: "easeInOut",
                                 }}
-                                className="w-0.5 h-3 origin-bottom rounded-full bg-slate-600 dark:bg-[#efd395]"
+                                className="w-0.5 h-3 origin-bottom rounded-full bg-slate-600 dark:bg-[var(--ax-accent)]"
                               />
                             ))}
                           </span>
@@ -407,15 +407,15 @@ export default function Currently() {
                       }
                       transition={{ duration: 0.16, ease: EASE_FLUID }}
                     >
-                      <h4 className="mt-1 text-base font-medium text-slate-950 dark:text-[#f2efe8] truncate">
+                      <h4 className="mt-1 text-base font-medium text-slate-950 dark:text-[color:var(--ax-ink)] truncate">
                         {activeTrack.title}
                       </h4>
 
-                      <p className="text-xs text-slate-500 dark:text-[#a4a4a4] truncate">
+                      <p className="text-xs text-slate-500 dark:text-[color:var(--ax-muted)] truncate">
                         {activeTrack.artist}
                       </p>
 
-                      <p className="mt-2 font-mono text-xs text-slate-600 dark:text-[#92908c]">
+                      <p className="mt-2 font-mono text-xs text-slate-600 dark:text-[color:var(--ax-subtle)]">
                         {activeTrack.release}
                       </p>
                     </motion.div>
@@ -424,7 +424,7 @@ export default function Currently() {
               </div>
 
               <div className="mt-4">
-                <div className="flex items-center justify-between px-2.5 mb-1.5 font-mono text-[11px] uppercase tracking-wider text-slate-600 dark:text-[#92908c]">
+                <div className="flex items-center justify-between px-2.5 mb-1.5 font-mono text-[11px] uppercase tracking-wider text-slate-600 dark:text-[color:var(--ax-subtle)]">
                   <span>Queue</span>
                   <span>Select a track</span>
                 </div>
@@ -446,27 +446,27 @@ export default function Currently() {
                             "group min-w-0 flex-1 px-2.5 py-1.5 rounded-lg flex items-center justify-between gap-3 transition-colors cursor-pointer",
                             FOCUS_RING_BASE,
                             active
-                              ? "bg-slate-100/90 dark:bg-[#262625] text-slate-950 dark:text-[#f2efe8] shadow-2xs"
-                              : "text-slate-600 dark:text-[#a4a4a4] hover:bg-slate-100/60 dark:hover:bg-[#262625]/60"
+                              ? "bg-slate-100/90 dark:bg-[var(--ax-panel)] text-slate-950 dark:text-[color:var(--ax-ink)] shadow-2xs"
+                              : "text-slate-600 dark:text-[color:var(--ax-muted)] hover:bg-slate-100/60 dark:hover:bg-[var(--ax-panel)]/60"
                           )}
                         >
                           <span className="flex items-center gap-2.5 min-w-0">
-                            <span className="font-mono text-[11px] text-slate-600 dark:text-[#92908c] tabular-nums shrink-0">
+                            <span className="font-mono text-[11px] text-slate-600 dark:text-[color:var(--ax-subtle)] tabular-nums shrink-0">
                               {String(idx + 1).padStart(2, "0")}
                             </span>
-                            <span className="text-sm font-medium truncate group-hover:text-slate-800 dark:group-hover:text-[#efd395] transition-colors">
+                            <span className="text-sm font-medium truncate group-hover:text-slate-800 dark:group-hover:text-[color:var(--ax-accent)] transition-colors">
                               {track.title}
                             </span>
                           </span>
 
-                          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-600 dark:text-[#92908c] shrink-0">
+                          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-600 dark:text-[color:var(--ax-subtle)] shrink-0">
                             <span className="tabular-nums">{track.duration}</span>
                           </span>
                         </button>
                         <Link href={track.spotifyUrl} target="_blank" rel="noopener noreferrer"
                           aria-label={`Open ${track.title} on Spotify`}
                           className={cn(
-                            "inline-flex items-center gap-1 px-1 font-mono text-xs text-slate-500 dark:text-[#a4a4a4] hover:text-slate-950 dark:hover:text-[#efd395] transition-colors shrink-0",
+                            "inline-flex items-center gap-1 px-1 font-mono text-xs text-slate-500 dark:text-[color:var(--ax-muted)] hover:text-slate-950 dark:hover:text-[color:var(--ax-accent)] transition-colors shrink-0",
                             FOCUS_RING_LINK
                           )}>
                           Spotify <ArrowUpRight size={14} aria-hidden="true" />

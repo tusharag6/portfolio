@@ -23,10 +23,10 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, ease: EASE_FLUID }}
           >
-            <h1 className="font-semibold text-3xl sm:text-4xl tracking-tight text-slate-950 dark:text-[#f2efe8] text-balance">
+            <h1 className="font-semibold text-3xl sm:text-4xl tracking-tight text-slate-950 dark:text-[color:var(--ax-ink)] text-balance">
               Hello, I&apos;m Tushar.
             </h1>
-            <p className="mt-2 text-slate-500 dark:text-[#a4a4a4] font-normal text-xl sm:text-2xl tracking-tight">
+            <p className="mt-2 text-slate-500 dark:text-[color:var(--ax-muted)] font-normal text-xl sm:text-2xl tracking-tight">
               Internet native. Endlessly curious.
             </p>
           </motion.div>
@@ -35,7 +35,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.06, ease: EASE_FLUID }}
-            className="text-slate-600 dark:text-[#a4a4a4] text-base sm:text-lg leading-relaxed text-pretty mt-6"
+            className="text-slate-600 dark:text-[color:var(--ax-muted)] text-base sm:text-lg leading-relaxed text-pretty mt-6"
           >
             A software engineer based in Bangalore, building for the web and
             exploring the engineering behind it.
@@ -85,7 +85,7 @@ export default function Hero() {
               role="status"
               className={
                 copyFailed
-                  ? "font-mono text-xs text-amber-800 dark:text-[#efd395]"
+                  ? "font-mono text-xs text-amber-800 dark:text-[color:var(--ax-accent)]"
                   : "sr-only"
               }
             >
@@ -121,7 +121,7 @@ export default function Hero() {
                     aria-label={item.label}
                     title={item.name}
                     className={cn(
-                      "inline-flex items-center justify-center text-slate-500 hover:text-slate-950 dark:text-[#a4a4a4] dark:hover:text-[#efd395] transition-colors",
+                      "inline-flex items-center justify-center text-slate-500 hover:text-slate-950 dark:text-[color:var(--ax-muted)] dark:hover:text-[color:var(--ax-accent)] transition-colors",
                       FOCUS_RING_LINK
                     )}
                   >
@@ -141,7 +141,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.06, ease: EASE_FLUID }}
-          className="hidden sm:block sm:justify-self-end p-2 rounded-[1.25rem] border border-slate-200/90 dark:border-[#4b4a48]/70 bg-white/80 dark:bg-[#1b1b1a]/80"
+          className="hidden sm:block sm:justify-self-end p-2 rounded-[1.25rem] border border-slate-200/90 dark:border-[var(--ax-line)]/70 bg-white/80 dark:bg-[var(--ax-surface)]/80"
         >
           <Image
             src="/dp.png"
@@ -149,7 +149,7 @@ export default function Hero() {
             height={112}
             preload
             alt="Portrait of Tushar Agrawal"
-            className="w-[112px] h-[112px] rounded-xl ring-1 ring-slate-200/80 dark:ring-[#4b4a48]/80 object-cover"
+            className="w-[112px] h-[112px] rounded-xl ring-1 ring-slate-200/80 dark:ring-[var(--ax-line)]/80 object-cover"
           />
         </motion.div>
       </div>

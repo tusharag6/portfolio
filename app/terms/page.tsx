@@ -20,15 +20,15 @@ export default function TermsPage() {
       <BackLink href="/">Back home</BackLink>
 
       <header className="mt-8">
-        <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-950 dark:text-[#f2efe8] text-balance">
+        <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-950 dark:text-[color:var(--ax-ink)] text-balance">
           Terms
         </h1>
-        <p className="mt-2.5 text-base sm:text-lg text-slate-600 dark:text-[#a4a4a4] leading-relaxed text-pretty">
+        <p className="mt-2.5 text-base sm:text-lg text-slate-600 dark:text-[color:var(--ax-muted)] leading-relaxed text-pretty">
           Plain-English terms for reading and referencing this personal site.
         </p>
       </header>
 
-      <div className="mt-8 space-y-5 text-base text-slate-700 dark:text-[#c7c4bc] leading-relaxed [&_p]:text-pretty">
+      <div className="mt-8 space-y-5 text-base text-slate-700 dark:text-[color:var(--ax-body)] leading-relaxed [&_p]:text-pretty">
         <p>
           All essays, project write-ups, and site copy are provided as-is for
           informational reading. Code snippets and architecture notes reflect

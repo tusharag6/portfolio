@@ -23,7 +23,7 @@ export default function CopyEmailLink({
       >
         {copied ? (
           <>
-            <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-[#efd395]" aria-hidden="true" />
+            <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-[color:var(--ax-accent)]" aria-hidden="true" />
             <span>Copied {SITE_EMAIL}</span>
           </>
         ) : (
@@ -34,7 +34,7 @@ export default function CopyEmailLink({
         role="status"
         className={
           copyFailed
-            ? "ml-2 font-mono text-xs text-amber-800 dark:text-[#efd395]"
+            ? "ml-2 font-mono text-xs text-amber-800 dark:text-[color:var(--ax-accent)]"
             : "sr-only"
         }
       >

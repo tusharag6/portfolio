@@ -59,18 +59,18 @@ export default function BlogToc({ headings }: { headings: BlogHeading[] }) {
           aria-controls="blog-headings"
           onClick={() => setExpanded(!expanded)}
           className={cn(
-            "lg:hidden inline-flex items-center font-mono text-xs text-slate-700 dark:text-[#f2efe8] hover:text-slate-950 dark:hover:text-[#efd395] transition-colors cursor-pointer rounded-sm",
+            "lg:hidden inline-flex items-center font-mono text-xs text-slate-700 dark:text-[color:var(--ax-ink)] hover:text-slate-950 dark:hover:text-[color:var(--ax-accent)] transition-colors cursor-pointer rounded-sm",
             FOCUS_RING_BASE
           )}
         >
           {expanded ? "Hide" : "Show"} table of contents
         </button>
-        <p className="hidden lg:block font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-[#efd395]">
+        <p className="hidden lg:block font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-[color:var(--ax-accent)]">
           On this page
         </p>
         <ul
           id="blog-headings"
-          className={`${expanded ? "block" : "hidden"} lg:block mt-3 space-y-2 border-l border-slate-200 dark:border-[#4b4a48]/60 pl-3`}
+          className={`${expanded ? "block" : "hidden"} lg:block mt-3 space-y-2 border-l border-slate-200 dark:border-[var(--ax-line)]/60 pl-3`}
         >
           {headings.map((heading) => {
             const isActive = activeId === heading.id;
@@ -86,8 +86,8 @@ export default function BlogToc({ headings }: { headings: BlogHeading[] }) {
                     "block text-xs leading-snug transition-colors rounded-sm",
                     FOCUS_RING_BASE,
                     isActive
-                      ? "font-medium text-slate-950 dark:text-[#efd395]"
-                      : "text-slate-500 dark:text-[#a4a4a4] hover:text-slate-950 dark:hover:text-[#f2efe8]"
+                      ? "font-medium text-slate-950 dark:text-[color:var(--ax-accent)]"
+                      : "text-slate-500 dark:text-[color:var(--ax-muted)] hover:text-slate-950 dark:hover:text-[color:var(--ax-ink)]"
                   )}
                 >
                   {heading.text}

@@ -84,7 +84,7 @@ export const books: BookItem[] = [
     year: 2008,
     cover: "/books/hero-of-ages.jpg",
     spineTone:
-      "bg-[#1e2736] border-[#38465e] text-[#e7d6ad] dark:bg-[#19212e] dark:border-[#3e4e69] dark:text-[#efd395]",
+      "bg-[#1e2736] border-[#38465e] text-[#e7d6ad] dark:bg-[#19212e] dark:border-[#3e4e69] dark:text-[color:var(--ax-accent)]",
     spineHeight: "h-40",
   },
   {
@@ -109,7 +109,7 @@ export const tracks: TrackItem[] = [
     artist: "Vishal-Shekhar, Shafqat Amanat Ali, Sunidhi Chauhan",
     release: "I Hate Luv Storys · 2010",
     duration: "05:30",
-    accent: "#efd395",
+    accent: "#da5c2b",
     spotifyUrl: "https://open.spotify.com/track/3bZPdEskcnMdepwCaDSJRl",
   },
   {

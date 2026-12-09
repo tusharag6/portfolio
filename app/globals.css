@@ -49,23 +49,40 @@
 }
 
 .dark {
-  --background: #131313;
-  --foreground: #f2efe8;
-  --card: #262625;
-  --card-foreground: #f2efe8;
-  --popover: #262625;
-  --popover-foreground: #f2efe8;
-  --primary: #efd395;
-  --primary-foreground: #131313;
-  --secondary: #1b1b1a;
-  --secondary-foreground: #f2efe8;
-  --muted: #262625;
-  --muted-foreground: #a4a4a4;
-  --accent: #262625;
-  --accent-foreground: #efd395;
-  --border: rgb(75 74 72 / 55%);
-  --input: rgb(75 74 72 / 65%);
-  --ring: #efd395;
+  --ax-canvas: #090909;
+  --ax-surface: #101010;
+  --ax-panel: #171717;
+  --ax-accent: #da5c2b;
+  --ax-hover: #da5c2b;
+  --ax-ink: #fafafa;
+  --ax-body: #dddddd;
+  --ax-muted: #aaaaaa;
+  --ax-subtle: #999999;
+  --ax-line: #262626;
+  --ax-rim: rgba(255, 255, 255, 0.06);
+  --ax-btn-bg: #da5c2b;
+  --ax-btn-ink: #ffffff;
+  --ax-sec-bg: #111111;
+  --ax-sec-border: #262626;
+  --ax-sec-hover-bg: #1a1a1a;
+  --ax-sec-hover-border: #3a3a3a;
+  --background: var(--ax-canvas);
+  --foreground: var(--ax-ink);
+  --card: var(--ax-panel);
+  --card-foreground: var(--ax-ink);
+  --popover: var(--ax-panel);
+  --popover-foreground: var(--ax-ink);
+  --primary: var(--ax-btn-bg);
+  --primary-foreground: var(--ax-btn-ink);
+  --secondary: var(--ax-surface);
+  --secondary-foreground: var(--ax-ink);
+  --muted: var(--ax-panel);
+  --muted-foreground: var(--ax-muted);
+  --accent: var(--ax-panel);
+  --accent-foreground: var(--ax-accent);
+  --border: var(--ax-line);
+  --input: var(--ax-line);
+  --ring: var(--ax-accent);
 }
 
 @layer base {
@@ -76,12 +93,12 @@
     html { scroll-behavior: smooth; }
   }
   body {
-    @apply bg-slate-50 text-slate-950 dark:bg-[#131313] dark:text-[#f2efe8] antialiased selection:bg-slate-900 selection:text-slate-50 dark:selection:bg-[#efd395] dark:selection:text-[#131313];
+    @apply bg-slate-50 text-slate-950 dark:bg-[var(--ax-canvas)] dark:text-[color:var(--ax-ink)] antialiased selection:bg-slate-900 selection:text-slate-50 dark:selection:bg-[var(--ax-accent)] dark:selection:text-[color:var(--ax-btn-ink)];
   }
 }
 
 .prose-blog {
-  @apply text-slate-700 dark:text-[#c7c4bc] text-base leading-[1.7] max-w-xl;
+  @apply text-slate-700 dark:text-[color:var(--ax-body)] text-base leading-[1.7] max-w-xl;
 }
 
 .editorial-article {
@@ -149,21 +166,21 @@
 }
 
 .prose-blog h2 {
-  @apply text-2xl font-semibold tracking-tight text-slate-950 dark:text-[#f2efe8] mt-12 mb-3 scroll-mt-10;
+  @apply text-2xl font-semibold tracking-tight text-slate-950 dark:text-[color:var(--ax-ink)] mt-12 mb-3 scroll-mt-10;
   text-wrap: balance;
 }
 
 .prose-blog h3 {
-  @apply text-lg sm:text-xl font-semibold tracking-tight text-slate-950 dark:text-[#f2efe8] mt-8 mb-2 scroll-mt-10;
+  @apply text-lg sm:text-xl font-semibold tracking-tight text-slate-950 dark:text-[color:var(--ax-ink)] mt-8 mb-2 scroll-mt-10;
   text-wrap: balance;
 }
 
 .prose-blog a {
-  @apply text-slate-950 dark:text-[#efd395] underline decoration-slate-300 dark:decoration-[#efd395]/45 underline-offset-4 hover:decoration-slate-950 dark:hover:decoration-[#efd395] transition-colors;
+  @apply text-slate-950 dark:text-[color:var(--ax-accent)] underline decoration-slate-300 dark:decoration-[var(--ax-accent)]/45 underline-offset-4 hover:decoration-slate-950 dark:hover:decoration-[var(--ax-accent)] transition-colors;
 }
 
 .prose-blog strong {
-  @apply font-semibold text-slate-950 dark:text-[#f2efe8];
+  @apply font-semibold text-slate-950 dark:text-[color:var(--ax-ink)];
 }
 
 .prose-blog ul {
@@ -175,27 +192,27 @@
 }
 
 .prose-blog li::marker {
-  @apply text-slate-400 dark:text-[#92908c];
+  @apply text-slate-400 dark:text-[color:var(--ax-subtle)];
 }
 
 .prose-blog blockquote {
-  @apply border-l-2 border-slate-300 dark:border-[#efd395]/60 pl-4 my-6 italic text-slate-600 dark:text-[#a4a4a4];
+  @apply border-l-2 border-slate-300 dark:border-[var(--ax-accent)]/60 pl-4 my-6 italic text-slate-600 dark:text-[color:var(--ax-muted)];
 }
 
 .prose-blog hr {
-  @apply border-0 border-t border-slate-200/90 dark:border-[#4b4a48]/55 my-10;
+  @apply border-0 border-t border-slate-200/90 dark:border-[var(--ax-line)]/55 my-10;
 }
 
 .prose-blog img {
-  @apply rounded-xl border border-slate-200/90 dark:border-[#4b4a48]/60 shadow-xs my-6;
+  @apply rounded-xl border border-slate-200/90 dark:border-[var(--ax-line)]/60 shadow-xs my-6;
 }
 
 .prose-blog figcaption {
-  @apply -mt-3 mb-6 font-mono text-xs text-slate-500 dark:text-[#92908c];
+  @apply -mt-3 mb-6 font-mono text-xs text-slate-500 dark:text-[color:var(--ax-subtle)];
 }
 
 .prose-blog .table-scroll {
-  @apply my-6 max-w-full overflow-x-auto rounded-xl border border-neutral-200 bg-neutral-100 p-px shadow-xs dark:border-[#4b4a48] dark:bg-[#262625];
+  @apply my-6 max-w-full overflow-x-auto rounded-xl border border-neutral-200 bg-neutral-100 p-px shadow-xs dark:border-[var(--ax-line)] dark:bg-[var(--ax-panel)];
 }
 
 .prose-blog .code-block {
@@ -203,7 +220,7 @@
 }
 
 .prose-blog .heading-anchor {
-  @apply ml-2 inline-flex items-center justify-center align-middle font-mono text-sm text-slate-400 dark:text-[#777674] hover:text-slate-950 dark:hover:text-[#efd395] no-underline transition-colors opacity-60 hover:opacity-100 focus-visible:opacity-100;
+  @apply ml-2 inline-flex items-center justify-center align-middle font-mono text-sm text-slate-400 dark:text-[color:var(--ax-subtle)] hover:text-slate-950 dark:hover:text-[color:var(--ax-accent)] no-underline transition-colors opacity-60 hover:opacity-100 focus-visible:opacity-100;
 }
 
 .prose-blog table {
@@ -212,15 +229,15 @@
 }
 
 .prose-blog th {
-  @apply px-3.5 py-2 text-left align-bottom text-xs font-medium text-neutral-600 dark:text-[#b6b4af];
+  @apply px-3.5 py-2 text-left align-bottom text-xs font-medium text-neutral-600 dark:text-[color:var(--ax-muted)];
 }
 
 .prose-blog td {
-  @apply border-t border-neutral-100 bg-white px-3.5 py-3 align-top text-neutral-700 dark:border-[#393937] dark:bg-[#1b1b1a] dark:text-[#c7c4bc];
+  @apply border-t border-neutral-100 bg-white px-3.5 py-3 align-top text-neutral-700 dark:border-[var(--ax-line)]/70 dark:bg-[var(--ax-surface)] dark:text-[color:var(--ax-body)];
 }
 
 .prose-blog tbody tr:first-child td {
-  @apply border-neutral-200 dark:border-[#4b4a48];
+  @apply border-neutral-200 dark:border-[var(--ax-line)];
 }
 
 .prose-blog tbody tr:first-child td:first-child {
@@ -245,11 +262,11 @@
 }
 
 .prose-blog :not(pre) > code {
-  @apply font-mono text-[0.875em] bg-slate-100 dark:bg-[#262625] text-slate-900 dark:text-[#f2efe8] px-1.5 py-0.5 rounded;
+  @apply font-mono text-[0.875em] bg-slate-100 dark:bg-[var(--ax-panel)] text-slate-900 dark:text-[color:var(--ax-ink)] px-1.5 py-0.5 rounded;
 }
 
 .prose-blog pre {
-  @apply overflow-x-auto rounded-xl border border-neutral-200 bg-white py-3.5 pl-4 pr-11 font-mono text-xs leading-relaxed dark:border-[#4b4a48] dark:bg-[#1b1b1a];
+  @apply overflow-x-auto rounded-xl border border-neutral-200 bg-white py-3.5 pl-4 pr-11 font-mono text-xs leading-relaxed dark:border-[var(--ax-line)] dark:bg-[var(--ax-surface)];
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--foreground) 4%, transparent);
 }
 

@@ -9,7 +9,7 @@ export default function EmptyBlogState() {
       <Badge variant="accent" size="sm">
         Publishing soon
       </Badge>
-      <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-[#a4a4a4] leading-relaxed text-pretty">
+      <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-[color:var(--ax-muted)] leading-relaxed text-pretty">
         First essays are still in draft.{" "}
         <a className={cn("inline-flex items-center", INLINE_LINK)} href="/rss.xml">
           Subscribe via RSS

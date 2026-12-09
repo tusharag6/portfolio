@@ -81,7 +81,7 @@ function AnimatedSignature({ active }: { active: boolean }) {
       <svg
         viewBox="0 0 144 50"
         aria-hidden="true"
-        className="w-[126px] sm:w-[144px] h-auto text-slate-800 dark:text-[#f2efe8] overflow-visible"
+        className="w-[126px] sm:w-[144px] h-auto text-slate-800 dark:text-[color:var(--ax-ink)] overflow-visible"
       >
         <defs>
           <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="144" height="50">
@@ -170,7 +170,7 @@ export default function Footer() {
             isBreakInView ? { scaleX: 1, opacity: 1 } : { scaleX: 0, opacity: 0 }
           }
           transition={{ delay: 0.72, duration: 0.6, ease: EASE_SMOOTH }}
-          className="h-px flex-1 origin-right bg-gradient-to-r from-transparent via-slate-300/75 to-slate-300 dark:via-[#4b4a48]/70 dark:to-[#efd395]/35"
+          className="h-px flex-1 origin-right bg-gradient-to-r from-transparent via-slate-300/75 to-slate-300 dark:via-[var(--ax-line)]/70 dark:to-[var(--ax-accent)]/35"
         />
 
         <AnimatedSignature active={isBreakInView} />
@@ -182,7 +182,7 @@ export default function Footer() {
             isBreakInView ? { scaleX: 1, opacity: 1 } : { scaleX: 0, opacity: 0 }
           }
           transition={{ delay: 0.72, duration: 0.6, ease: EASE_SMOOTH }}
-          className="h-px flex-1 origin-left bg-gradient-to-l from-transparent via-slate-300/75 to-slate-300 dark:via-[#4b4a48]/70 dark:to-[#efd395]/35"
+          className="h-px flex-1 origin-left bg-gradient-to-l from-transparent via-slate-300/75 to-slate-300 dark:via-[var(--ax-line)]/70 dark:to-[var(--ax-accent)]/35"
         />
       </div>
 
@@ -204,7 +204,7 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 aria-label={item.label}
                 className={cn(
-                  "inline-flex items-center gap-1.5 text-sm text-slate-500 dark:text-[#a4a4a4] hover:text-slate-950 dark:hover:text-[#efd395] transition-colors",
+                  "inline-flex items-center gap-1.5 text-sm text-slate-500 dark:text-[color:var(--ax-muted)] hover:text-slate-950 dark:hover:text-[color:var(--ax-accent)] transition-colors",
                   FOCUS_RING_LINK
                 )}
               >
@@ -219,7 +219,7 @@ export default function Footer() {
             onClick={() => copy(SITE_EMAIL)}
             aria-label={copied ? "Email copied" : "Copy email address"}
             className={cn(
-              "inline-flex items-center gap-1.5 text-sm text-slate-500 dark:text-[#a4a4a4] hover:text-slate-950 dark:hover:text-[#efd395] transition-colors cursor-pointer",
+              "inline-flex items-center gap-1.5 text-sm text-slate-500 dark:text-[color:var(--ax-muted)] hover:text-slate-950 dark:hover:text-[color:var(--ax-accent)] transition-colors cursor-pointer",
               FOCUS_RING_LINK
             )}
           >
@@ -234,10 +234,10 @@ export default function Footer() {
                   className="inline-flex items-center gap-1.5"
                 >
                   <Check
-                    className="w-4 h-4 text-emerald-600 dark:text-[#efd395]"
+                    className="w-4 h-4 text-emerald-600 dark:text-[color:var(--ax-accent)]"
                     aria-hidden="true"
                   />
-                  <span className="text-slate-900 dark:text-[#efd395]">
+                  <span className="text-slate-900 dark:text-[color:var(--ax-accent)]">
                     Copied email
                   </span>
                 </motion.span>
@@ -260,7 +260,7 @@ export default function Footer() {
             role="status"
             className={
               copyFailed
-                ? "font-mono text-xs text-amber-800 dark:text-[#efd395]"
+                ? "font-mono text-xs text-amber-800 dark:text-[color:var(--ax-accent)]"
                 : "sr-only"
             }
           >
@@ -272,7 +272,7 @@ export default function Footer() {
           </span>
         </div>
 
-        <div className="mt-6 space-y-1 text-sm text-slate-500 dark:text-[#92908c] leading-relaxed">
+        <div className="mt-6 space-y-1 text-sm text-slate-500 dark:text-[color:var(--ax-subtle)] leading-relaxed">
           <p>Something personal, built by AI, me, and lots of migraine meds.</p>
           <p>
             Inspired by places across the internet. Here&apos;s the{" "}
@@ -281,7 +281,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               className={cn(
-                "inline-flex items-center text-slate-800 dark:text-[#f2efe8] underline decoration-dotted decoration-2 decoration-slate-400 dark:decoration-[#a4a4a4]/80 underline-offset-[5px] hover:text-slate-950 dark:hover:text-[#efd395] hover:decoration-slate-950 dark:hover:decoration-[#efd395] transition-colors",
+                "inline-flex items-center text-slate-800 dark:text-[color:var(--ax-ink)] underline decoration-dotted decoration-2 decoration-slate-400 dark:decoration-[var(--ax-muted)]/80 underline-offset-[5px] hover:text-slate-950 dark:hover:text-[color:var(--ax-accent)] hover:decoration-slate-950 dark:hover:decoration-[var(--ax-accent)] transition-colors",
                 FOCUS_RING_LINK
               )}
             >
@@ -291,13 +291,13 @@ export default function Footer() {
           </p>
         </div>
 
-        <div className="mt-7 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-mono text-[11px] text-slate-600 dark:text-[#92908c]">
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-mono text-[11px] text-slate-600 dark:text-[color:var(--ax-subtle)]">
           <span>Bangalore{istTime ? ` · ${istTime} IST` : ", IN"}</span>
           <span aria-hidden="true">·</span>
           <Link
             href="/privacy"
             className={cn(
-              "inline-flex items-center hover:text-slate-800 dark:hover:text-[#efd395] transition-colors",
+              "inline-flex items-center hover:text-slate-800 dark:hover:text-[color:var(--ax-accent)] transition-colors",
               FOCUS_RING_LINK
             )}
           >
@@ -307,7 +307,7 @@ export default function Footer() {
           <Link
             href="/terms"
             className={cn(
-              "inline-flex items-center hover:text-slate-800 dark:hover:text-[#efd395] transition-colors",
+              "inline-flex items-center hover:text-slate-800 dark:hover:text-[color:var(--ax-accent)] transition-colors",
               FOCUS_RING_LINK
             )}
           >
@@ -318,7 +318,7 @@ export default function Footer() {
             type="button"
             onClick={handleBackToTop}
             className={cn(
-              "group inline-flex items-center gap-1 hover:text-slate-800 dark:hover:text-[#efd395] transition-colors cursor-pointer",
+              "group inline-flex items-center gap-1 hover:text-slate-800 dark:hover:text-[color:var(--ax-accent)] transition-colors cursor-pointer",
               FOCUS_RING_LINK
             )}
           >

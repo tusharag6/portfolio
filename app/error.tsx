@@ -35,17 +35,17 @@ export default function Error({
         Error · Unexpected
       </Badge>
 
-      <h1 className="mt-5 text-3xl sm:text-4xl font-semibold tracking-tight text-slate-950 dark:text-[#f2efe8] text-balance">
+      <h1 className="mt-5 text-3xl sm:text-4xl font-semibold tracking-tight text-slate-950 dark:text-[color:var(--ax-ink)] text-balance">
         Something went wrong.
       </h1>
 
-      <p className="mt-3 text-base sm:text-lg text-slate-600 dark:text-[#a4a4a4] leading-relaxed text-pretty">
+      <p className="mt-3 text-base sm:text-lg text-slate-600 dark:text-[color:var(--ax-muted)] leading-relaxed text-pretty">
         An unexpected error interrupted rendering this page. You can try
         loading it again or head back home.
       </p>
 
       {digest && (
-        <p className="mt-3 font-mono text-xs text-slate-500 dark:text-[#92908c]">
+        <p className="mt-3 font-mono text-xs text-slate-500 dark:text-[color:var(--ax-subtle)]">
           Reference: {digest}
         </p>
       )}

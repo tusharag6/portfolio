@@ -92,7 +92,7 @@ export default async function ProjectPage({
 
       <header className="mt-8">
         <div className="flex flex-wrap items-center gap-2.5">
-          <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-950 dark:text-[#f2efe8] text-balance">
+          <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-950 dark:text-[color:var(--ax-ink)] text-balance">
             {project.title}
           </h1>
           {project.featured && (
@@ -113,12 +113,12 @@ export default async function ProjectPage({
           )}
         </div>
 
-        <p className="mt-3 text-lg sm:text-xl text-slate-600 dark:text-[#a4a4a4] leading-relaxed max-w-2xl text-pretty">
+        <p className="mt-3 text-lg sm:text-xl text-slate-600 dark:text-[color:var(--ax-muted)] leading-relaxed max-w-2xl text-pretty">
           {project.tagline}
         </p>
 
         {!project.repoUrl && !project.secondaryRepoUrl && (
-          <p className="mt-4 text-sm text-slate-600 dark:text-[#a4a4a4]">
+          <p className="mt-4 text-sm text-slate-600 dark:text-[color:var(--ax-muted)]">
             Private repository. <CopyEmailLink label="Request a walkthrough" />.
           </p>
         )}
@@ -177,35 +177,35 @@ export default async function ProjectPage({
         mainContent={
           <>
             <section>
-              <h2 className="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-[#efd395]">
+              <h2 className="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-[color:var(--ax-accent)]">
                 Background & problem
               </h2>
-              <p className="mt-2.5 text-base text-slate-700 dark:text-[#c7c4bc] leading-relaxed text-pretty">
+              <p className="mt-2.5 text-base text-slate-700 dark:text-[color:var(--ax-body)] leading-relaxed text-pretty">
                 {project.context}
               </p>
             </section>
 
             <section>
-              <h2 className="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-[#efd395]">
+              <h2 className="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-[color:var(--ax-accent)]">
                 How it works
               </h2>
-              <p className="mt-2.5 text-base text-slate-700 dark:text-[#c7c4bc] leading-relaxed text-pretty">
+              <p className="mt-2.5 text-base text-slate-700 dark:text-[color:var(--ax-body)] leading-relaxed text-pretty">
                 {project.overview}
               </p>
             </section>
 
             <section>
-              <h2 className="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-[#efd395]">
+              <h2 className="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-[color:var(--ax-accent)]">
                 Key implementation
               </h2>
               <ul className="mt-3 space-y-2.5">
                 {project.highlights.map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-2.5 text-sm sm:text-base text-slate-700 dark:text-[#c7c4bc] leading-relaxed text-pretty"
+                    className="flex items-start gap-2.5 text-sm sm:text-base text-slate-700 dark:text-[color:var(--ax-body)] leading-relaxed text-pretty"
                   >
                     <span
-                      className="mt-2.5 h-1.5 w-1.5 rounded-full bg-slate-400 dark:bg-[#efd395] shrink-0"
+                      className="mt-2.5 h-1.5 w-1.5 rounded-full bg-slate-400 dark:bg-[var(--ax-accent)] shrink-0"
                       aria-hidden="true"
                     />
                     <span>{item}</span>
@@ -216,7 +216,7 @@ export default async function ProjectPage({
 
             {project.papers && project.papers.length > 0 && (
               <section>
-                <h2 className="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-[#efd395]">
+                <h2 className="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-[color:var(--ax-accent)]">
                   Research papers implemented
                 </h2>
                 <div className="mt-3 space-y-3">
@@ -236,24 +236,24 @@ export default async function ProjectPage({
                         <div className="flex items-start justify-between gap-3">
                           <div className="flex items-start gap-2.5">
                             <FileText
-                              className="w-4 h-4 text-slate-600 dark:text-[#92908c] mt-0.5 shrink-0"
+                              className="w-4 h-4 text-slate-600 dark:text-[color:var(--ax-subtle)] mt-0.5 shrink-0"
                               aria-hidden="true"
                             />
                             <div>
-                              <h3 className="text-sm sm:text-base font-medium text-slate-950 dark:text-[#f2efe8] group-hover:text-slate-700 dark:group-hover:text-[#efd395] text-balance">
+                              <h3 className="text-sm sm:text-base font-medium text-slate-950 dark:text-[color:var(--ax-ink)] group-hover:text-slate-700 dark:group-hover:text-[color:var(--ax-accent)] text-balance">
                                 {paper.title}
                               </h3>
-                              <p className="mt-0.5 font-mono text-[11px] text-slate-500 dark:text-[#92908c]">
+                              <p className="mt-0.5 font-mono text-[11px] text-slate-500 dark:text-[color:var(--ax-subtle)]">
                                 {paper.authors} · {paper.venue}
                               </p>
                             </div>
                           </div>
                           <ArrowUpRight
-                            className="w-4 h-4 text-slate-600 dark:text-[#92908c] shrink-0 transition-transform duration-200 group-hover:text-slate-950 dark:group-hover:text-[#efd395] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                            className="w-4 h-4 text-slate-600 dark:text-[color:var(--ax-subtle)] shrink-0 transition-transform duration-200 group-hover:text-slate-950 dark:group-hover:text-[color:var(--ax-accent)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                             aria-hidden="true"
                           />
                         </div>
-                        <p className="mt-2.5 text-sm text-slate-600 dark:text-[#a4a4a4] leading-relaxed text-pretty pl-6.5">
+                        <p className="mt-2.5 text-sm text-slate-600 dark:text-[color:var(--ax-muted)] leading-relaxed text-pretty pl-6.5">
                           {paper.role}
                         </p>
                       </Link>
@@ -266,7 +266,7 @@ export default async function ProjectPage({
         }
         stackSection={
           <section>
-            <h2 className="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-[#efd395]">
+            <h2 className="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-[color:var(--ax-accent)]">
               Stack
             </h2>
             <div className="mt-3 flex flex-wrap gap-1.5">
@@ -281,7 +281,7 @@ export default async function ProjectPage({
         articleSection={
           activeArticle ? (
             <section>
-              <h2 className="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-[#efd395]">
+              <h2 className="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-[color:var(--ax-accent)]">
                 Write-up
               </h2>
               {activeArticle.status === "planned" ? (
@@ -289,10 +289,10 @@ export default async function ProjectPage({
                   <Badge variant="accent" size="sm">
                     Planned article
                   </Badge>
-                  <h3 className="mt-2.5 text-sm font-medium text-slate-950 dark:text-[#f2efe8] leading-snug text-balance">
+                  <h3 className="mt-2.5 text-sm font-medium text-slate-950 dark:text-[color:var(--ax-ink)] leading-snug text-balance">
                     {activeArticle.title}
                   </h3>
-                  <p className="mt-1.5 text-xs text-slate-600 dark:text-[#a4a4a4] leading-relaxed text-pretty">
+                  <p className="mt-1.5 text-xs text-slate-600 dark:text-[color:var(--ax-muted)] leading-relaxed text-pretty">
                     {activeArticle.summary}
                   </p>
                 </Card>
@@ -308,19 +308,19 @@ export default async function ProjectPage({
                 >
                   <Link href={activeArticle.href}>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-500 dark:text-[#a4a4a4]">
+                      <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-500 dark:text-[color:var(--ax-muted)]">
                         <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
                         Article
                       </span>
                       <ArrowRight
-                        className="w-3.5 h-3.5 text-slate-600 dark:text-[#92908c] transition-transform duration-200 group-hover:text-slate-950 dark:group-hover:text-[#efd395] group-hover:translate-x-0.5"
+                        className="w-3.5 h-3.5 text-slate-600 dark:text-[color:var(--ax-subtle)] transition-transform duration-200 group-hover:text-slate-950 dark:group-hover:text-[color:var(--ax-accent)] group-hover:translate-x-0.5"
                         aria-hidden="true"
                       />
                     </div>
-                    <h3 className="mt-2 text-sm font-medium text-slate-950 dark:text-[#f2efe8] leading-snug text-balance">
+                    <h3 className="mt-2 text-sm font-medium text-slate-950 dark:text-[color:var(--ax-ink)] leading-snug text-balance">
                       {activeArticle.title}
                     </h3>
-                    <p className="mt-1.5 text-xs text-slate-600 dark:text-[#a4a4a4] leading-relaxed text-pretty">
+                    <p className="mt-1.5 text-xs text-slate-600 dark:text-[color:var(--ax-muted)] leading-relaxed text-pretty">
                       {activeArticle.summary}
                     </p>
                   </Link>
@@ -334,13 +334,13 @@ export default async function ProjectPage({
       {/* Sibling navigation */}
       <nav
         aria-label="Project navigation"
-        className="mt-8 border-t border-slate-200/80 dark:border-[#4b4a48]/55 pt-8 flex items-center justify-between gap-4"
+        className="mt-8 border-t border-slate-200/80 dark:border-[var(--ax-line)]/55 pt-8 flex items-center justify-between gap-4"
       >
         {prevProject ? (
           <Link
             href={`/projects/${prevProject.slug}`}
             className={cn(
-              "group inline-flex min-w-0 max-w-[48%] items-center gap-2 text-sm text-slate-600 dark:text-[#a4a4a4] hover:text-slate-950 dark:hover:text-[#f2efe8] transition-colors",
+              "group inline-flex min-w-0 max-w-[48%] items-center gap-2 text-sm text-slate-600 dark:text-[color:var(--ax-muted)] hover:text-slate-950 dark:hover:text-[color:var(--ax-ink)] transition-colors",
               FOCUS_RING_LINK
             )}
           >
@@ -349,7 +349,7 @@ export default async function ProjectPage({
               aria-hidden="true"
             />
             <span className="min-w-0">
-              <span className="block font-mono text-[11px] uppercase tracking-wider text-slate-600 dark:text-[#92908c]">
+              <span className="block font-mono text-[11px] uppercase tracking-wider text-slate-600 dark:text-[color:var(--ax-subtle)]">
                 Previous
               </span>
               <span className="block font-medium truncate">
@@ -365,12 +365,12 @@ export default async function ProjectPage({
           <Link
             href={`/projects/${nextProject.slug}`}
             className={cn(
-              "group inline-flex min-w-0 max-w-[48%] items-center gap-2 text-right text-sm text-slate-600 dark:text-[#a4a4a4] hover:text-slate-950 dark:hover:text-[#f2efe8] transition-colors",
+              "group inline-flex min-w-0 max-w-[48%] items-center gap-2 text-right text-sm text-slate-600 dark:text-[color:var(--ax-muted)] hover:text-slate-950 dark:hover:text-[color:var(--ax-ink)] transition-colors",
               FOCUS_RING_LINK
             )}
           >
             <span className="min-w-0">
-              <span className="block font-mono text-[11px] uppercase tracking-wider text-slate-600 dark:text-[#92908c]">
+              <span className="block font-mono text-[11px] uppercase tracking-wider text-slate-600 dark:text-[color:var(--ax-subtle)]">
                 Next
               </span>
               <span className="block font-medium truncate">

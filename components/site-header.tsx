@@ -27,7 +27,7 @@ export default function SiteHeader() {
         href="/"
         aria-label="Tushar Agrawal - Home"
         className={cn(
-          "inline-flex items-center text-base font-mono font-semibold tracking-tight text-slate-950 hover:text-slate-700 dark:text-[#f2efe8] dark:hover:text-[#efd395] transition-colors",
+          "inline-flex items-center text-base font-mono font-semibold tracking-tight text-slate-950 hover:text-slate-700 dark:text-[color:var(--ax-ink)] dark:hover:text-[color:var(--ax-accent)] transition-colors",
           FOCUS_RING_LINK
         )}
       >
@@ -36,7 +36,7 @@ export default function SiteHeader() {
       <div className="flex items-center justify-end gap-1.5 sm:gap-6">
         <nav
           aria-label="Primary"
-          className="flex items-center gap-1.5 sm:gap-6 text-xs font-mono text-slate-500 dark:text-[#a4a4a4]"
+          className="flex items-center gap-1.5 sm:gap-6 text-xs font-mono text-slate-500 dark:text-[color:var(--ax-muted)]"
         >
           {navItems.map((item) => (
             <Link
@@ -49,7 +49,7 @@ export default function SiteHeader() {
                   : undefined
               }
               className={cn(
-                "inline-flex items-center aria-[current]:underline underline-offset-4 aria-[current]:text-slate-950 dark:aria-[current]:text-[#efd395] hover:text-slate-950 dark:hover:text-[#f2efe8] transition-colors",
+                "inline-flex items-center aria-[current]:underline underline-offset-4 aria-[current]:text-slate-950 dark:aria-[current]:text-[color:var(--ax-accent)] hover:text-slate-950 dark:hover:text-[color:var(--ax-ink)] transition-colors",
                 FOCUS_RING_LINK
               )}
             >

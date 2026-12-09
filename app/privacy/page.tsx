@@ -19,16 +19,16 @@ export default function PrivacyPage() {
       <BackLink href="/">Back home</BackLink>
 
       <header className="mt-8">
-        <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-950 dark:text-[#f2efe8] text-balance">
+        <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-950 dark:text-[color:var(--ax-ink)] text-balance">
           Privacy
         </h1>
-        <p className="mt-2.5 text-base sm:text-lg text-slate-600 dark:text-[#a4a4a4] leading-relaxed text-pretty">
+        <p className="mt-2.5 text-base sm:text-lg text-slate-600 dark:text-[color:var(--ax-muted)] leading-relaxed text-pretty">
           This is a static personal portfolio with zero tracking or visitor
           profiling.
         </p>
       </header>
 
-      <div className="mt-8 space-y-5 text-base text-slate-700 dark:text-[#c7c4bc] leading-relaxed [&_p]:text-pretty">
+      <div className="mt-8 space-y-5 text-base text-slate-700 dark:text-[color:var(--ax-body)] leading-relaxed [&_p]:text-pretty">
         <p>
           This website does not use third-party analytics, advertising scripts,
           tracking pixels, or marketing cookies. There are no user accounts,
