@@ -334,7 +334,7 @@ export default async function ProjectPage({
       {/* Sibling navigation */}
       <nav
         aria-label="Project navigation"
-        className="mt-8 border-t border-slate-200/80 dark:border-[var(--ax-line)]/55 pt-8 flex items-center justify-between gap-4"
+        className="mt-8 pt-8 flex items-center justify-between gap-4"
       >
         {prevProject ? (
           <Link

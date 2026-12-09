@@ -150,10 +150,7 @@ export default async function BlogPostPage({
 
           <nav
             aria-label="Article navigation"
-            className={cn(
-              "mt-8 pt-6 flex items-center justify-between font-mono text-xs text-slate-500 dark:text-[color:var(--ax-muted)]",
-              !editorial && "border-t border-slate-200/80 dark:border-[var(--ax-line)]/55"
-            )}
+            className="mt-8 pt-6 flex items-center justify-between font-mono text-xs text-slate-500 dark:text-[color:var(--ax-muted)]"
           >
             <Link
               href="/blog"
