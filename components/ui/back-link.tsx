@@ -15,7 +15,7 @@ export function BackLink({ href, children, className }: BackLinkProps) {
     <Link
       href={href}
       className={cn(
-        "group inline-flex items-center gap-1.5 font-mono text-xs text-slate-500 dark:text-[#a4a4a4] hover:text-slate-950 dark:hover:text-[#efd395] transition-colors",
+        "group inline-flex items-center gap-1.5 font-mono text-xs text-slate-500 dark:text-[color:var(--ax-muted)] hover:text-slate-950 dark:hover:text-[color:var(--ax-accent)] transition-colors",
         FOCUS_RING_LINK,
         className
       )}

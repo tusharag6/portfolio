@@ -27,10 +27,10 @@ const Blogs = ({ posts = [] }: { posts?: BlogPostMeta[] }) => {
         className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-10"
       >
         <div>
-          <h2 className="font-semibold text-2xl tracking-tight text-slate-950 dark:text-[#f2efe8]">
+          <h2 className="font-semibold text-2xl tracking-tight text-slate-950 dark:text-[color:var(--ax-ink)]">
             Blog
           </h2>
-          <p className="mt-2 text-sm text-slate-500 dark:text-[#a4a4a4] leading-relaxed max-w-xs">
+          <p className="mt-2 text-sm text-slate-500 dark:text-[color:var(--ax-muted)] leading-relaxed max-w-xs">
             Notes on engineering, side projects, and lessons from building.
           </p>
 
@@ -38,7 +38,7 @@ const Blogs = ({ posts = [] }: { posts?: BlogPostMeta[] }) => {
             <Link
               href="/blog"
               className={cn(
-                "group mt-4 inline-flex items-center gap-1 font-mono text-xs text-slate-600 dark:text-[#a4a4a4] hover:text-slate-950 dark:hover:text-[#efd395] transition-colors",
+                "group mt-4 inline-flex items-center gap-1 font-mono text-xs text-slate-600 dark:text-[color:var(--ax-muted)] hover:text-slate-950 dark:hover:text-[color:var(--ax-accent)] transition-colors",
                 FOCUS_RING_LINK
               )}
             >
@@ -60,7 +60,7 @@ const Blogs = ({ posts = [] }: { posts?: BlogPostMeta[] }) => {
               initial="hidden"
               whileInView="visible"
               viewport={VIEWPORT_ONCE}
-              className="divide-y divide-slate-200/80 dark:divide-[#4b4a48]/55"
+              className="divide-y divide-slate-200/80 dark:divide-[var(--ax-line)]/55"
             >
               {latestPosts.map((post, index) => (
                 <motion.li
@@ -72,7 +72,7 @@ const Blogs = ({ posts = [] }: { posts?: BlogPostMeta[] }) => {
                     href={`/blog/${post.slug}`}
                     className={cn("group block rounded-md", FOCUS_RING_LINK)}
                   >
-                    <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-500 dark:text-[#92908c]">
+                    <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-500 dark:text-[color:var(--ax-subtle)]">
                       <time dateTime={post.date}>
                         {formatPostDate(post.date)}
                       </time>
@@ -80,16 +80,16 @@ const Blogs = ({ posts = [] }: { posts?: BlogPostMeta[] }) => {
                       <span>{post.readingTime}</span>
                     </div>
                     <div className="mt-1 flex items-baseline justify-between gap-4">
-                      <h3 className="text-base sm:text-lg font-medium text-slate-950 dark:text-[#f2efe8] group-hover:text-slate-700 dark:group-hover:text-[#efd395] transition-colors text-balance">
+                      <h3 className="text-base sm:text-lg font-medium text-slate-950 dark:text-[color:var(--ax-ink)] group-hover:text-slate-700 dark:group-hover:text-[color:var(--ax-accent)] transition-colors text-balance">
                         {post.title}
                       </h3>
                       <ArrowRight
-                        className="w-4 h-4 text-slate-600 dark:text-[#92908c] shrink-0 transition-transform duration-200 group-hover:text-slate-950 dark:group-hover:text-[#efd395] group-hover:translate-x-0.5"
+                        className="w-4 h-4 text-slate-600 dark:text-[color:var(--ax-subtle)] shrink-0 transition-transform duration-200 group-hover:text-slate-950 dark:group-hover:text-[color:var(--ax-accent)] group-hover:translate-x-0.5"
                         aria-hidden="true"
                       />
                     </div>
                     {post.summary && (
-                      <p className="mt-1.5 text-sm text-slate-600 dark:text-[#a4a4a4] leading-relaxed text-pretty">
+                      <p className="mt-1.5 text-sm text-slate-600 dark:text-[color:var(--ax-muted)] leading-relaxed text-pretty">
                         {post.summary}
                       </p>
                     )}

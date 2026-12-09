@@ -49,7 +49,7 @@ const themeInitScript = `
 (function() {
   var saved;
   try { saved = localStorage.getItem('theme'); } catch {}
-  var isDark = saved === 'dark';
+  var isDark = saved === 'dark' || (saved !== 'light' && typeof window.matchMedia === 'function' && window.matchMedia('(prefers-color-scheme: dark)').matches);
   document.documentElement.classList.toggle('dark', isDark);
   document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
 })();
@@ -70,12 +70,12 @@ export default function RootLayout({
           SaansFont.className,
           JetBrainsMonoFont.variable,
           SatisfyFont.variable,
-          "min-h-screen bg-slate-50 text-slate-950 dark:bg-[#131313] dark:text-[#f2efe8] dark:bg-[radial-gradient(ellipse_75%_40%_at_50%_-10%,rgba(239,211,149,0.08),transparent)] transition-colors duration-200"
+          "min-h-screen bg-slate-50 text-slate-950 dark:bg-[var(--ax-canvas)] dark:text-[color:var(--ax-ink)] transition-colors duration-200"
         )}
       >
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-slate-950 focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-medium focus:text-white focus:outline-none focus:ring-2 focus:ring-slate-950 focus:ring-offset-2 focus:ring-offset-slate-50 dark:focus:bg-[#efd395] dark:focus:text-[#131313] dark:focus:ring-[#efd395] dark:focus:ring-offset-[#131313]"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-slate-950 focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-medium focus:text-white focus:outline-none focus:ring-2 focus:ring-slate-950 focus:ring-offset-2 focus:ring-offset-slate-50 dark:focus:bg-[var(--ax-accent)] dark:focus:text-[color:var(--ax-btn-ink)] dark:focus:ring-[var(--ax-accent)] dark:focus:ring-offset-[var(--ax-canvas)]"
         >
           Skip to main content
         </a>

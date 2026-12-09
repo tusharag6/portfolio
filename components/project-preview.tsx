@@ -28,7 +28,7 @@ export default function ProjectPreview({
           onClick={() => setIsOpen(true)}
           aria-label={`Zoom ${title} screenshot`}
           className={cn(
-            "group relative block aspect-[16/10] w-full overflow-hidden rounded-xl border border-slate-200/90 dark:border-[#4b4a48]/70 bg-white dark:bg-[#1b1b1a] shadow-sm cursor-zoom-in",
+            "group relative block aspect-[16/10] w-full overflow-hidden rounded-xl border border-slate-200/90 dark:border-[var(--ax-line)]/70 bg-white dark:bg-[var(--ax-surface)] shadow-sm cursor-zoom-in",
             FOCUS_RING_WELL
           )}
         >
@@ -40,7 +40,7 @@ export default function ProjectPreview({
             sizes="(max-width: 768px) 100vw, 832px"
             className="object-contain"
           />
-          <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-slate-200/90 dark:border-[#4b4a48] bg-white/95 dark:bg-[#262625]/95 px-2.5 py-1 font-mono text-[11px] text-slate-700 dark:text-[#f2efe8] shadow-xs opacity-90 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100 transition-opacity">
+          <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-slate-200/90 dark:border-[var(--ax-line)] bg-white/95 dark:bg-[var(--ax-panel)]/95 px-2.5 py-1 font-mono text-[11px] text-slate-700 dark:text-[color:var(--ax-ink)] shadow-xs opacity-90 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100 transition-opacity">
             <ZoomIn className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Zoom</span>
           </span>

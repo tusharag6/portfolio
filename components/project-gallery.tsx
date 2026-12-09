@@ -53,7 +53,7 @@ export default function ProjectGallery({
     <>
       <Card variant="well" radius="2xl" className="mt-8 p-4 sm:p-6">
         <div className="flex items-center justify-between gap-4 mb-4">
-          <div className="flex items-center gap-2 font-mono text-xs text-slate-600 dark:text-[#a4a4a4]">
+          <div className="flex items-center gap-2 font-mono text-xs text-slate-600 dark:text-[color:var(--ax-muted)]">
             <span aria-live="polite">Screen {firstVisible} of {screens.length}</span>
             <span aria-hidden="true">·</span>
             <span>Scroll or click to zoom</span>
@@ -66,7 +66,7 @@ export default function ProjectGallery({
               disabled={!canScrollLeft}
               aria-label="Scroll screens left"
               className={cn(
-                "inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-300 dark:border-[#4b4a48]/80 bg-white dark:bg-[#262625] text-slate-700 dark:text-[#f2efe8] hover:bg-slate-50 dark:hover:bg-[#4b4a48]/50 hover:text-slate-950 dark:hover:text-[#efd395] disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer",
+                "inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-300 dark:border-[var(--ax-line)]/80 bg-white dark:bg-[var(--ax-panel)] text-slate-700 dark:text-[color:var(--ax-ink)] hover:bg-slate-50 dark:hover:bg-[var(--ax-line)]/50 hover:text-slate-950 dark:hover:text-[color:var(--ax-accent)] disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer",
                 FOCUS_RING_WELL
               )}
             >
@@ -78,7 +78,7 @@ export default function ProjectGallery({
               disabled={!canScrollRight}
               aria-label="Scroll screens right"
               className={cn(
-                "inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-300 dark:border-[#4b4a48]/80 bg-white dark:bg-[#262625] text-slate-700 dark:text-[#f2efe8] hover:bg-slate-50 dark:hover:bg-[#4b4a48]/50 hover:text-slate-950 dark:hover:text-[#efd395] disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer",
+                "inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-300 dark:border-[var(--ax-line)]/80 bg-white dark:bg-[var(--ax-panel)] text-slate-700 dark:text-[color:var(--ax-ink)] hover:bg-slate-50 dark:hover:bg-[var(--ax-line)]/50 hover:text-slate-950 dark:hover:text-[color:var(--ax-accent)] disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer",
                 FOCUS_RING_WELL
               )}
             >
@@ -112,7 +112,7 @@ export default function ProjectGallery({
                 onClick={() => setActiveIndex(index)}
                 aria-label={`Zoom ${screen.caption} screen`}
                 className={cn(
-                  "group relative block w-full overflow-hidden rounded-xl border border-slate-200/90 dark:border-[#4b4a48]/70 bg-white dark:bg-[#1b1b1a] shadow-xs cursor-zoom-in",
+                  "group relative block w-full overflow-hidden rounded-xl border border-slate-200/90 dark:border-[var(--ax-line)]/70 bg-white dark:bg-[var(--ax-surface)] shadow-xs cursor-zoom-in",
                   FOCUS_RING_BASE,
                   orientation === "portrait" ? "aspect-[9/19]" : "aspect-[16/9]"
                 )}
@@ -129,13 +129,13 @@ export default function ProjectGallery({
                   }
                   className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
                 />
-                <span className="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex h-7 w-7 items-center justify-center rounded-full border border-slate-200/90 dark:border-[#4b4a48] bg-white/95 dark:bg-[#262625]/95 text-slate-700 dark:text-[#f2efe8] shadow-xs opacity-85 sm:opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">
+                <span className="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex h-7 w-7 items-center justify-center rounded-full border border-slate-200/90 dark:border-[var(--ax-line)] bg-white/95 dark:bg-[var(--ax-panel)]/95 text-slate-700 dark:text-[color:var(--ax-ink)] shadow-xs opacity-85 sm:opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">
                   <ZoomIn className="w-3.5 h-3.5" aria-hidden="true" />
                 </span>
               </button>
-              <figcaption className="mt-2 flex items-center justify-between gap-2 font-mono text-[11px] text-slate-600 dark:text-[#a4a4a4] px-0.5">
+              <figcaption className="mt-2 flex items-center justify-between gap-2 font-mono text-[11px] text-slate-600 dark:text-[color:var(--ax-muted)] px-0.5">
                 <span className="truncate">{screen.caption}</span>
-                <span className="text-slate-600 dark:text-[#92908c] shrink-0">
+                <span className="text-slate-600 dark:text-[color:var(--ax-subtle)] shrink-0">
                   {String(index + 1).padStart(2, "0")}
                 </span>
               </figcaption>

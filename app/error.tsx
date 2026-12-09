@@ -2,9 +2,10 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import { ArrowLeft, RotateCcw } from "lucide-react";
+import { RotateCcw } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { PillButton } from "@/components/ui/pill-button";
+import { SlideArrow } from "@/components/ui/slide-arrow";
 
 export default function Error({
   error,
@@ -35,17 +36,17 @@ export default function Error({
         Error · Unexpected
       </Badge>
 
-      <h1 className="mt-5 text-3xl sm:text-4xl font-semibold tracking-tight text-slate-950 dark:text-[#f2efe8] text-balance">
+      <h1 className="mt-5 text-3xl sm:text-4xl font-semibold tracking-tight text-slate-950 dark:text-[color:var(--ax-ink)] text-balance">
         Something went wrong.
       </h1>
 
-      <p className="mt-3 text-base sm:text-lg text-slate-600 dark:text-[#a4a4a4] leading-relaxed text-pretty">
+      <p className="mt-3 text-base sm:text-lg text-slate-600 dark:text-[color:var(--ax-muted)] leading-relaxed text-pretty">
         An unexpected error interrupted rendering this page. You can try
         loading it again or head back home.
       </p>
 
       {digest && (
-        <p className="mt-3 font-mono text-xs text-slate-500 dark:text-[#92908c]">
+        <p className="mt-3 font-mono text-xs text-slate-500 dark:text-[color:var(--ax-subtle)]">
           Reference: {digest}
         </p>
       )}
@@ -63,7 +64,7 @@ export default function Error({
           }}
         >
           <RotateCcw
-            className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-rotate-45"
+            className="w-3.5 h-3.5 transition-transform duration-200 group-hover/btn:-rotate-45"
             aria-hidden="true"
           />
           Try again
@@ -71,10 +72,7 @@ export default function Error({
 
         <PillButton asChild variant="secondary" size="md">
           <Link href="/">
-            <ArrowLeft
-              className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-0.5"
-              aria-hidden="true"
-            />
+            <SlideArrow direction="left" />
             Back home
           </Link>
         </PillButton>

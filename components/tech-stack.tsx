@@ -111,7 +111,7 @@ const techStack: TechItem[] = [
     icon: (
       <svg
         viewBox="0 0 180 180"
-        className="w-9 h-9 text-slate-950 dark:text-[#f2efe8]"
+        className="w-9 h-9 text-slate-950 dark:text-[color:var(--ax-ink)]"
         aria-hidden="true"
       >
         <mask
@@ -148,10 +148,10 @@ const techStack: TechItem[] = [
             y2="160.5"
             gradientUnits="userSpaceOnUse"
           >
-            <stop className="[stop-color:#f8fafc] dark:[stop-color:#131313]" />
+            <stop className="[stop-color:#f8fafc] dark:[stop-color:var(--ax-canvas)]" />
             <stop
               offset="1"
-              className="[stop-color:#f8fafc] dark:[stop-color:#131313]"
+              className="[stop-color:#f8fafc] dark:[stop-color:var(--ax-canvas)]"
               stopOpacity="0"
             />
           </linearGradient>
@@ -163,10 +163,10 @@ const techStack: TechItem[] = [
             y2="106.875"
             gradientUnits="userSpaceOnUse"
           >
-            <stop className="[stop-color:#f8fafc] dark:[stop-color:#131313]" />
+            <stop className="[stop-color:#f8fafc] dark:[stop-color:var(--ax-canvas)]" />
             <stop
               offset="1"
-              className="[stop-color:#f8fafc] dark:[stop-color:#131313]"
+              className="[stop-color:#f8fafc] dark:[stop-color:var(--ax-canvas)]"
               stopOpacity="0"
             />
           </linearGradient>
@@ -214,7 +214,7 @@ const techStack: TechItem[] = [
     icon: (
       <svg
         viewBox="0 0 32 32"
-        className="w-9 h-9 text-slate-900 dark:text-[#f2efe8]"
+        className="w-9 h-9 text-slate-900 dark:text-[color:var(--ax-ink)]"
         aria-hidden="true"
       >
         <circle
@@ -383,10 +383,10 @@ export default function TechStack() {
       <motion.div {...SECTION_REVEAL}>
         <div className="flex items-center gap-2.5 mb-10">
           <Code2
-            className="w-5 h-5 text-slate-500 dark:text-[#a4a4a4]"
+            className="w-5 h-5 text-slate-500 dark:text-[color:var(--ax-muted)]"
             aria-hidden="true"
           />
-          <h2 className="font-semibold text-xl sm:text-2xl tracking-tight text-slate-950 dark:text-[#f2efe8]">
+          <h2 className="font-semibold text-xl sm:text-2xl tracking-tight text-slate-950 dark:text-[color:var(--ax-ink)]">
             Technical stack
           </h2>
         </div>
@@ -396,7 +396,7 @@ export default function TechStack() {
             const items = techStack.filter((item) => item.category === category);
             return (
               <div key={category}>
-                <h3 className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-[#efd395] mb-4">
+                <h3 className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-[color:var(--ax-accent)] mb-4">
                   {category}
                 </h3>
                 <motion.ul
@@ -415,7 +415,7 @@ export default function TechStack() {
                       <div className="flex h-10 w-10 items-center justify-center">
                         {item.icon}
                       </div>
-                      <span className="text-xs text-slate-600 dark:text-[#a4a4a4]">
+                      <span className="text-xs text-slate-600 dark:text-[color:var(--ax-muted)]">
                         {item.name}
                       </span>
                     </motion.li>

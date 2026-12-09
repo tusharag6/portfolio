@@ -35,10 +35,10 @@ export function renderDarkOgImage({
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px 76px",
-          backgroundColor: "#131313",
+          backgroundColor: "#090909",
           backgroundImage:
-            "radial-gradient(ellipse 80% 50% at 50% -10%, rgba(239, 211, 149, 0.14), transparent)",
-          color: "#f2efe8",
+            "radial-gradient(ellipse 80% 50% at 50% -10%, rgba(218, 92, 43, 0.14), transparent)",
+          color: "#fafafa",
           fontFamily: "system-ui, -apple-system, sans-serif",
         }}
       >
@@ -55,7 +55,7 @@ export function renderDarkOgImage({
               fontSize: 28,
               fontWeight: 700,
               letterSpacing: "-0.02em",
-              color: "#f2efe8",
+              color: "#fafafa",
             }}
           >
             ta
@@ -67,9 +67,9 @@ export function renderDarkOgImage({
                 alignItems: "center",
                 padding: "8px 18px",
                 borderRadius: "999px",
-                backgroundColor: "#262625",
-                border: "1px solid #4b4a48",
-                color: "#efd395",
+                backgroundColor: "#171717",
+                border: "1px solid #262626",
+                color: "#da5c2b",
                 fontSize: 18,
                 fontWeight: 600,
                 letterSpacing: "0.06em",
@@ -95,7 +95,7 @@ export function renderDarkOgImage({
               fontWeight: 600,
               letterSpacing: "-0.03em",
               lineHeight: 1.12,
-              color: "#f2efe8",
+              color: "#fafafa",
             }}
           >
             {title}
@@ -104,7 +104,7 @@ export function renderDarkOgImage({
             style={{
               display: "flex",
               fontSize: 28,
-              color: "#a4a4a4",
+              color: "#aaaaaa",
               lineHeight: 1.38,
             }}
           >
@@ -127,9 +127,9 @@ export function renderDarkOgImage({
                     display: "flex",
                     padding: "6px 14px",
                     borderRadius: "6px",
-                    backgroundColor: "#262625",
-                    border: "1px solid #4b4a48",
-                    color: "#f2efe8",
+                    backgroundColor: "#171717",
+                    border: "1px solid #262626",
+                    color: "#fafafa",
                     fontSize: 18,
                   }}
                 >
@@ -145,13 +145,13 @@ export function renderDarkOgImage({
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderTop: "1px solid #262625",
+            borderTop: "1px solid #171717",
             paddingTop: "24px",
             fontSize: 21,
           }}
         >
-          <span style={{ color: "#a4a4a4" }}>{metaLeft}</span>
-          <span style={{ color: "#efd395", fontWeight: 500 }}>{metaRight}</span>
+          <span style={{ color: "#aaaaaa" }}>{metaLeft}</span>
+          <span style={{ color: "#da5c2b", fontWeight: 500 }}>{metaRight}</span>
         </div>
       </div>
     ),

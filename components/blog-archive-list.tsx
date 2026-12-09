@@ -46,13 +46,13 @@ export default function BlogArchiveList({
       {unknownTag && (
         <p
           role="status"
-          className="mb-4 rounded-lg border border-slate-200/90 bg-white px-3.5 py-2.5 text-xs font-mono text-slate-600 dark:border-[#4b4a48]/60 dark:bg-[#1b1b1a] dark:text-[#a4a4a4]"
+          className="mb-4 rounded-lg border border-slate-200/90 bg-white px-3.5 py-2.5 text-xs font-mono text-slate-600 dark:border-[var(--ax-line)]/60 dark:bg-[var(--ax-surface)] dark:text-[color:var(--ax-muted)]"
         >
           No posts tagged &ldquo;{tagParam}&rdquo; — showing all posts.{" "}
           <Link
             href={{ pathname: "/blog", query: filterQuery }}
             className={cn(
-              "underline underline-offset-4 text-slate-950 dark:text-[#efd395]",
+              "underline underline-offset-4 text-slate-950 dark:text-[color:var(--ax-accent)]",
               FOCUS_RING_LINK
             )}
           >
@@ -76,11 +76,11 @@ export default function BlogArchiveList({
                   scroll={false}
                   aria-current={active ? "true" : undefined}
                   className={cn(
-                    "relative inline-flex items-center rounded-full px-3 py-1 font-mono text-xs transition-colors cursor-pointer",
+                    "relative inline-flex items-center rounded-[6px] px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer",
                     FOCUS_RING,
                     active
-                      ? "text-white dark:text-[#131313] font-medium"
-                      : "border border-slate-200 dark:border-[#4b4a48]/80 bg-white dark:bg-[#262625] text-slate-600 dark:text-[#a4a4a4] hover:text-slate-950 dark:hover:text-[#f2efe8]"
+                      ? "text-white dark:text-[color:var(--ax-btn-ink)] font-medium"
+                      : "border border-slate-200 dark:border-[var(--ax-sec-border)] bg-white dark:bg-[var(--ax-sec-bg)] text-slate-600 dark:text-[color:var(--ax-muted)] hover:text-slate-950 dark:hover:text-[color:var(--ax-ink)] dark:hover:border-[var(--ax-sec-hover-border)]"
                   )}
                 >
                   {active && (
@@ -88,7 +88,7 @@ export default function BlogArchiveList({
                       layoutId="blog-tag-pill"
                       transition={SPRING_PILL}
                       aria-hidden="true"
-                      className="absolute inset-0 rounded-full bg-slate-950 dark:bg-[#efd395]"
+                      className="absolute inset-0 rounded-[6px] bg-slate-950 dark:bg-[var(--ax-btn-bg)]"
                     />
                   )}
                   <span className="relative z-10">{label}</span>
@@ -106,7 +106,7 @@ export default function BlogArchiveList({
         variants={listVariants}
         initial="hidden"
         animate="visible"
-        className="max-w-3xl divide-y divide-slate-200/80 dark:divide-[#4b4a48]/50"
+        className="max-w-3xl divide-y divide-slate-200/80 dark:divide-[var(--ax-line)]/50"
       >
         {filteredPosts.map((post) => (
           <motion.li key={post.slug} variants={STAGGER_ITEM} className="py-6">
@@ -114,30 +114,30 @@ export default function BlogArchiveList({
               href={`/blog/${post.slug}`}
               className={cn("group block rounded-md", FOCUS_RING_LINK)}
             >
-              <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-500 dark:text-[#92908c]">
+              <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-500 dark:text-[color:var(--ax-subtle)]">
                 <time dateTime={post.date}>{formatPostDate(post.date)}</time>
                 <span aria-hidden="true">·</span>
                 <span>{post.readingTime}</span>
               </div>
 
               <div className="mt-1.5 flex items-baseline justify-between gap-4">
-                <h2 className="text-xl font-semibold tracking-tight text-slate-950 dark:text-[#f2efe8] group-hover:text-slate-700 dark:group-hover:text-[#efd395] transition-colors text-balance">
+                <h2 className="text-xl font-semibold tracking-tight text-slate-950 dark:text-[color:var(--ax-ink)] group-hover:text-slate-700 dark:group-hover:text-[color:var(--ax-accent)] transition-colors text-balance">
                   {post.title}
                 </h2>
                 <ArrowRight
-                  className="w-4 h-4 text-slate-600 dark:text-[#92908c] shrink-0 transition-transform duration-200 group-hover:text-slate-950 dark:group-hover:text-[#efd395] group-hover:translate-x-0.5"
+                  className="w-4 h-4 text-slate-600 dark:text-[color:var(--ax-subtle)] shrink-0 transition-transform duration-200 group-hover:text-slate-950 dark:group-hover:text-[color:var(--ax-accent)] group-hover:translate-x-0.5"
                   aria-hidden="true"
                 />
               </div>
 
               {post.summary && (
-                <p className="mt-2 text-sm sm:text-base text-slate-600 dark:text-[#a4a4a4] leading-relaxed text-pretty">
+                <p className="mt-2 text-sm sm:text-base text-slate-600 dark:text-[color:var(--ax-muted)] leading-relaxed text-pretty">
                   {post.summary}
                 </p>
               )}
 
               {post.tags.length > 0 && (
-                <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] text-slate-500 dark:text-[#92908c]">
+                <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] text-slate-500 dark:text-[color:var(--ax-subtle)]">
                   {post.tags.map((tag, index) => (
                     <React.Fragment key={tag}>
                       {index > 0 && <span aria-hidden="true">·</span>}

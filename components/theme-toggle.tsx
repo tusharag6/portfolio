@@ -16,14 +16,29 @@ function notifyThemeChange() {
   }
 }
 
-function readStoredTheme(): ThemeMode {
+function readSystemTheme(): ThemeMode {
+  if (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-color-scheme: dark)").matches
+  ) {
+    return "dark";
+  }
+  return "light";
+}
+
+function readExplicitTheme(): ThemeMode | null {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved === "light" || saved === "dark") return saved;
   } catch {
     // Storage can be unavailable in private browsing.
   }
-  return sessionTheme ?? "light";
+  return sessionTheme;
+}
+
+function readStoredTheme(): ThemeMode {
+  return readExplicitTheme() ?? readSystemTheme();
 }
 
 function getThemeServerSnapshot(): ThemeMode | null {
@@ -48,10 +63,24 @@ function subscribeTheme(onStoreChange: () => void) {
     }
   };
 
+  const mediaQuery =
+    typeof window.matchMedia === "function"
+      ? window.matchMedia("(prefers-color-scheme: dark)")
+      : null;
+
+  const handleSystemChange = () => {
+    if (readExplicitTheme() === null) {
+      applyTheme(readSystemTheme());
+      onStoreChange();
+    }
+  };
+
   window.addEventListener("storage", handleStorage);
+  mediaQuery?.addEventListener("change", handleSystemChange);
   return () => {
     themeListeners.delete(onStoreChange);
     window.removeEventListener("storage", handleStorage);
+    mediaQuery?.removeEventListener("change", handleSystemChange);
   };
 }
 
@@ -97,7 +126,7 @@ export default function ThemeToggle() {
     <div
       role="group"
       aria-label="Color theme"
-      className="inline-flex items-center rounded-full border border-slate-200/90 bg-slate-100/80 p-0.5 dark:border-[#4b4a48]/70 dark:bg-[#1b1b1a]"
+      className="inline-flex items-center rounded-full border border-slate-200/90 bg-slate-100/80 p-0.5 dark:border-[var(--ax-line)]/70 dark:bg-[var(--ax-surface)]"
     >
       {options.map((option) => {
         const isActive = mode === option.value;
@@ -109,15 +138,15 @@ export default function ThemeToggle() {
             aria-label={option.label}
             aria-pressed={isActive}
             title={option.label}
-            className={`relative inline-flex h-8 w-8 items-center justify-center rounded-full transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[#efd395] ${
+            className={`relative inline-flex h-8 w-8 items-center justify-center rounded-full transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[var(--ax-accent)] ${
               isActive
-                ? "text-slate-950 dark:text-[#efd395]"
-                : "text-slate-600 hover:text-slate-900 dark:text-[#92908c] dark:hover:text-[#f2efe8]"
+                ? "text-slate-950 dark:text-[color:var(--ax-accent)]"
+                : "text-slate-600 hover:text-slate-900 dark:text-[color:var(--ax-subtle)] dark:hover:text-[color:var(--ax-ink)]"
             }`}
           >
             {mode === null && (
               <span aria-hidden="true" className={option.value === "dark"
-                ? "absolute inset-0 hidden rounded-full dark:block dark:bg-[#262625]"
+                ? "absolute inset-0 hidden rounded-full dark:block dark:bg-[var(--ax-panel)]"
                 : "absolute inset-0 rounded-full bg-white dark:hidden"} />
             )}
             {isActive && (
@@ -125,7 +154,7 @@ export default function ThemeToggle() {
                 layoutId="theme-toggle-pill"
                 transition={SPRING_PILL}
                 aria-hidden="true"
-                className="absolute inset-0 rounded-full bg-white shadow-2xs dark:bg-[#262625] dark:shadow-[inset_0_1px_0_rgba(239,211,149,0.12)]"
+                className="absolute inset-0 rounded-full bg-white shadow-2xs dark:bg-[var(--ax-panel)] dark:shadow-[inset_0_1px_0_var(--ax-rim)]"
               />
             )}
             <span className="relative z-10 inline-flex items-center justify-center">

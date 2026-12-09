@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Software Engineer at Capgemini in Bangalore building full-stack web and mobile applications.",
     start_url: "/",
     display: "standalone",
-    background_color: "#131313",
-    theme_color: "#131313",
+    background_color: "#090909",
+    theme_color: "#090909",
     icons: [
       {
         src: "/favicon.ico",

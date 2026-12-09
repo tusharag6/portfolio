@@ -86,19 +86,19 @@ export default async function BlogPostPage({
               </h1>
             </header>
           ) : (
-            <header className="pb-6 border-b border-slate-200/80 dark:border-[#4b4a48]/45">
-              <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-500 dark:text-[#92908c]">
+            <header className="pb-6 border-b border-slate-200/80 dark:border-[var(--ax-line)]/45">
+              <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-500 dark:text-[color:var(--ax-subtle)]">
                 <time dateTime={post.date}>{formatPostDate(post.date)}</time>
                 <span aria-hidden="true">·</span>
                 <span>{post.readingTime}</span>
               </div>
 
-              <h1 className="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight text-slate-950 dark:text-[#f2efe8] leading-[1.15] text-balance break-words">
+              <h1 className="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight text-slate-950 dark:text-[color:var(--ax-ink)] leading-[1.15] text-balance break-words">
                 {post.title}
               </h1>
 
               {post.summary && (
-                <p className="mt-3.5 text-lg text-slate-600 dark:text-[#a4a4a4] leading-relaxed text-pretty">
+                <p className="mt-3.5 text-lg text-slate-600 dark:text-[color:var(--ax-muted)] leading-relaxed text-pretty">
                   {post.summary}
                 </p>
               )}
@@ -117,7 +117,7 @@ export default async function BlogPostPage({
                       variant="tech"
                       size="sm"
                       className={cn(
-                        "text-slate-700 dark:text-[#efd395] hover:bg-slate-200/70 dark:hover:border-[#efd395]/50 transition-colors",
+                        "text-slate-700 dark:text-[color:var(--ax-accent)] hover:bg-slate-200/70 dark:hover:border-[var(--ax-accent)]/50 transition-colors",
                         FOCUS_RING
                       )}
                     >
@@ -150,15 +150,12 @@ export default async function BlogPostPage({
 
           <nav
             aria-label="Article navigation"
-            className={cn(
-              "mt-8 pt-6 flex items-center justify-between font-mono text-xs text-slate-500 dark:text-[#a4a4a4]",
-              !editorial && "border-t border-slate-200/80 dark:border-[#4b4a48]/55"
-            )}
+            className="mt-8 pt-6 flex items-center justify-between font-mono text-xs text-slate-500 dark:text-[color:var(--ax-muted)]"
           >
             <Link
               href="/blog"
               className={cn(
-                "group inline-flex items-center gap-1.5 hover:text-slate-950 dark:hover:text-[#efd395] transition-colors",
+                "group inline-flex items-center gap-1.5 hover:text-slate-950 dark:hover:text-[color:var(--ax-accent)] transition-colors",
                 FOCUS_RING_LINK
               )}
             >
@@ -171,7 +168,7 @@ export default async function BlogPostPage({
             <Link
               href="/"
               className={cn(
-                "inline-flex items-center hover:text-slate-950 dark:hover:text-[#efd395] transition-colors",
+                "inline-flex items-center hover:text-slate-950 dark:hover:text-[color:var(--ax-accent)] transition-colors",
                 FOCUS_RING_LINK
               )}
             >

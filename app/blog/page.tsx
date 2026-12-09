@@ -30,10 +30,10 @@ export default async function BlogIndexPage({ searchParams }: PageProps<"/blog">
       <BackLink href="/">Back home</BackLink>
 
       <header className="mt-8 pb-4">
-        <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-950 dark:text-[#f2efe8] text-balance">
+        <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-950 dark:text-[color:var(--ax-ink)] text-balance">
           Blog
         </h1>
-        <p className="mt-2.5 text-base sm:text-lg text-slate-600 dark:text-[#a4a4a4] max-w-prose leading-relaxed text-pretty">
+        <p className="mt-2.5 text-base sm:text-lg text-slate-600 dark:text-[color:var(--ax-muted)] max-w-prose leading-relaxed text-pretty">
           Notes on full-stack engineering, cryptography implementations, and
           lessons from building side projects.
         </p>
