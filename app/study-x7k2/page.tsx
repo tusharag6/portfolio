@@ -11,6 +11,12 @@ export const metadata: Metadata = {
 
 export default async function RevisePage() {
   const cards = await getCards();
+  // Server-only env names (no NEXT_PUBLIC_ prefix). The browser still needs them to talk to
+  // Supabase, so they are handed to the client as props — safe: the anon key is public by design
+  // and row-level security protects the data.
+  const url = process.env.SUPABASE_URL;
+  const anonKey = process.env.SUPABASE_ANON_KEY;
+  const syncConfig = url && anonKey ? { url, anonKey } : null;
 
   return (
     <main id="main-content" tabIndex={-1} className="pt-4 pb-14 outline-none">
@@ -21,7 +27,7 @@ export default async function RevisePage() {
           DSA flashcards for short pockets of time.
         </p>
       </header>
-      <RevisionDeck cards={cards} />
+      <RevisionDeck cards={cards} syncConfig={syncConfig} />
     </main>
   );
 }

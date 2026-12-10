@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import { FOCUS_RING_CARD } from "@/components/ui/styles";
 import { PillButton } from "@/components/ui/pill-button";
 import { subscribe } from "@/lib/revision/store";
-import { getClient, syncConfigured, syncNow } from "@/lib/revision/sync";
+import { getClient, syncNow, type SyncConfig } from "@/lib/revision/sync";
 
 type Status = "idle" | "syncing" | "synced" | "error";
 
@@ -13,7 +13,7 @@ const INPUT =
   "h-8 w-full rounded-[6px] border border-slate-300 dark:border-[var(--ax-sec-border)] bg-white dark:bg-[var(--ax-sec-bg)] px-2.5 text-[13px] text-slate-950 dark:text-[color:var(--ax-ink)] placeholder:text-slate-400";
 
 /** Optional Supabase sync. Renders a one-line note when env vars are not configured. */
-export default function RevisionSync() {
+export default function RevisionSync({ config }: { config: SyncConfig | null }) {
   const [email, setEmail] = useState<string | null>(null);
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
@@ -31,7 +31,7 @@ export default function RevisionSync() {
     running.current = true;
     setStatus("syncing");
     try {
-      await syncNow();
+      await syncNow(config);
       setStatus("synced");
       setMessage("");
     } catch (e) {
@@ -48,7 +48,7 @@ export default function RevisionSync() {
 
   // Track the auth session; sync as soon as someone is signed in.
   useEffect(() => {
-    const sb = getClient();
+    const sb = getClient(config);
     if (!sb) return;
     void sb.auth.getSession().then(({ data }) => {
       const user = data.session?.user;
@@ -88,7 +88,7 @@ export default function RevisionSync() {
 
   async function signIn(e: FormEvent) {
     e.preventDefault();
-    const sb = getClient();
+    const sb = getClient(config);
     if (!sb) return;
     setStatus("syncing");
     setMessage("");
@@ -106,12 +106,12 @@ export default function RevisionSync() {
   }
 
   async function signOut() {
-    await getClient()?.auth.signOut();
+    await getClient(config)?.auth.signOut();
     setStatus("idle");
     setMessage("");
   }
 
-  if (!syncConfigured) {
+  if (!config) {
     return (
       <p className="text-sm text-slate-500 dark:text-[color:var(--ax-muted)]">
         Sync is off — progress stays in this browser. See{" "}

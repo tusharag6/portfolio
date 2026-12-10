@@ -20,7 +20,7 @@ import {
   setData,
   subscribe,
 } from "@/lib/revision/store";
-import { overwriteRemote } from "@/lib/revision/sync";
+import { overwriteRemote, type SyncConfig } from "@/lib/revision/sync";
 
 type Mode = "due" | "sprint" | "all" | "weak";
 type Sprint = { ids: string[]; done: number; tally: Record<Rating, number> };
@@ -57,7 +57,13 @@ const STRONG = "font-semibold text-slate-950 dark:text-[color:var(--ax-ink)]";
 const PANEL =
   "rounded-xl border border-slate-200 dark:border-[var(--ax-line)] bg-white dark:bg-[var(--ax-panel)]";
 
-export default function RevisionDeck({ cards }: { cards: RevisionCard[] }) {
+export default function RevisionDeck({
+  cards,
+  syncConfig,
+}: {
+  cards: RevisionCard[];
+  syncConfig: SyncConfig | null;
+}) {
   const data = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   // Lazy init is fine; handlers refresh `now` so "Again" cards re-queue immediately.
   const [now, setNow] = useState(clock);
@@ -160,7 +166,7 @@ export default function RevisionDeck({ cards }: { cards: RevisionCard[] }) {
     resetProgress();
     setSprint(null);
     setNow(clock());
-    overwriteRemote({ cards: {}, activity: {} }).catch(() => setNotice("Cleared locally; remote reset failed."));
+    overwriteRemote(syncConfig, { cards: {}, activity: {} }).catch(() => setNotice("Cleared locally; remote reset failed."));
   }
 
   useEffect(() => {
@@ -284,7 +290,7 @@ export default function RevisionDeck({ cards }: { cards: RevisionCard[] }) {
           Data &amp; sync
         </summary>
         <div className="mt-3 space-y-4">
-          <RevisionSync />
+          <RevisionSync config={syncConfig} />
           <div className="flex flex-wrap items-center gap-2">
             <PillButton variant="subtle" size="sm" onClick={exportData}>Export backup</PillButton>
             <PillButton variant="subtle" size="sm" onClick={() => importRef.current?.click()}>Import backup</PillButton>

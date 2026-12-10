@@ -1,19 +1,21 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { getSnapshot, mergeData, sameData, sanitize, setData, type AppData } from "./store";
 
-// Static references so Next can inline them at build time.
-const URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-
-/** False when the env vars are missing — the page then works purely locally. */
-export const syncConfigured = Boolean(URL && KEY);
+/** Supabase project URL + anon key, read on the server and passed down as props. */
+export type SyncConfig = { url: string; anonKey: string };
 
 const TABLE = "revise_state";
 
 let client: SupabaseClient | null = null;
-export function getClient(): SupabaseClient | null {
-  if (!syncConfigured) return null;
-  client ??= createClient(URL!, KEY!);
+let clientKey = "";
+
+export function getClient(config: SyncConfig | null): SupabaseClient | null {
+  if (!config) return null;
+  const key = `${config.url}|${config.anonKey}`;
+  if (!client || clientKey !== key) {
+    client = createClient(config.url, config.anonKey);
+    clientKey = key;
+  }
   return client;
 }
 
@@ -21,8 +23,8 @@ export function getClient(): SupabaseClient | null {
  * Two-way sync of one row per user: pull the remote copy, merge it with the local
  * copy (latest review per card wins), save locally, and push if the remote was behind.
  */
-export async function syncNow(): Promise<void> {
-  const sb = getClient();
+export async function syncNow(config: SyncConfig | null): Promise<void> {
+  const sb = getClient(config);
   if (!sb) return;
   const { data: sessionData } = await sb.auth.getSession();
   const user = sessionData.session?.user;
@@ -36,20 +38,19 @@ export async function syncNow(): Promise<void> {
   const merged = mergeData(local, remote);
 
   if (!sameData(merged, local)) setData(merged);
-  if (!row || !sameData(merged, remote)) await upsert(user.id, merged);
+  if (!row || !sameData(merged, remote)) await upsert(sb, user.id, merged);
 }
 
 /** Used by "Reset progress": overwrite the remote copy instead of merging. */
-export async function overwriteRemote(data: AppData): Promise<void> {
-  const sb = getClient();
+export async function overwriteRemote(config: SyncConfig | null, data: AppData): Promise<void> {
+  const sb = getClient(config);
   if (!sb) return;
   const { data: sessionData } = await sb.auth.getSession();
   const user = sessionData.session?.user;
-  if (user) await upsert(user.id, data);
+  if (user) await upsert(sb, user.id, data);
 }
 
-async function upsert(userId: string, data: AppData) {
-  const sb = getClient()!;
+async function upsert(sb: SupabaseClient, userId: string, data: AppData) {
   const { error } = await sb
     .from(TABLE)
     .upsert({ user_id: userId, data, updated_at: new Date().toISOString() });
