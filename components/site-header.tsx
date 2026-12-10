@@ -21,7 +21,7 @@ export default function SiteHeader() {
       initial={{ opacity: 0, y: -6 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.36, ease: EASE_FLUID }}
-      className="pt-8 md:pt-14 pb-8 flex flex-wrap items-center justify-between gap-1 sm:gap-4"
+      className="pt-8 md:pt-14 pb-8 flex items-center justify-between gap-4"
     >
       <Link
         href="/"
@@ -33,10 +33,10 @@ export default function SiteHeader() {
       >
         ta
       </Link>
-      <div className="flex items-center justify-end gap-1.5 sm:gap-6">
+      <div className="flex items-center justify-end gap-6">
         <nav
           aria-label="Primary"
-          className="flex items-center gap-1.5 sm:gap-6 text-xs font-mono text-slate-500 dark:text-[color:var(--ax-muted)]"
+          className="flex items-center gap-6 text-xs font-mono text-slate-500 dark:text-[color:var(--ax-muted)]"
         >
           {navItems.map((item) => (
             <Link
@@ -49,7 +49,8 @@ export default function SiteHeader() {
                   : undefined
               }
               className={cn(
-                "inline-flex items-center aria-[current]:underline underline-offset-4 aria-[current]:text-slate-950 dark:aria-[current]:text-[color:var(--ax-accent)] hover:text-slate-950 dark:hover:text-[color:var(--ax-ink)] transition-colors",
+                "min-h-10 items-center aria-[current]:underline underline-offset-4 aria-[current]:text-slate-950 dark:aria-[current]:text-[color:var(--ax-accent)] hover:text-slate-950 dark:hover:text-[color:var(--ax-ink)] transition-colors",
+                item.href === "/blog" ? "inline-flex" : "hidden sm:inline-flex",
                 FOCUS_RING_LINK
               )}
             >

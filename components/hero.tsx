@@ -52,8 +52,14 @@ export default function Hero() {
               <motion.button
                 type="button"
                 whileTap={{ scale: 0.97 }}
-                onClick={() => copy(SITE_EMAIL)}
-                aria-label={copied ? "Email copied" : "Copy my email address"}
+                onClick={() => {
+                  if (window.matchMedia("(max-width: 639px)").matches) {
+                    window.location.href = `mailto:${SITE_EMAIL}`;
+                  } else {
+                    void copy(SITE_EMAIL);
+                  }
+                }}
+                aria-label={copied ? "Email copied" : "Email me"}
               >
                 <AnimatePresence mode="wait" initial={false}>
                   {copied ? (
@@ -76,7 +82,8 @@ export default function Hero() {
                       exit={{ opacity: 0, y: -3 }}
                       transition={{ duration: 0.15 }}
                     >
-                      Copy my email
+                      <span className="sm:hidden">Email me</span>
+                      <span className="hidden sm:inline">Copy my email</span>
                     </motion.span>
                   )}
                 </AnimatePresence>
@@ -107,7 +114,7 @@ export default function Hero() {
               </a>
             </PillButton>
 
-            <div className="flex items-center gap-3.5 pl-1">
+            <div className="flex shrink-0 items-center gap-4">
               {SOCIAL_ORDER.map((id) => {
                 const item = SOCIAL_LINKS[id];
                 return (
@@ -119,7 +126,7 @@ export default function Hero() {
                     aria-label={item.label}
                     title={item.name}
                     className={cn(
-                      "inline-flex items-center justify-center text-slate-500 hover:text-slate-950 dark:text-[color:var(--ax-muted)] dark:hover:text-[color:var(--ax-accent)] transition-colors",
+                      "inline-flex min-h-10 min-w-10 items-center justify-center text-slate-500 hover:text-slate-950 dark:text-[color:var(--ax-muted)] dark:hover:text-[color:var(--ax-accent)] transition-colors",
                       FOCUS_RING_LINK
                     )}
                   >

@@ -193,7 +193,7 @@ export default function Footer() {
         viewport={{ once: true, amount: 0.25 }}
         className="flex flex-col items-center"
       >
-        <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5">
+        <div className="mt-5 grid grid-cols-2 items-center gap-x-6 gap-y-2 sm:flex sm:flex-wrap sm:justify-center">
           {SOCIAL_ORDER.map((id) => {
             const item = SOCIAL_LINKS[id];
             return (
@@ -204,7 +204,7 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 aria-label={item.label}
                 className={cn(
-                  "inline-flex items-center gap-1.5 text-sm text-slate-500 dark:text-[color:var(--ax-muted)] hover:text-slate-950 dark:hover:text-[color:var(--ax-accent)] transition-colors",
+                  "inline-flex min-h-10 items-center gap-1.5 text-sm text-slate-500 dark:text-[color:var(--ax-muted)] hover:text-slate-950 dark:hover:text-[color:var(--ax-accent)] transition-colors",
                   FOCUS_RING_LINK
                 )}
               >
@@ -216,10 +216,16 @@ export default function Footer() {
 
           <button
             type="button"
-            onClick={() => copy(SITE_EMAIL)}
-            aria-label={copied ? "Email copied" : "Copy email address"}
+            onClick={() => {
+                  if (window.matchMedia("(max-width: 639px)").matches) {
+                    window.location.href = `mailto:${SITE_EMAIL}`;
+                  } else {
+                    void copy(SITE_EMAIL);
+                  }
+                }}
+            aria-label={copied ? "Email copied" : "Email me"}
             className={cn(
-              "inline-flex items-center gap-1.5 text-sm text-slate-500 dark:text-[color:var(--ax-muted)] hover:text-slate-950 dark:hover:text-[color:var(--ax-accent)] transition-colors cursor-pointer",
+              "inline-flex min-h-10 items-center gap-1.5 text-sm text-slate-500 dark:text-[color:var(--ax-muted)] hover:text-slate-950 dark:hover:text-[color:var(--ax-accent)] transition-colors cursor-pointer",
               FOCUS_RING_LINK
             )}
           >

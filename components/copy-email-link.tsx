@@ -18,7 +18,13 @@ export default function CopyEmailLink({
     <>
       <button
         type="button"
-        onClick={() => copy(SITE_EMAIL)}
+        onClick={() => {
+                  if (window.matchMedia("(max-width: 639px)").matches) {
+                    window.location.href = `mailto:${SITE_EMAIL}`;
+                  } else {
+                    void copy(SITE_EMAIL);
+                  }
+                }}
         className={cn("inline-flex items-center gap-1 cursor-pointer", INLINE_LINK)}
       >
         {copied ? (
