@@ -1,6 +1,6 @@
 ---
 title: "LRU Cache"
-topic: "Design"
+topic: "Stack & Queue"
 difficulty: Medium
 url: https://leetcode.com/problems/lru-cache/
 time: "O(1) per op"

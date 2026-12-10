@@ -1,6 +1,6 @@
 ---
 title: "3Sum"
-topic: "Two Pointers"
+topic: "Arrays"
 difficulty: Medium
 url: https://leetcode.com/problems/3sum/
 time: "O(n²)"

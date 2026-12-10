@@ -1,6 +1,6 @@
 ---
 title: "Best Time to Buy and Sell Stock"
-topic: "Greedy / One Pass"
+topic: "Arrays"
 difficulty: Easy
 url: https://leetcode.com/problems/best-time-to-buy-and-sell-stock/
 time: "O(n)"

@@ -1,6 +1,6 @@
 ---
 title: "Valid Parentheses"
-topic: "Stack"
+topic: "Stack & Queue"
 difficulty: Easy
 url: https://leetcode.com/problems/valid-parentheses/
 time: "O(n)"

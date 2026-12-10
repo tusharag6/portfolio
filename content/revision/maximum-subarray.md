@@ -1,6 +1,6 @@
 ---
 title: "Maximum Subarray (Kadane)"
-topic: "Dynamic Programming"
+topic: "Arrays"
 difficulty: Medium
 url: https://leetcode.com/problems/maximum-subarray/
 time: "O(n)"

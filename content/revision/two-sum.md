@@ -1,6 +1,6 @@
 ---
 title: "Two Sum"
-topic: "Hash Map"
+topic: "Arrays"
 difficulty: Easy
 url: https://leetcode.com/problems/two-sum/
 time: "O(n)"
