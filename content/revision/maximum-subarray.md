@@ -25,9 +25,13 @@ Initialising best to 0 breaks arrays that are all negative.
 
 ## Solution
 
-```python
-cur = best = nums[0]
-for x in nums[1:]:
-    cur = max(x, cur + x)
-    best = max(best, cur)
+```cpp
+int maxSubArray(vector<int>& nums) {
+    int cur = nums[0], best = nums[0];
+    for (int i = 1; i < (int)nums.size(); i++) {
+        cur = max(nums[i], cur + nums[i]);
+        best = max(best, cur);
+    }
+    return best;
+}
 ```

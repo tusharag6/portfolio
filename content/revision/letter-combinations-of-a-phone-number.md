@@ -22,13 +22,21 @@ One level of recursion per digit; branch over that digit's letters.
 
 ## Solution
 
-```python
-m = {"2":"abc","3":"def","4":"ghi","5":"jkl","6":"mno","7":"pqrs","8":"tuv","9":"wxyz"}
-out = []
-def go(i, cur):
-    if i == len(digits):
-        out.append(cur); return
-    for ch in m[digits[i]]:
-        go(i + 1, cur + ch)
-if digits: go(0, "")
+```cpp
+vector<string> letterCombinations(string digits) {
+    if (digits.empty()) return {};
+    static const vector<string> m = {"", "", "abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz"};
+    vector<string> out;
+    string cur;
+    function<void(int)> go = [&](int i) {
+        if (i == (int)digits.size()) { out.push_back(cur); return; }
+        for (char ch : m[digits[i] - '0']) {
+            cur.push_back(ch);
+            go(i + 1);
+            cur.pop_back();
+        }
+    };
+    go(0);
+    return out;
+}
 ```

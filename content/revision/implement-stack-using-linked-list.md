@@ -20,12 +20,24 @@ The head is the top: push and pop both work at the head in O(1).
 
 ## Solution
 
-```python
-class Node:
-    def __init__(self, val, nxt=None): self.val, self.next = val, nxt
-class Stack:
-    def __init__(self): self.head = None
-    def push(self, x): self.head = Node(x, self.head)
-    def pop(self):
-        v = self.head.val; self.head = self.head.next; return v
+```cpp
+struct Node {
+    int val;
+    Node* next;
+    Node(int v, Node* n = nullptr) : val(v), next(n) {}
+};
+
+class Stack {
+    Node* head = nullptr;
+public:
+    void push(int x) { head = new Node(x, head); }
+    int pop() {
+        Node* t = head;
+        int v = t->val;
+        head = head->next;
+        delete t;
+        return v;
+    }
+    bool empty() { return head == nullptr; }
+};
 ```

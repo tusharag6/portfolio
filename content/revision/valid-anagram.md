@@ -25,7 +25,12 @@ For Unicode input use a hash map instead of a fixed 26-slot array.
 
 ## Solution
 
-```python
-from collections import Counter
-return Counter(s) == Counter(t)
+```cpp
+bool isAnagram(string s, string t) {
+    if (s.size() != t.size()) return false;
+    int cnt[26] = {0};
+    for (char c : s) cnt[c - 'a']++;
+    for (char c : t) if (--cnt[c - 'a'] < 0) return false;
+    return true;
+}
 ```

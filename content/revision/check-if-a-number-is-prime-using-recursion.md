@@ -23,11 +23,11 @@ Stopping at `d*d > n` is what makes it O(√n) instead of O(n).
 
 ## Solution
 
-```python
-def prime(n):
-    def check(d):
-        if d * d > n: return True
-        if n % d == 0: return False
-        return check(d + 1)
-    return n >= 2 and check(2)
+```cpp
+bool check(int n, int d) {
+    if ((long long)d * d > n) return true;
+    if (n % d == 0) return false;
+    return check(n, d + 1);
+}
+bool isPrime(int n) { return n >= 2 && check(n, 2); }
 ```

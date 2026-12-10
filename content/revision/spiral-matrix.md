@@ -26,16 +26,24 @@ The two guard checks before the bottom/left passes prevent double-counting on si
 
 ## Solution
 
-```python
-top, bot, left, right = 0, len(m) - 1, 0, len(m[0]) - 1
-out = []
-while top <= bot and left <= right:
-    out += m[top][left:right + 1]; top += 1
-    for r in range(top, bot + 1): out.append(m[r][right])
-    right -= 1
-    if top <= bot:
-        out += m[bot][left:right + 1][::-1]; bot -= 1
-    if left <= right:
-        for r in range(bot, top - 1, -1): out.append(m[r][left])
-        left += 1
+```cpp
+vector<int> spiralOrder(vector<vector<int>>& m) {
+    int top = 0, bot = m.size() - 1, left = 0, right = m[0].size() - 1;
+    vector<int> out;
+    while (top <= bot && left <= right) {
+        for (int c = left; c <= right; c++) out.push_back(m[top][c]);
+        top++;
+        for (int r = top; r <= bot; r++) out.push_back(m[r][right]);
+        right--;
+        if (top <= bot) {
+            for (int c = right; c >= left; c--) out.push_back(m[bot][c]);
+            bot--;
+        }
+        if (left <= right) {
+            for (int r = bot; r >= top; r--) out.push_back(m[r][left]);
+            left++;
+        }
+    }
+    return out;
+}
 ```

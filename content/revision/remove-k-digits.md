@@ -26,12 +26,17 @@ Leading zeros and the all-removed case ("0") are the usual failures.
 
 ## Solution
 
-```python
-st = []
-for d in num:
-    while k and st and st[-1] > d:
-        st.pop(); k -= 1
-    st.append(d)
-if k: st = st[:-k]
-return "".join(st).lstrip("0") or "0"
+```cpp
+string removeKdigits(string num, int k) {
+    string st;
+    for (char d : num) {
+        while (k && !st.empty() && st.back() > d) { st.pop_back(); k--; }
+        st.push_back(d);
+    }
+    st.resize(st.size() - k);                        // drop leftover k digits from the end
+    int i = 0;
+    while (i < (int)st.size() && st[i] == '0') i++;  // strip leading zeros
+    st = st.substr(i);
+    return st.empty() ? "0" : st;
+}
 ```

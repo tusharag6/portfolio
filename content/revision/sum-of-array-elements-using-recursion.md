@@ -19,7 +19,8 @@ Walk an index: `sum(i) = a[i] + sum(i+1)`, base at `i == n`.
 
 ## Solution
 
-```python
-def f(i):
-    return 0 if i == len(a) else a[i] + f(i + 1)
+```cpp
+long long sumRec(vector<int>& a, int i) {
+    return i == (int)a.size() ? 0 : a[i] + sumRec(a, i + 1);
+}
 ```

@@ -26,20 +26,29 @@ Skip duplicates at all four positions. Sums can overflow in fixed-width ints —
 
 ## Solution
 
-```python
-nums.sort(); out = []
-for i in range(n - 3):
-    if i and nums[i] == nums[i - 1]: continue
-    for j in range(i + 1, n - 2):
-        if j > i + 1 and nums[j] == nums[j - 1]: continue
-        l, r = j + 1, n - 1
-        while l < r:
-            s = nums[i] + nums[j] + nums[l] + nums[r]
-            if s < target: l += 1
-            elif s > target: r -= 1
-            else:
-                out.append([nums[i], nums[j], nums[l], nums[r]])
-                l += 1; r -= 1
-                while l < r and nums[l] == nums[l - 1]: l += 1
-                while l < r and nums[r] == nums[r + 1]: r -= 1
+```cpp
+vector<vector<int>> fourSum(vector<int>& nums, int target) {
+    int n = nums.size();
+    sort(nums.begin(), nums.end());
+    vector<vector<int>> out;
+    for (int i = 0; i < n - 3; i++) {
+        if (i && nums[i] == nums[i - 1]) continue;
+        for (int j = i + 1; j < n - 2; j++) {
+            if (j > i + 1 && nums[j] == nums[j - 1]) continue;
+            int l = j + 1, r = n - 1;
+            while (l < r) {
+                long long s = (long long)nums[i] + nums[j] + nums[l] + nums[r];
+                if (s < target) l++;
+                else if (s > target) r--;
+                else {
+                    out.push_back({nums[i], nums[j], nums[l], nums[r]});
+                    l++; r--;
+                    while (l < r && nums[l] == nums[l - 1]) l++;
+                    while (l < r && nums[r] == nums[r + 1]) r--;
+                }
+            }
+        }
+    }
+    return out;
+}
 ```

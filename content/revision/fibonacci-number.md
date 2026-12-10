@@ -21,9 +21,11 @@ The naive recursion recomputes the same subproblems — memoise (or iterate) to 
 
 ## Solution
 
-```python
-from functools import lru_cache
-@lru_cache(None)
-def fib(n):
-    return n if n < 2 else fib(n - 1) + fib(n - 2)
+```cpp
+int fib(int n, vector<int>& memo) {
+    if (n < 2) return n;
+    if (memo[n] != -1) return memo[n];
+    return memo[n] = fib(n - 1, memo) + fib(n - 2, memo);
+}
+// call: vector<int> memo(n + 1, -1); fib(n, memo);
 ```

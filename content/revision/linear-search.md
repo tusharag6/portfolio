@@ -24,9 +24,10 @@ If the array is sorted, binary search is the answer instead.
 
 ## Solution
 
-```python
-for i, x in enumerate(a):
-    if x == target:
-        return i
-return -1
+```cpp
+int linearSearch(vector<int>& a, int target) {
+    for (int i = 0; i < (int)a.size(); i++)
+        if (a[i] == target) return i;
+    return -1;
+}
 ```

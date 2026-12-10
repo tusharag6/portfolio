@@ -26,21 +26,22 @@ Binary search over the shorter array guarantees `j` stays in range.
 
 ## Solution
 
-```python
-A, B = (a, b) if len(a) <= len(b) else (b, a)
-n, m = len(A), len(B)
-lo, hi, half = 0, n, (n + m + 1) // 2
-inf = float("inf")
-while lo <= hi:
-    i = (lo + hi) // 2
-    j = half - i
-    aL = A[i - 1] if i else -inf
-    aR = A[i] if i < n else inf
-    bL = B[j - 1] if j else -inf
-    bR = B[j] if j < m else inf
-    if aL <= bR and bL <= aR:
-        if (n + m) % 2: return max(aL, bL)
-        return (max(aL, bL) + min(aR, bR)) / 2
-    if aL > bR: hi = i - 1
-    else: lo = i + 1
+```cpp
+double findMedianSortedArrays(vector<int>& a, vector<int>& b) {
+    if (a.size() > b.size()) return findMedianSortedArrays(b, a);
+    int n = a.size(), m = b.size(), half = (n + m + 1) / 2;
+    int lo = 0, hi = n;
+    while (lo <= hi) {
+        int i = (lo + hi) / 2, j = half - i;
+        int aL = i ? a[i - 1] : INT_MIN, aR = i < n ? a[i] : INT_MAX;
+        int bL = j ? b[j - 1] : INT_MIN, bR = j < m ? b[j] : INT_MAX;
+        if (aL <= bR && bL <= aR) {
+            if ((n + m) % 2) return max(aL, bL);
+            return ((double)max(aL, bL) + min(aR, bR)) / 2;
+        }
+        if (aL > bR) hi = i - 1;
+        else lo = i + 1;
+    }
+    return 0;
+}
 ```

@@ -26,12 +26,12 @@ Right rotation by k is the same as left rotation by `n - k`. Forgetting `k %= n`
 
 ## Solution
 
-```python
-def rev(l, r):
-    while l < r:
-        a[l], a[r] = a[r], a[l]
-        l += 1; r -= 1
-
-k %= n
-rev(0, k - 1); rev(k, n - 1); rev(0, n - 1)
+```cpp
+void rotateLeft(vector<int>& a, int k) {
+    int n = a.size();
+    k %= n;
+    reverse(a.begin(), a.begin() + k);
+    reverse(a.begin() + k, a.end());
+    reverse(a.begin(), a.end());
+}
 ```

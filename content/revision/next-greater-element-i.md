@@ -22,11 +22,16 @@ Monotonic decreasing stack over `nums2`: an element is popped exactly when its n
 
 ## Solution
 
-```python
-nxt, st = {}, []
-for x in nums2:
-    while st and st[-1] < x:
-        nxt[st.pop()] = x
-    st.append(x)
-return [nxt.get(x, -1) for x in nums1]
+```cpp
+vector<int> nextGreaterElement(vector<int>& nums1, vector<int>& nums2) {
+    unordered_map<int, int> nxt;
+    stack<int> st;
+    for (int x : nums2) {
+        while (!st.empty() && st.top() < x) { nxt[st.top()] = x; st.pop(); }
+        st.push(x);
+    }
+    vector<int> res;
+    for (int x : nums1) res.push_back(nxt.count(x) ? nxt[x] : -1);
+    return res;
+}
 ```

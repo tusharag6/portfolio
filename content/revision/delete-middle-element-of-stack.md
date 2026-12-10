@@ -20,11 +20,12 @@ Recurse down tracking the index; when the current depth is the middle, skip it, 
 
 ## Solution
 
-```python
-def delete_mid(st, cur, size):
-    if cur == size // 2:
-        st.pop(); return
-    x = st.pop()
-    delete_mid(st, cur + 1, size)
-    st.append(x)
+```cpp
+void deleteMid(stack<int>& st, int cur, int size) {
+    if (cur == size / 2) { st.pop(); return; }
+    int x = st.top(); st.pop();
+    deleteMid(st, cur + 1, size);
+    st.push(x);
+}
+// call: deleteMid(st, 0, st.size())
 ```

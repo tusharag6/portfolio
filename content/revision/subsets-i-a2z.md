@@ -25,12 +25,10 @@ Copy the path (`path[:]`) when recording — otherwise every entry aliases the s
 
 ## Solution
 
-```python
-out, path = [], []
-def go(i):
-    if i == len(a):
-        out.append(path[:]); return
-    go(i + 1)
-    path.append(a[i]); go(i + 1); path.pop()
-go(0)
+```cpp
+void go(int i, vector<int>& a, vector<int>& path, vector<vector<int>>& out) {
+    if (i == (int)a.size()) { out.push_back(path); return; }
+    go(i + 1, a, path, out);
+    path.push_back(a[i]); go(i + 1, a, path, out); path.pop_back();
+}
 ```

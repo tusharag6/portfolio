@@ -20,9 +20,10 @@ Save the first element, shift everything left, drop the saved one at the end.
 
 ## Solution
 
-```python
-first = a[0]
-for i in range(1, len(a)):
-    a[i - 1] = a[i]
-a[-1] = first
+```cpp
+void rotateLeftByOne(vector<int>& a) {
+    int first = a[0];
+    for (int i = 1; i < (int)a.size(); i++) a[i - 1] = a[i];
+    a.back() = first;
+}
 ```

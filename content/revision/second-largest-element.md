@@ -25,12 +25,13 @@ Duplicates of the maximum must not become the second largest — the strict `x <
 
 ## Solution
 
-```python
-largest = second = float("-inf")
-for x in a:
-    if x > largest:
-        second, largest = largest, x
-    elif largest > x > second:
-        second = x
-return -1 if second == float("-inf") else second
+```cpp
+int secondLargest(vector<int>& a) {
+    long long largest = LLONG_MIN, second = LLONG_MIN;
+    for (int x : a) {
+        if (x > largest) { second = largest; largest = x; }
+        else if (x < largest && x > second) second = x;
+    }
+    return second == LLONG_MIN ? -1 : (int)second;
+}
 ```

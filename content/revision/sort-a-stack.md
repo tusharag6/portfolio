@@ -19,17 +19,18 @@ Pop everything recursively, then insert each element back into its correct *sort
 
 ## Solution
 
-```python
-def insert_sorted(st, x):
-    if not st or st[-1] <= x:
-        st.append(x); return
-    t = st.pop()
-    insert_sorted(st, x)
-    st.append(t)
+```cpp
+void insertSorted(stack<int>& st, int x) {
+    if (st.empty() || st.top() <= x) { st.push(x); return; }
+    int t = st.top(); st.pop();
+    insertSorted(st, x);
+    st.push(t);
+}
 
-def sort(st):
-    if not st: return
-    x = st.pop()
-    sort(st)
-    insert_sorted(st, x)
+void sortStack(stack<int>& st) {
+    if (st.empty()) return;
+    int x = st.top(); st.pop();
+    sortStack(st);
+    insertSorted(st, x);
+}
 ```

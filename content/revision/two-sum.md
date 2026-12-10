@@ -25,10 +25,14 @@ Check the map before inserting, so an element can't pair with itself.
 
 ## Solution
 
-```python
-seen = {}
-for i, x in enumerate(nums):
-    if target - x in seen:
-        return [seen[target - x], i]
-    seen[x] = i
+```cpp
+vector<int> twoSum(vector<int>& nums, int target) {
+    unordered_map<int, int> seen;
+    for (int i = 0; i < (int)nums.size(); i++) {
+        auto it = seen.find(target - nums[i]);
+        if (it != seen.end()) return {it->second, i};
+        seen[nums[i]] = i;
+    }
+    return {};
+}
 ```

@@ -20,9 +20,9 @@ Two pointers swapping inward — the iterative counterpart of the recursive vers
 
 ## Solution
 
-```python
-l, r = 0, len(s) - 1
-while l < r:
-    s[l], s[r] = s[r], s[l]
-    l += 1; r -= 1
+```cpp
+void reverseString(vector<char>& s) {
+    int l = 0, r = (int)s.size() - 1;
+    while (l < r) swap(s[l++], s[r--]);
+}
 ```

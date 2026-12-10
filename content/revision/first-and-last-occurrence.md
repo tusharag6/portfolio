@@ -20,10 +20,11 @@ First = lower bound; last = upper bound − 1; verify the value actually matches
 
 ## Solution
 
-```python
-import bisect
-first = bisect.bisect_left(nums, target)
-if first == len(nums) or nums[first] != target:
-    return [-1, -1]
-return [first, bisect.bisect_right(nums, target) - 1]
+```cpp
+vector<int> searchRange(vector<int>& nums, int target) {
+    int first = lower_bound(nums.begin(), nums.end(), target) - nums.begin();
+    if (first == (int)nums.size() || nums[first] != target) return {-1, -1};
+    int last = (int)(upper_bound(nums.begin(), nums.end(), target) - nums.begin()) - 1;
+    return {first, last};
+}
 ```

@@ -21,13 +21,18 @@ Monotonic stack of `(price, span)`; pop smaller-or-equal prices and absorb their
 
 ## Solution
 
-```python
-class StockSpanner:
-    def __init__(self): self.st = []
-    def next(self, price):
-        span = 1
-        while self.st and self.st[-1][0] <= price:
-            span += self.st.pop()[1]
-        self.st.append((price, span))
-        return span
+```cpp
+class StockSpanner {
+    stack<pair<int, int>> st;              // {price, span}
+public:
+    int next(int price) {
+        int span = 1;
+        while (!st.empty() && st.top().first <= price) {
+            span += st.top().second;
+            st.pop();
+        }
+        st.push({price, span});
+        return span;
+    }
+};
 ```

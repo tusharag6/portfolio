@@ -25,10 +25,12 @@ Negating `n = -2³¹` overflows in 32-bit — widen to 64-bit first.
 
 ## Solution
 
-```python
-def power(x, n):
-    if n < 0: return power(1 / x, -n)
-    if n == 0: return 1
-    half = power(x, n // 2)
-    return half * half * (x if n % 2 else 1)
+```cpp
+double power(double x, long long n) {
+    if (n < 0) return power(1 / x, -n);
+    if (n == 0) return 1;
+    double half = power(x, n / 2);
+    return (n % 2) ? half * half * x : half * half;
+}
+double myPow(double x, int n) { return power(x, n); }
 ```

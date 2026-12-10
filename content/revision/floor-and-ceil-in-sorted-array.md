@@ -23,10 +23,12 @@ Handle both ends: no ceil beyond the max, no floor below the min.
 
 ## Solution
 
-```python
-import bisect
-i = bisect.bisect_left(a, x)
-j = bisect.bisect_right(a, x) - 1
-ceil_ = a[i] if i < len(a) else -1
-floor_ = a[j] if j >= 0 else -1
+```cpp
+pair<int, int> floorCeil(vector<int>& a, int x) {
+    int i = lower_bound(a.begin(), a.end(), x) - a.begin();
+    int j = (int)(upper_bound(a.begin(), a.end(), x) - a.begin()) - 1;
+    int ceilV = i < (int)a.size() ? a[i] : -1;
+    int floorV = j >= 0 ? a[j] : -1;
+    return {floorV, ceilV};
+}
 ```

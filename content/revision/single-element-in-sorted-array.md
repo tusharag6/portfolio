@@ -21,12 +21,15 @@ Before the single element pairs start at even indices; after it they start at od
 
 ## Solution
 
-```python
-lo, hi = 0, len(a) - 1
-while lo < hi:
-    mid = (lo + hi) // 2
-    mid -= mid % 2
-    if a[mid] == a[mid + 1]: lo = mid + 2
-    else: hi = mid
-return a[lo]
+```cpp
+int singleNonDuplicate(vector<int>& a) {
+    int lo = 0, hi = (int)a.size() - 1;
+    while (lo < hi) {
+        int mid = lo + (hi - lo) / 2;
+        mid -= mid % 2;                              // make mid even
+        if (a[mid] == a[mid + 1]) lo = mid + 2;
+        else hi = mid;
+    }
+    return a[lo];
+}
 ```

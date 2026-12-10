@@ -25,11 +25,11 @@ Only works because the array is sorted — duplicates are adjacent.
 
 ## Solution
 
-```python
-i = 0
-for j in range(1, len(a)):
-    if a[j] != a[i]:
-        i += 1
-        a[i] = a[j]
-return i + 1
+```cpp
+int removeDuplicates(vector<int>& a) {
+    int i = 0;
+    for (int j = 1; j < (int)a.size(); j++)
+        if (a[j] != a[i]) a[++i] = a[j];
+    return i + 1;
+}
 ```

@@ -24,6 +24,8 @@ Keep the length check: without it `goal = "a"` would pass for `s = "ab"` because
 
 ## Solution
 
-```python
-return len(s) == len(goal) and goal in s + s
+```cpp
+bool rotateString(string s, string goal) {
+    return s.size() == goal.size() && (s + s).find(goal) != string::npos;
+}
 ```

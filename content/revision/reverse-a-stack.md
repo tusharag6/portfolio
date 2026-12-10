@@ -23,17 +23,18 @@ Two recursions: pop everything, then insert each element at the bottom while unw
 
 ## Solution
 
-```python
-def insert_bottom(st, x):
-    if not st:
-        st.append(x); return
-    t = st.pop()
-    insert_bottom(st, x)
-    st.append(t)
+```cpp
+void insertBottom(stack<int>& st, int x) {
+    if (st.empty()) { st.push(x); return; }
+    int t = st.top(); st.pop();
+    insertBottom(st, x);
+    st.push(t);
+}
 
-def reverse(st):
-    if not st: return
-    x = st.pop()
-    reverse(st)
-    insert_bottom(st, x)
+void reverseStack(stack<int>& st) {
+    if (st.empty()) return;
+    int x = st.top(); st.pop();
+    reverseStack(st);
+    insertBottom(st, x);
+}
 ```

@@ -20,10 +20,10 @@ Two pointers: `j` marks the next slot for a non-zero element.
 
 ## Solution
 
-```python
-j = 0
-for i in range(len(a)):
-    if a[i] != 0:
-        a[i], a[j] = a[j], a[i]
-        j += 1
+```cpp
+void moveZeroes(vector<int>& a) {
+    int j = 0;
+    for (int i = 0; i < (int)a.size(); i++)
+        if (a[i] != 0) swap(a[i], a[j++]);
+}
 ```

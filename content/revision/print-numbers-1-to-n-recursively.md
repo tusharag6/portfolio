@@ -24,9 +24,10 @@ Where the print sits (before vs after the call) decides ascending vs descending 
 
 ## Solution
 
-```python
-def go(n):
-    if n == 0: return
-    go(n - 1)
-    print(n)
+```cpp
+void go(int n) {
+    if (n == 0) return;
+    go(n - 1);
+    cout << n << endl;
+}
 ```

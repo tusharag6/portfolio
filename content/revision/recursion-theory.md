@@ -18,7 +18,7 @@ Every recursive solution = base case + a smaller subproblem + combining the resu
 2. **Recursive case** — call yourself on a strictly smaller input.
 3. Each call gets a stack frame; space is O(max depth), even if nothing else is allocated.
 4. Draw the recursion tree: time ≈ (number of nodes) × (work per node).
-5. Tail recursion doesn't remove the frame in most languages (Python, Java).
+5. Tail recursion is not guaranteed to reuse the frame in C++ — do not rely on it.
 
 ## Watch out
 

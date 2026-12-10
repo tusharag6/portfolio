@@ -20,13 +20,14 @@ Single pass with a running accumulator.
 
 ## Watch out
 
-Use a wide integer type in languages with overflow (Python is fine).
+Use `long long` for the accumulator — `int` overflows on large inputs.
 
 ## Solution
 
-```python
-total = 0
-for x in nums:
-    total += x
-return total
+```cpp
+long long sumArray(vector<int>& nums) {
+    long long total = 0;
+    for (int x : nums) total += x;
+    return total;
+}
 ```

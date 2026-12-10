@@ -21,7 +21,10 @@ Expected sum minus actual sum — or XOR everything with the indices.
 
 ## Solution
 
-```python
-n = len(nums)
-return n * (n + 1) // 2 - sum(nums)
+```cpp
+int missingNumber(vector<int>& nums) {
+    int x = nums.size();
+    for (int i = 0; i < (int)nums.size(); i++) x ^= i ^ nums[i];
+    return x;
+}
 ```

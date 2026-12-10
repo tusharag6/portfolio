@@ -25,14 +25,20 @@ Break ties asymmetrically (strict on one side, non-strict on the other) so equal
 
 ## Solution
 
-```python
-n, st, ans = len(a), [], 0
-for i in range(n + 1):
-    cur = a[i] if i < n else float("-inf")
-    while st and a[st[-1]] > cur:
-        mid = st.pop()
-        left = st[-1] if st else -1
-        ans += a[mid] * (mid - left) * (i - mid)
-    st.append(i)
-return ans % (10**9 + 7)
+```cpp
+int sumSubarrayMins(vector<int>& a) {
+    const int MOD = 1e9 + 7;
+    int n = a.size();
+    long long ans = 0;
+    stack<int> st;
+    for (int i = 0; i <= n; i++) {
+        while (!st.empty() && (i == n || a[st.top()] > a[i])) {
+            int mid = st.top(); st.pop();
+            int left = st.empty() ? -1 : st.top();
+            ans = (ans + (long long)a[mid] * (mid - left) % MOD * (i - mid)) % MOD;
+        }
+        st.push(i);
+    }
+    return (int)ans;
+}
 ```

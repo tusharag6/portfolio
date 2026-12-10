@@ -24,20 +24,31 @@ Check `free == -1` for a full array and `top[m] == -1` for an empty stack.
 
 ## Solution
 
-```python
-class NStacks:
-    def __init__(self, n, s):
-        self.data, self.top = [0] * s, [-1] * n
-        self.next = list(range(1, s)) + [-1]
-        self.free = 0
-    def push(self, x, m):
-        if self.free == -1: return False
-        i = self.free; self.free = self.next[i]
-        self.data[i] = x; self.next[i] = self.top[m]; self.top[m] = i
-        return True
-    def pop(self, m):
-        if self.top[m] == -1: return -1
-        i = self.top[m]; self.top[m] = self.next[i]
-        self.next[i] = self.free; self.free = i
-        return self.data[i]
+```cpp
+class NStacks {
+    vector<int> data, nxt, top;
+    int freeSlot = 0;
+public:
+    NStacks(int n, int s) : data(s), nxt(s), top(n, -1) {
+        for (int i = 0; i < s; i++) nxt[i] = i + 1;
+        nxt[s - 1] = -1;
+    }
+    bool push(int x, int m) {
+        if (freeSlot == -1) return false;
+        int i = freeSlot;
+        freeSlot = nxt[i];
+        data[i] = x;
+        nxt[i] = top[m];
+        top[m] = i;
+        return true;
+    }
+    int pop(int m) {
+        if (top[m] == -1) return -1;
+        int i = top[m];
+        top[m] = nxt[i];
+        nxt[i] = freeSlot;
+        freeSlot = i;
+        return data[i];
+    }
+};
 ```

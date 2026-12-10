@@ -23,10 +23,10 @@ Seeding with 0 breaks all-negative arrays; seed with `a[0]` (or -inf).
 
 ## Solution
 
-```python
-best = a[0]
-for x in a:
-    if x > best:
-        best = x
-return best
+```cpp
+int largest(vector<int>& a) {
+    int best = a[0];
+    for (int x : a) best = max(best, x);
+    return best;
+}
 ```

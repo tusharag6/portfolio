@@ -24,11 +24,10 @@ With zeros or negatives the count includes every distinct index-set, which is in
 
 ## Solution
 
-```python
-from functools import lru_cache
-@lru_cache(None)
-def f(i, rem):
-    if i == len(a):
-        return 1 if rem == 0 else 0
-    return f(i + 1, rem) + f(i + 1, rem - a[i])
+```cpp
+int f(int i, int rem, vector<int>& a) {
+    if (i == (int)a.size()) return rem == 0 ? 1 : 0;
+    return f(i + 1, rem, a) + f(i + 1, rem - a[i], a);
+}
+// memoise on (i, rem) to get O(n * K)
 ```

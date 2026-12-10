@@ -25,14 +25,19 @@ Forgetting the final empty-stack check ("(((" would pass).
 
 ## Solution
 
-```python
-pair = {")": "(", "]": "[", "}": "{"}
-st = []
-for c in s:
-    if c in pair:
-        if not st or st.pop() != pair[c]:
-            return False
-    else:
-        st.append(c)
-return not st
+```cpp
+bool isValid(string s) {
+    stack<char> st;
+    for (char c : s) {
+        if (c == '(' || c == '[' || c == '{') {
+            st.push(c);
+        } else {
+            if (st.empty()) return false;
+            char o = st.top(); st.pop();
+            if ((c == ')' && o != '(') || (c == ']' && o != '[') || (c == '}' && o != '{'))
+                return false;
+        }
+    }
+    return st.empty();
+}
 ```

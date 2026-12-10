@@ -23,7 +23,8 @@ Factorials overflow 64-bit ints at n = 21 in fixed-width languages.
 
 ## Solution
 
-```python
-def fact(n):
-    return 1 if n <= 1 else n * fact(n - 1)
+```cpp
+long long fact(int n) {
+    return n <= 1 ? 1 : n * fact(n - 1);
+}
 ```

@@ -25,17 +25,22 @@ Check the start cell is open; unmarking is the backtracking step.
 
 ## Solution
 
-```python
-dirs = [("D",1,0),("L",0,-1),("R",0,1),("U",-1,0)]
-out, seen = [], [[False]*n for _ in range(n)]
-def go(r, c, path):
-    if r == n - 1 and c == n - 1:
-        out.append(path); return
-    seen[r][c] = True
-    for ch, dr, dc in dirs:
-        nr, nc = r + dr, c + dc
-        if 0 <= nr < n and 0 <= nc < n and m[nr][nc] and not seen[nr][nc]:
-            go(nr, nc, path + ch)
-    seen[r][c] = False
-if m[0][0]: go(0, 0, "")
+```cpp
+void go(int r, int c, int n, vector<vector<int>>& m,
+        vector<vector<bool>>& seen, string& path, vector<string>& out) {
+    if (r == n - 1 && c == n - 1) { out.push_back(path); return; }
+    seen[r][c] = true;
+    const char dir[] = {'D', 'L', 'R', 'U'};
+    const int dr[] = {1, 0, 0, -1}, dc[] = {0, -1, 1, 0};
+    for (int k = 0; k < 4; k++) {
+        int nr = r + dr[k], nc = c + dc[k];
+        if (nr >= 0 && nc >= 0 && nr < n && nc < n && m[nr][nc] && !seen[nr][nc]) {
+            path.push_back(dir[k]);
+            go(nr, nc, n, m, seen, path, out);
+            path.pop_back();
+        }
+    }
+    seen[r][c] = false;
+}
+// call only when m[0][0] == 1
 ```

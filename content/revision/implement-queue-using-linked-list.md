@@ -23,16 +23,29 @@ Forgetting to reset `tail` when the last element is dequeued leaves a dangling p
 
 ## Solution
 
-```python
-class Queue:
-    def __init__(self): self.head = self.tail = None
-    def enqueue(self, x):
-        n = Node(x)
-        if self.tail: self.tail.next = n
-        else: self.head = n
-        self.tail = n
-    def dequeue(self):
-        v = self.head.val; self.head = self.head.next
-        if not self.head: self.tail = None
-        return v
+```cpp
+struct Node {
+    int val;
+    Node* next = nullptr;
+    Node(int v) : val(v) {}
+};
+
+class Queue {
+    Node *head = nullptr, *tail = nullptr;
+public:
+    void enqueue(int x) {
+        Node* n = new Node(x);
+        if (tail) tail->next = n; else head = n;
+        tail = n;
+    }
+    int dequeue() {
+        Node* t = head;
+        int v = t->val;
+        head = head->next;
+        if (!head) tail = nullptr;
+        delete t;
+        return v;
+    }
+    bool empty() { return head == nullptr; }
+};
 ```

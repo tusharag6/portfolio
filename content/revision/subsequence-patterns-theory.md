@@ -22,12 +22,12 @@ A subsequence keeps the relative order but may skip elements — at each index c
 
 ## Solution
 
-```python
-def f(i, path):
-    if i == len(a):
-        handle(path); return
-    f(i + 1, path)               # not take
-    path.append(a[i])
-    f(i + 1, path)               # take
-    path.pop()
+```cpp
+void f(int i, vector<int>& a, vector<int>& path) {
+    if (i == (int)a.size()) { /* handle(path) */ return; }
+    f(i + 1, a, path);                 // not take
+    path.push_back(a[i]);
+    f(i + 1, a, path);                 // take
+    path.pop_back();
+}
 ```

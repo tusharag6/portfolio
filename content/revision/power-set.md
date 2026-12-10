@@ -21,12 +21,10 @@ Each element is either in or out — a binary decision tree with 2ⁿ leaves.
 
 ## Solution
 
-```python
-out, cur = [], []
-def go(i):
-    if i == len(a):
-        out.append(cur[:]); return
-    go(i + 1)
-    cur.append(a[i]); go(i + 1); cur.pop()
-go(0)
+```cpp
+void go(int i, vector<int>& a, vector<int>& cur, vector<vector<int>>& out) {
+    if (i == (int)a.size()) { out.push_back(cur); return; }
+    go(i + 1, a, cur, out);                                  // skip
+    cur.push_back(a[i]); go(i + 1, a, cur, out); cur.pop_back();   // take
+}
 ```

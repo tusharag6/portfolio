@@ -20,10 +20,9 @@ Two pointers from both ends, swapping inward.
 
 ## Solution
 
-```python
-l, r = 0, len(a) - 1
-while l < r:
-    a[l], a[r] = a[r], a[l]
-    l += 1
-    r -= 1
+```cpp
+void reverseArray(vector<int>& a) {
+    int l = 0, r = (int)a.size() - 1;
+    while (l < r) swap(a[l++], a[r--]);
+}
 ```

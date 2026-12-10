@@ -23,7 +23,8 @@ Closed form `n(n+1)/2` is O(1) — recursion here is for practice.
 
 ## Solution
 
-```python
-def f(n):
-    return 0 if n == 0 else n + f(n - 1)
+```cpp
+long long sumN(int n) {
+    return n == 0 ? 0 : n + sumN(n - 1);
+}
 ```

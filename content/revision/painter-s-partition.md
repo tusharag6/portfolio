@@ -24,19 +24,24 @@ Lower bound must be `max(a)` — a single board can't be split.
 
 ## Solution
 
-```python
-def feasible(limit):
-    painters, cur = 1, 0
-    for x in a:
-        if cur + x > limit:
-            painters += 1; cur = x
-        else:
-            cur += x
-    return painters <= k
-lo, hi = max(a), sum(a)
-while lo < hi:
-    mid = (lo + hi) // 2
-    if feasible(mid): hi = mid
-    else: lo = mid + 1
-return lo
+```cpp
+bool feasible(vector<int>& a, int k, long long limit) {
+    int painters = 1;
+    long long cur = 0;
+    for (int x : a) {
+        if (cur + x > limit) { painters++; cur = x; }
+        else cur += x;
+    }
+    return painters <= k;
+}
+
+long long minTime(vector<int>& a, int k) {
+    long long lo = *max_element(a.begin(), a.end()), hi = accumulate(a.begin(), a.end(), 0LL);
+    while (lo < hi) {
+        long long mid = lo + (hi - lo) / 2;
+        if (feasible(a, k, mid)) hi = mid;
+        else lo = mid + 1;
+    }
+    return lo;
+}
 ```

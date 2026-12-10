@@ -20,11 +20,14 @@ Same template as lower bound with a strict predicate.
 
 ## Solution
 
-```python
-lo, hi = 0, len(a)
-while lo < hi:
-    mid = (lo + hi) // 2
-    if a[mid] > x: hi = mid
-    else: lo = mid + 1
-return lo
+```cpp
+int upperBound(vector<int>& a, int x) {      // same as std::upper_bound
+    int lo = 0, hi = a.size();
+    while (lo < hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (a[mid] > x) hi = mid;
+        else lo = mid + 1;
+    }
+    return lo;
+}
 ```

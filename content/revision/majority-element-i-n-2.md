@@ -22,11 +22,13 @@ Boyer–Moore voting: the majority outlasts every cancellation by other elements
 
 ## Solution
 
-```python
-cand, count = None, 0
-for x in nums:
-    if count == 0:
-        cand = x
-    count += 1 if x == cand else -1
-return cand
+```cpp
+int majorityElement(vector<int>& nums) {
+    int cand = 0, count = 0;
+    for (int x : nums) {
+        if (count == 0) cand = x;
+        count += (x == cand) ? 1 : -1;
+    }
+    return cand;
+}
 ```

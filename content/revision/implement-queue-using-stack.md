@@ -25,14 +25,17 @@ Only refill `out` when it is *empty*, otherwise order breaks.
 
 ## Solution
 
-```python
-class MyQueue:
-    def __init__(self): self.inp, self.out = [], []
-    def push(self, x): self.inp.append(x)
-    def _move(self):
-        if not self.out:
-            while self.inp: self.out.append(self.inp.pop())
-    def pop(self): self._move(); return self.out.pop()
-    def peek(self): self._move(); return self.out[-1]
-    def empty(self): return not self.inp and not self.out
+```cpp
+class MyQueue {
+    stack<int> in, out;
+    void move() {
+        if (out.empty())
+            while (!in.empty()) { out.push(in.top()); in.pop(); }
+    }
+public:
+    void push(int x) { in.push(x); }
+    int pop() { move(); int v = out.top(); out.pop(); return v; }
+    int peek() { move(); return out.top(); }
+    bool empty() { return in.empty() && out.empty(); }
+};
 ```

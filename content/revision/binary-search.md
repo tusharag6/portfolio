@@ -26,12 +26,15 @@ Mixing inclusive and exclusive bounds causes infinite loops / off-by-ones.
 
 ## Solution
 
-```python
-lo, hi = 0, len(a) - 1
-while lo <= hi:
-    mid = lo + (hi - lo) // 2
-    if a[mid] == t: return mid
-    if a[mid] < t: lo = mid + 1
-    else: hi = mid - 1
-return -1
+```cpp
+int search(vector<int>& a, int target) {
+    int lo = 0, hi = (int)a.size() - 1;
+    while (lo <= hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (a[mid] == target) return mid;
+        if (a[mid] < target) lo = mid + 1;
+        else hi = mid - 1;
+    }
+    return -1;
+}
 ```

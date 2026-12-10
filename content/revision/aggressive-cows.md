@@ -24,18 +24,22 @@ Maximising a minimum: when feasible, move `lo` *up* and remember `mid`.
 
 ## Solution
 
-```python
-stalls.sort()
-def feasible(d):
-    cnt, last = 1, stalls[0]
-    for s in stalls[1:]:
-        if s - last >= d:
-            cnt += 1; last = s
-    return cnt >= k
-lo, hi, ans = 1, stalls[-1] - stalls[0], 0
-while lo <= hi:
-    mid = (lo + hi) // 2
-    if feasible(mid): ans, lo = mid, mid + 1
-    else: hi = mid - 1
-return ans
+```cpp
+bool feasible(vector<int>& stalls, int k, int d) {
+    int cnt = 1, last = stalls[0];
+    for (int i = 1; i < (int)stalls.size(); i++)
+        if (stalls[i] - last >= d) { cnt++; last = stalls[i]; }
+    return cnt >= k;
+}
+
+int aggressiveCows(vector<int>& stalls, int k) {
+    sort(stalls.begin(), stalls.end());
+    int lo = 1, hi = stalls.back() - stalls[0], ans = 0;
+    while (lo <= hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (feasible(stalls, k, mid)) { ans = mid; lo = mid + 1; }
+        else hi = mid - 1;
+    }
+    return ans;
+}
 ```

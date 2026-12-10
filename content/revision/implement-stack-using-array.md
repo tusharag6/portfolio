@@ -20,14 +20,21 @@ An index `top` into the array: push increments then writes, pop reads then decre
 
 ## Solution
 
-```python
-class Stack:
-    def __init__(self, cap):
-        self.a, self.top = [0] * cap, -1
-    def push(self, x):
-        if self.top == len(self.a) - 1: raise OverflowError
-        self.top += 1; self.a[self.top] = x
-    def pop(self):
-        if self.top == -1: raise IndexError
-        v = self.a[self.top]; self.top -= 1; return v
+```cpp
+class Stack {
+    vector<int> a;
+    int top = -1;
+public:
+    Stack(int cap) : a(cap) {}
+    void push(int x) {
+        if (top == (int)a.size() - 1) throw overflow_error("stack overflow");
+        a[++top] = x;
+    }
+    int pop() {
+        if (top == -1) throw underflow_error("stack underflow");
+        return a[top--];
+    }
+    int peek() { return a[top]; }
+    bool empty() { return top == -1; }
+};
 ```

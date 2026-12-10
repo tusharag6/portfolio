@@ -24,10 +24,14 @@ Order of the two branches decides the output order — take-first gives longer s
 
 ## Solution
 
-```python
-def go(i, path):
-    if i == len(a):
-        print(path); return
-    path.append(a[i]); go(i + 1, path); path.pop()
-    go(i + 1, path)
+```cpp
+void go(int i, vector<int>& a, vector<int>& path) {
+    if (i == (int)a.size()) {
+        for (int x : path) cout << x << " ";
+        cout << endl;
+        return;
+    }
+    path.push_back(a[i]); go(i + 1, a, path); path.pop_back();   // take
+    go(i + 1, a, path);                                          // not take
+}
 ```

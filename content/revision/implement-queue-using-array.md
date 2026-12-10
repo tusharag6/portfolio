@@ -24,17 +24,23 @@ Tracking `size` avoids the classic ambiguity of `front == rear` meaning both emp
 
 ## Solution
 
-```python
-class Queue:
-    def __init__(self, cap):
-        self.a, self.front, self.size = [0] * cap, 0, 0
-    def enqueue(self, x):
-        if self.size == len(self.a): raise OverflowError
-        self.a[(self.front + self.size) % len(self.a)] = x
-        self.size += 1
-    def dequeue(self):
-        if self.size == 0: raise IndexError
-        v = self.a[self.front]
-        self.front = (self.front + 1) % len(self.a); self.size -= 1
-        return v
+```cpp
+class Queue {
+    vector<int> a;
+    int front = 0, size = 0;
+public:
+    Queue(int cap) : a(cap) {}
+    void enqueue(int x) {
+        if (size == (int)a.size()) throw overflow_error("queue overflow");
+        a[(front + size) % a.size()] = x;
+        size++;
+    }
+    int dequeue() {
+        if (size == 0) throw underflow_error("queue underflow");
+        int v = a[front];
+        front = (front + 1) % a.size();
+        size--;
+        return v;
+    }
+};
 ```

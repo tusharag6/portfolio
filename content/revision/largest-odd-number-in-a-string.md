@@ -20,9 +20,10 @@ A number is odd iff its last digit is odd, and longer is larger — so cut at th
 
 ## Solution
 
-```python
-for i in range(len(num) - 1, -1, -1):
-    if int(num[i]) % 2 == 1:
-        return num[:i + 1]
-return ""
+```cpp
+string largestOddNumber(string num) {
+    for (int i = (int)num.size() - 1; i >= 0; i--)
+        if ((num[i] - '0') % 2 == 1) return num.substr(0, i + 1);
+    return "";
+}
 ```

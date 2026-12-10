@@ -21,9 +21,13 @@ Track the cheapest price so far; every day is a candidate sell day.
 
 ## Solution
 
-```python
-lo, best = float("inf"), 0
-for p in prices:
-    lo = min(lo, p)
-    best = max(best, p - lo)
+```cpp
+int maxProfit(vector<int>& prices) {
+    int lo = INT_MAX, best = 0;
+    for (int p : prices) {
+        lo = min(lo, p);
+        best = max(best, p - lo);
+    }
+    return best;
+}
 ```

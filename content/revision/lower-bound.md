@@ -24,11 +24,14 @@ The 'first true' template: search the boundary of the predicate `a[i] >= x`.
 
 ## Solution
 
-```python
-lo, hi = 0, len(a)
-while lo < hi:
-    mid = (lo + hi) // 2
-    if a[mid] >= x: hi = mid
-    else: lo = mid + 1
-return lo
+```cpp
+int lowerBound(vector<int>& a, int x) {      // same as std::lower_bound
+    int lo = 0, hi = a.size();
+    while (lo < hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (a[mid] >= x) hi = mid;
+        else lo = mid + 1;
+    }
+    return lo;
+}
 ```

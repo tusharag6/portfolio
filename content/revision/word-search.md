@@ -26,15 +26,16 @@ Forgetting to restore the cell breaks other starting paths — that is the 'back
 
 ## Solution
 
-```python
-def dfs(r, c, k):
-    if not (0 <= r < R and 0 <= c < C) or board[r][c] != word[k]:
-        return False
-    if k == len(word) - 1:
-        return True
-    ch, board[r][c] = board[r][c], "#"
-    found = any(dfs(r + dr, c + dc, k + 1)
-                for dr, dc in ((1,0),(-1,0),(0,1),(0,-1)))
-    board[r][c] = ch
-    return found
+```cpp
+bool dfs(vector<vector<char>>& b, const string& w, int r, int c, int k) {
+    if (r < 0 || c < 0 || r >= (int)b.size() || c >= (int)b[0].size() || b[r][c] != w[k])
+        return false;
+    if (k == (int)w.size() - 1) return true;
+    char ch = b[r][c];
+    b[r][c] = '#';                                   // mark visited
+    bool found = dfs(b, w, r + 1, c, k + 1) || dfs(b, w, r - 1, c, k + 1) ||
+                 dfs(b, w, r, c + 1, k + 1) || dfs(b, w, r, c - 1, k + 1);
+    b[r][c] = ch;                                    // backtrack
+    return found;
+}
 ```

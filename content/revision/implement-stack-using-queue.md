@@ -21,15 +21,19 @@ With a single queue: after pushing, rotate the queue `size-1` times so the newes
 
 ## Solution
 
-```python
-from collections import deque
-class MyStack:
-    def __init__(self): self.q = deque()
-    def push(self, x):
-        self.q.append(x)
-        for _ in range(len(self.q) - 1):
-            self.q.append(self.q.popleft())
-    def pop(self): return self.q.popleft()
-    def top(self): return self.q[0]
-    def empty(self): return not self.q
+```cpp
+class MyStack {
+    queue<int> q;
+public:
+    void push(int x) {
+        q.push(x);
+        for (int i = 0; i < (int)q.size() - 1; i++) {   // rotate newest to the front
+            q.push(q.front());
+            q.pop();
+        }
+    }
+    int pop() { int v = q.front(); q.pop(); return v; }
+    int top() { return q.front(); }
+    bool empty() { return q.empty(); }
+};
 ```

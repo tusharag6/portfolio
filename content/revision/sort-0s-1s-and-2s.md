@@ -26,14 +26,13 @@ After swapping with `high`, the swapped-in value is unexamined, so `mid` stays p
 
 ## Solution
 
-```python
-low = mid = 0
-high = len(a) - 1
-while mid <= high:
-    if a[mid] == 0:
-        a[low], a[mid] = a[mid], a[low]; low += 1; mid += 1
-    elif a[mid] == 1:
-        mid += 1
-    else:
-        a[mid], a[high] = a[high], a[mid]; high -= 1
+```cpp
+void sortColors(vector<int>& a) {
+    int low = 0, mid = 0, high = (int)a.size() - 1;
+    while (mid <= high) {
+        if (a[mid] == 0) swap(a[low++], a[mid++]);
+        else if (a[mid] == 1) mid++;
+        else swap(a[mid], a[high--]);
+    }
+}
 ```

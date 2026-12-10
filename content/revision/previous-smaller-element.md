@@ -20,11 +20,15 @@ Monotonic stack scanning left → right; pop everything `>= x` since they can ne
 
 ## Solution
 
-```python
-res, st = [], []
-for x in a:
-    while st and st[-1] >= x:
-        st.pop()
-    res.append(st[-1] if st else -1)
-    st.append(x)
+```cpp
+vector<int> prevSmaller(vector<int>& a) {
+    vector<int> res;
+    stack<int> st;
+    for (int x : a) {
+        while (!st.empty() && st.top() >= x) st.pop();
+        res.push_back(st.empty() ? -1 : st.top());
+        st.push(x);
+    }
+    return res;
+}
 ```

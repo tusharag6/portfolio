@@ -26,15 +26,17 @@ Check overflow while parsing (in fixed-width languages, before multiplying): com
 
 ## Solution
 
-```python
-i, n, sign, res = 0, len(s), 1, 0
-while i < n and s[i] == " ": i += 1
-if i < n and s[i] in "+-":
-    sign = -1 if s[i] == "-" else 1
-    i += 1
-while i < n and s[i].isdigit():
-    res = res * 10 + int(s[i]); i += 1
-    if sign * res >= 2**31 - 1: return 2**31 - 1
-    if sign * res <= -2**31: return -2**31
-return sign * res
+```cpp
+int myAtoi(string s) {
+    int i = 0, n = s.size(), sign = 1;
+    long long res = 0;
+    while (i < n && s[i] == ' ') i++;
+    if (i < n && (s[i] == '+' || s[i] == '-')) sign = (s[i++] == '-') ? -1 : 1;
+    while (i < n && isdigit((unsigned char)s[i])) {
+        res = res * 10 + (s[i++] - '0');
+        if (sign * res >= INT_MAX) return INT_MAX;
+        if (sign * res <= INT_MIN) return INT_MIN;
+    }
+    return (int)(sign * res);
+}
 ```

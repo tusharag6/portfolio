@@ -24,12 +24,15 @@ For the *distinct* version, skip appending a value equal to the last appended.
 
 ## Solution
 
-```python
-i = j = 0
-out = []
-while i < len(a) and j < len(b):
-    if a[i] < b[j]: i += 1
-    elif a[i] > b[j]: j += 1
-    else:
-        out.append(a[i]); i += 1; j += 1
+```cpp
+vector<int> intersection(vector<int>& a, vector<int>& b) {
+    vector<int> out;
+    int i = 0, j = 0;
+    while (i < (int)a.size() && j < (int)b.size()) {
+        if (a[i] < b[j]) i++;
+        else if (a[i] > b[j]) j++;
+        else { out.push_back(a[i]); i++; j++; }
+    }
+    return out;
+}
 ```

@@ -20,9 +20,10 @@ Two-pointer swap expressed as recursion, or a single index `i` swapping with `n-
 
 ## Solution
 
-```python
-def rev(i):
-    if i >= len(a) // 2: return
-    a[i], a[-1 - i] = a[-1 - i], a[i]
-    rev(i + 1)
+```cpp
+void rev(vector<int>& a, int i) {
+    if (i >= (int)a.size() / 2) return;
+    swap(a[i], a[a.size() - 1 - i]);
+    rev(a, i + 1);
+}
 ```

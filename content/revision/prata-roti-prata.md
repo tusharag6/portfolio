@@ -25,14 +25,24 @@ Solve `x(x+1)/2 <= T/R` with an integer square root or a small inner loop.
 
 ## Solution
 
-```python
-import math
-def made(T, R):
-    return (math.isqrt(1 + 8 * (T // R)) - 1) // 2
-lo, hi = 0, min(ranks) * P * (P + 1) // 2
-while lo < hi:
-    mid = (lo + hi) // 2
-    if sum(made(mid, r) for r in ranks) >= P: hi = mid
-    else: lo = mid + 1
-return lo
+```cpp
+// largest x with R * x * (x + 1) / 2 <= T
+long long pratasBy(long long T, long long R) {
+    long long x = (long long)((sqrtl(1 + 8.0L * (T / R)) - 1) / 2);
+    while (R * (x + 1) * (x + 2) / 2 <= T) x++;     // fix floating-point error
+    while (x > 0 && R * x * (x + 1) / 2 > T) x--;
+    return x;
+}
+
+long long minTime(vector<int>& ranks, long long P) {
+    long long lo = 0;
+    long long hi = (long long)*min_element(ranks.begin(), ranks.end()) * P * (P + 1) / 2;
+    while (lo < hi) {
+        long long mid = lo + (hi - lo) / 2, made = 0;
+        for (int r : ranks) made += pratasBy(mid, r);
+        if (made >= P) hi = mid;
+        else lo = mid + 1;
+    }
+    return lo;
+}
 ```

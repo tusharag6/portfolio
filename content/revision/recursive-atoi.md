@@ -25,8 +25,10 @@ Handle the sign outside the recursive helper so it isn't applied at every level.
 
 ## Solution
 
-```python
-def atoi(s):
-    if not s: return 0
-    return atoi(s[:-1]) * 10 + (ord(s[-1]) - ord("0"))
+```cpp
+long long atoiRec(const string& s, int n) {
+    if (n == 0) return 0;
+    return atoiRec(s, n - 1) * 10 + (s[n - 1] - '0');
+}
+// call: atoiRec(s, s.size())
 ```

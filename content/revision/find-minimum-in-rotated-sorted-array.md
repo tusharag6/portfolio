@@ -25,11 +25,14 @@ Compare with `a[hi]`, not `a[lo]` — comparing with `lo` fails when the array i
 
 ## Solution
 
-```python
-lo, hi = 0, len(a) - 1
-while lo < hi:
-    mid = (lo + hi) // 2
-    if a[mid] > a[hi]: lo = mid + 1
-    else: hi = mid
-return a[lo]
+```cpp
+int findMin(vector<int>& a) {
+    int lo = 0, hi = (int)a.size() - 1;
+    while (lo < hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (a[mid] > a[hi]) lo = mid + 1;
+        else hi = mid;
+    }
+    return a[lo];
+}
 ```

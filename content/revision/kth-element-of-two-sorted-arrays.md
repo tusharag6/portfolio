@@ -25,19 +25,19 @@ The bounds `max(0, k-m)` and `min(k, n)` stop either cut from running off its ar
 
 ## Solution
 
-```python
-A, B = (a, b) if len(a) <= len(b) else (b, a)
-n, m = len(A), len(B)
-lo, hi = max(0, k - m), min(k, n)
-inf = float("inf")
-while lo <= hi:
-    i = (lo + hi) // 2
-    j = k - i
-    aL = A[i - 1] if i else -inf
-    aR = A[i] if i < n else inf
-    bL = B[j - 1] if j else -inf
-    bR = B[j] if j < m else inf
-    if aL <= bR and bL <= aR: return max(aL, bL)
-    if aL > bR: hi = i - 1
-    else: lo = i + 1
+```cpp
+int kthElement(vector<int>& a, vector<int>& b, int k) {
+    if (a.size() > b.size()) return kthElement(b, a, k);
+    int n = a.size(), m = b.size();
+    int lo = max(0, k - m), hi = min(k, n);
+    while (lo <= hi) {
+        int i = (lo + hi) / 2, j = k - i;
+        int aL = i ? a[i - 1] : INT_MIN, aR = i < n ? a[i] : INT_MAX;
+        int bL = j ? b[j - 1] : INT_MIN, bR = j < m ? b[j] : INT_MAX;
+        if (aL <= bR && bL <= aR) return max(aL, bL);
+        if (aL > bR) hi = i - 1;
+        else lo = i + 1;
+    }
+    return -1;
+}
 ```

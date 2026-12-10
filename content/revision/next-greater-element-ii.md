@@ -25,13 +25,16 @@ Store *indices* on the stack so you can write the answer back.
 
 ## Solution
 
-```python
-n = len(nums)
-res, st = [-1] * n, []
-for i in range(2 * n):
-    x = nums[i % n]
-    while st and nums[st[-1]] < x:
-        res[st.pop()] = x
-    if i < n: st.append(i)
-return res
+```cpp
+vector<int> nextGreaterElements(vector<int>& nums) {
+    int n = nums.size();
+    vector<int> res(n, -1);
+    stack<int> st;                                  // indices
+    for (int i = 0; i < 2 * n; i++) {
+        int x = nums[i % n];
+        while (!st.empty() && nums[st.top()] < x) { res[st.top()] = x; st.pop(); }
+        if (i < n) st.push(i);
+    }
+    return res;
+}
 ```

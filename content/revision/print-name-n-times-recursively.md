@@ -20,9 +20,10 @@ Parameterised recursion with a counter: act, then recurse with `i+1` until `i > 
 
 ## Solution
 
-```python
-def go(i, n):
-    if i > n: return
-    print("Name")
-    go(i + 1, n)
+```cpp
+void go(int i, int n) {
+    if (i > n) return;
+    cout << "Name" << endl;
+    go(i + 1, n);
+}
 ```

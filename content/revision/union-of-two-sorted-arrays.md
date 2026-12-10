@@ -24,15 +24,19 @@ Check against the *last appended* value so duplicates inside one array are skipp
 
 ## Solution
 
-```python
-i = j = 0
-out = []
-def add(v):
-    if not out or out[-1] != v:
-        out.append(v)
-while i < len(a) and j < len(b):
-    if a[i] <= b[j]: add(a[i]); i += 1
-    else: add(b[j]); j += 1
-while i < len(a): add(a[i]); i += 1
-while j < len(b): add(b[j]); j += 1
+```cpp
+vector<int> unionSorted(vector<int>& a, vector<int>& b) {
+    vector<int> out;
+    auto add = [&](int v) {
+        if (out.empty() || out.back() != v) out.push_back(v);
+    };
+    int i = 0, j = 0, n = a.size(), m = b.size();
+    while (i < n && j < m) {
+        if (a[i] <= b[j]) add(a[i++]);
+        else add(b[j++]);
+    }
+    while (i < n) add(a[i++]);
+    while (j < m) add(b[j++]);
+    return out;
+}
 ```

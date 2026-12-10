@@ -21,13 +21,15 @@ Parameterised: carry the answer down in arguments. Functional: return the answer
 
 ## Solution
 
-```python
-# parameterised
-def total(i, acc):
-    if i == 0: return acc
-    return total(i - 1, acc + i)
+```cpp
+// parameterised: the answer travels down in an argument
+long long sumP(int i, long long acc) {
+    if (i == 0) return acc;
+    return sumP(i - 1, acc + i);
+}
 
-# functional
-def total(n):
-    return 0 if n == 0 else n + total(n - 1)
+// functional: the answer is returned back up
+long long sumF(int n) {
+    return n == 0 ? 0 : n + sumF(n - 1);
+}
 ```

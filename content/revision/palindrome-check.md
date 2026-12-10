@@ -25,13 +25,15 @@ Don't build a cleaned copy unless asked — pointer skipping keeps it O(1) space
 
 ## Solution
 
-```python
-l, r = 0, len(s) - 1
-while l < r:
-    while l < r and not s[l].isalnum(): l += 1
-    while l < r and not s[r].isalnum(): r -= 1
-    if s[l].lower() != s[r].lower():
-        return False
-    l += 1; r -= 1
-return True
+```cpp
+bool isPalindrome(string s) {
+    int l = 0, r = (int)s.size() - 1;
+    while (l < r) {
+        while (l < r && !isalnum((unsigned char)s[l])) l++;
+        while (l < r && !isalnum((unsigned char)s[r])) r--;
+        if (tolower((unsigned char)s[l]) != tolower((unsigned char)s[r])) return false;
+        l++; r--;
+    }
+    return true;
+}
 ```

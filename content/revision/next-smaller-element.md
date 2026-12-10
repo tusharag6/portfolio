@@ -21,11 +21,16 @@ Monotonic stack — the mirror of Next Greater: scan from the right, keep a stac
 
 ## Solution
 
-```python
-res, st = [-1] * len(a), []
-for i in range(len(a) - 1, -1, -1):
-    while st and st[-1] >= a[i]:
-        st.pop()
-    if st: res[i] = st[-1]
-    st.append(a[i])
+```cpp
+vector<int> nextSmaller(vector<int>& a) {
+    int n = a.size();
+    vector<int> res(n, -1);
+    stack<int> st;
+    for (int i = n - 1; i >= 0; i--) {
+        while (!st.empty() && st.top() >= a[i]) st.pop();
+        if (!st.empty()) res[i] = st.top();
+        st.push(a[i]);
+    }
+    return res;
+}
 ```

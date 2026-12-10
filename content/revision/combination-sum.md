@@ -25,13 +25,13 @@ To avoid duplicate combinations, never go back to earlier indices.
 
 ## Solution
 
-```python
-out, path = [], []
-def go(i, rem):
-    if rem == 0:
-        out.append(path[:]); return
-    if rem < 0 or i == len(c): return
-    path.append(c[i]); go(i, rem - c[i]); path.pop()
-    go(i + 1, rem)
-go(0, target)
+```cpp
+void go(int i, int rem, vector<int>& c, vector<int>& path, vector<vector<int>>& out) {
+    if (rem == 0) { out.push_back(path); return; }
+    if (rem < 0 || i == (int)c.size()) return;
+    path.push_back(c[i]);
+    go(i, rem - c[i], c, path, out);      // take again (reuse)
+    path.pop_back();
+    go(i + 1, rem, c, path, out);         // move on
+}
 ```

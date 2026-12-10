@@ -19,7 +19,8 @@ Peel the last digit with `% 10`, recurse on `// 10`.
 
 ## Solution
 
-```python
-def digits(n):
-    return 0 if n == 0 else n % 10 + digits(n // 10)
+```cpp
+int digitSum(int n) {
+    return n == 0 ? 0 : n % 10 + digitSum(n / 10);
+}
 ```

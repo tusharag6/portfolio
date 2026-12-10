@@ -20,9 +20,10 @@ Swap the ends, then recurse on the inside — or recurse on `s[1:]` and append `
 
 ## Solution
 
-```python
-def rev(l, r):
-    if l >= r: return
-    s[l], s[r] = s[r], s[l]
-    rev(l + 1, r - 1)
+```cpp
+void rev(string& s, int l, int r) {
+    if (l >= r) return;
+    swap(s[l], s[r]);
+    rev(s, l + 1, r - 1);
+}
 ```

@@ -20,8 +20,9 @@ Compare the outer pair; if equal, the string is a palindrome iff the inside is.
 
 ## Solution
 
-```python
-def pal(l, r):
-    if l >= r: return True
-    return s[l] == s[r] and pal(l + 1, r - 1)
+```cpp
+bool pal(const string& s, int l, int r) {
+    if (l >= r) return true;
+    return s[l] == s[r] && pal(s, l + 1, r - 1);
+}
 ```

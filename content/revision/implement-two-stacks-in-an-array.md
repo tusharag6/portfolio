@@ -24,18 +24,21 @@ Condition for a full array is `top1 + 1 == top2`, not a fixed half each.
 
 ## Solution
 
-```python
-class TwoStacks:
-    def __init__(self, n):
-        self.a, self.t1, self.t2 = [0] * n, -1, n
-    def push1(self, x):
-        if self.t1 + 1 == self.t2: raise OverflowError
-        self.t1 += 1; self.a[self.t1] = x
-    def push2(self, x):
-        if self.t1 + 1 == self.t2: raise OverflowError
-        self.t2 -= 1; self.a[self.t2] = x
-    def pop1(self):
-        v = self.a[self.t1]; self.t1 -= 1; return v
-    def pop2(self):
-        v = self.a[self.t2]; self.t2 += 1; return v
+```cpp
+class TwoStacks {
+    vector<int> a;
+    int t1 = -1, t2;
+public:
+    TwoStacks(int n) : a(n), t2(n) {}
+    void push1(int x) {
+        if (t1 + 1 == t2) throw overflow_error("full");
+        a[++t1] = x;
+    }
+    void push2(int x) {
+        if (t1 + 1 == t2) throw overflow_error("full");
+        a[--t2] = x;
+    }
+    int pop1() { return a[t1--]; }
+    int pop2() { return a[t2++]; }
+};
 ```

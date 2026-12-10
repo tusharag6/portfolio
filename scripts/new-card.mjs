@@ -55,8 +55,8 @@ The mistake you tend to make (delete this section if none).
 
 ## Solution
 
-\`\`\`python
-# reference solution
+\`\`\`cpp
+// reference solution
 \`\`\`
 `;
 

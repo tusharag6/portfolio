@@ -20,9 +20,9 @@ Take / not-take recursion that *returns a bool* and short-circuits as soon as on
 
 ## Solution
 
-```python
-def f(i, rem):
-    if i == len(a):
-        return rem == 0
-    return f(i + 1, rem) or f(i + 1, rem - a[i])
+```cpp
+bool f(int i, int rem, vector<int>& a) {
+    if (i == (int)a.size()) return rem == 0;
+    return f(i + 1, rem, a) || f(i + 1, rem - a[i], a);
+}
 ```

@@ -23,11 +23,11 @@ This helper is the building block for *Reverse a Stack*.
 
 ## Solution
 
-```python
-def insert_bottom(st, x):
-    if not st:
-        st.append(x); return
-    t = st.pop()
-    insert_bottom(st, x)
-    st.append(t)
+```cpp
+void insertBottom(stack<int>& st, int x) {
+    if (st.empty()) { st.push(x); return; }
+    int t = st.top(); st.pop();
+    insertBottom(st, x);
+    st.push(t);
+}
 ```

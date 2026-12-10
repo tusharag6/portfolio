@@ -19,7 +19,8 @@ Count how many times a value occurs in a sorted array.
 
 ## Solution
 
-```python
-import bisect
-return bisect.bisect_right(a, x) - bisect.bisect_left(a, x)
+```cpp
+int countOccurrences(vector<int>& a, int x) {
+    return upper_bound(a.begin(), a.end(), x) - lower_bound(a.begin(), a.end(), x);
+}
 ```

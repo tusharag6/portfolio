@@ -24,16 +24,19 @@ Push operators and `(`. At each `)`, if no operator appeared since the matching 
 
 ## Solution
 
-```python
-st = []
-for ch in s:
-    if ch in "(+-*/":
-        st.append(ch)
-    elif ch == ")":
-        has_op = False
-        while st[-1] != "(":
-            st.pop(); has_op = True
-        st.pop()
-        if not has_op: return True
-return False
+```cpp
+bool hasRedundant(const string& s) {
+    stack<char> st;
+    for (char ch : s) {
+        if (ch == '(' || ch == '+' || ch == '-' || ch == '*' || ch == '/') {
+            st.push(ch);
+        } else if (ch == ')') {
+            bool hasOp = false;
+            while (st.top() != '(') { st.pop(); hasOp = true; }
+            st.pop();
+            if (!hasOp) return true;
+        }
+    }
+    return false;
+}
 ```

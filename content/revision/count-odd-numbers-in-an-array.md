@@ -23,6 +23,10 @@ In languages where `%` keeps the sign, `-3 % 2` is `-1` — compare with `!= 0`,
 
 ## Solution
 
-```python
-return sum(1 for x in nums if x & 1)
+```cpp
+int countOdd(vector<int>& nums) {
+    int cnt = 0;
+    for (int x : nums) if (x & 1) cnt++;
+    return cnt;
+}
 ```

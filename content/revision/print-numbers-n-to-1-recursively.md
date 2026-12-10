@@ -20,9 +20,10 @@ Print *before* recursing on `n-1`.
 
 ## Solution
 
-```python
-def go(n):
-    if n == 0: return
-    print(n)
-    go(n - 1)
+```cpp
+void go(int n) {
+    if (n == 0) return;
+    cout << n << endl;
+    go(n - 1);
+}
 ```

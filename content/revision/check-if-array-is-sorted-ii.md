@@ -20,8 +20,9 @@ Sorted iff `a[i-1] <= a[i]` and the rest is sorted.
 
 ## Solution
 
-```python
-def sorted_from(i):
-    if i >= len(a) - 1: return True
-    return a[i] <= a[i + 1] and sorted_from(i + 1)
+```cpp
+bool sortedFrom(vector<int>& a, int i) {
+    if (i >= (int)a.size() - 1) return true;
+    return a[i] <= a[i + 1] && sortedFrom(a, i + 1);
+}
 ```

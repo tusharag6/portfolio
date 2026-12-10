@@ -25,16 +25,23 @@ Diagonal ids: `row - col` identifies one diagonal direction, `row + col` the oth
 
 ## Solution
 
-```python
-cols, d1, d2 = set(), set(), set()
-board, out = [], []
-def go(r):
-    if r == n:
-        out.append(["." * c + "Q" + "." * (n - c - 1) for c in board]); return
-    for c in range(n):
-        if c in cols or r - c in d1 or r + c in d2: continue
-        cols.add(c); d1.add(r - c); d2.add(r + c); board.append(c)
-        go(r + 1)
-        cols.remove(c); d1.remove(r - c); d2.remove(r + c); board.pop()
-go(0)
+```cpp
+void go(int r, int n, vector<int>& pos, vector<bool>& cols,
+        vector<bool>& d1, vector<bool>& d2, vector<vector<string>>& out) {
+    if (r == n) {
+        vector<string> board(n, string(n, '.'));
+        for (int i = 0; i < n; i++) board[i][pos[i]] = 'Q';
+        out.push_back(board);
+        return;
+    }
+    for (int c = 0; c < n; c++) {
+        int a = r - c + n - 1, b = r + c;
+        if (cols[c] || d1[a] || d2[b]) continue;
+        cols[c] = d1[a] = d2[b] = true;
+        pos[r] = c;
+        go(r + 1, n, pos, cols, d1, d2, out);
+        cols[c] = d1[a] = d2[b] = false;
+    }
+}
+// init: pos(n), cols(n), d1(2n - 1), d2(2n - 1); call go(0, n, ...)
 ```

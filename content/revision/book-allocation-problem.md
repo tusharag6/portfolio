@@ -26,18 +26,25 @@ Each student must get at least one book and allocations must be contiguous.
 
 ## Solution
 
-```python
-if m > len(pages): return -1
-def students(limit):
-    cnt, cur = 1, 0
-    for p in pages:
-        if cur + p > limit: cnt += 1; cur = p
-        else: cur += p
-    return cnt
-lo, hi = max(pages), sum(pages)
-while lo < hi:
-    mid = (lo + hi) // 2
-    if students(mid) <= m: hi = mid
-    else: lo = mid + 1
-return lo
+```cpp
+int studentsNeeded(vector<int>& pages, int limit) {
+    int cnt = 1, cur = 0;
+    for (int p : pages) {
+        if (cur + p > limit) { cnt++; cur = p; }
+        else cur += p;
+    }
+    return cnt;
+}
+
+int allocateBooks(vector<int>& pages, int m) {
+    if (m > (int)pages.size()) return -1;
+    int lo = *max_element(pages.begin(), pages.end());
+    int hi = accumulate(pages.begin(), pages.end(), 0);
+    while (lo < hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (studentsNeeded(pages, mid) <= m) hi = mid;
+        else lo = mid + 1;
+    }
+    return lo;
+}
 ```

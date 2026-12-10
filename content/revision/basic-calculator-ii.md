@@ -21,20 +21,28 @@ Resolve `*` and `/` immediately against the stack top; push signed numbers for `
 
 ## Watch out
 
-Truncate toward zero on division: `int(a / b)`, not `a // b` (differs for negatives).
+C++ integer `/` truncates toward zero, matching the problem — but keep numbers in `long long` while parsing to avoid overflow.
 
 ## Solution
 
-```python
-st, num, op = [], 0, "+"
-for i, ch in enumerate(s + "+"):
-    if ch.isdigit():
-        num = num * 10 + int(ch)
-    elif ch != " ":
-        if op == "+": st.append(num)
-        elif op == "-": st.append(-num)
-        elif op == "*": st.append(st.pop() * num)
-        else: st.append(int(st.pop() / num))
-        op, num = ch, 0
-return sum(st)
+```cpp
+int calculate(string s) {
+    vector<long long> st;
+    long long num = 0;
+    char op = '+';
+    s.push_back('+');                      // sentinel flushes the last number
+    for (char ch : s) {
+        if (isdigit((unsigned char)ch)) {
+            num = num * 10 + (ch - '0');
+        } else if (ch != ' ') {
+            if (op == '+') st.push_back(num);
+            else if (op == '-') st.push_back(-num);
+            else if (op == '*') st.back() *= num;
+            else st.back() /= num;
+            op = ch;
+            num = 0;
+        }
+    }
+    return (int)accumulate(st.begin(), st.end(), 0LL);
+}
 ```

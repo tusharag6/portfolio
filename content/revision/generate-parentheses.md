@@ -26,12 +26,11 @@ The `close < open` rule alone guarantees validity — no need to validate afterw
 
 ## Solution
 
-```python
-out = []
-def go(cur, o, c):
-    if len(cur) == 2 * n:
-        out.append(cur); return
-    if o < n: go(cur + "(", o + 1, c)
-    if c < o: go(cur + ")", o, c + 1)
-go("", 0, 0)
+```cpp
+void go(string& cur, int o, int c, int n, vector<string>& out) {
+    if ((int)cur.size() == 2 * n) { out.push_back(cur); return; }
+    if (o < n) { cur.push_back('('); go(cur, o + 1, c, n, out); cur.pop_back(); }
+    if (c < o) { cur.push_back(')'); go(cur, o, c + 1, n, out); cur.pop_back(); }
+}
+// call: string cur; go(cur, 0, 0, n, out);
 ```

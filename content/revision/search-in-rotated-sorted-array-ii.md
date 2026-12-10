@@ -25,18 +25,21 @@ That tie case is why the worst case degrades to O(n) (e.g. all equal).
 
 ## Solution
 
-```python
-lo, hi = 0, len(a) - 1
-while lo <= hi:
-    mid = (lo + hi) // 2
-    if a[mid] == t: return True
-    if a[lo] == a[mid] == a[hi]:
-        lo += 1; hi -= 1
-    elif a[lo] <= a[mid]:
-        if a[lo] <= t < a[mid]: hi = mid - 1
-        else: lo = mid + 1
-    else:
-        if a[mid] < t <= a[hi]: lo = mid + 1
-        else: hi = mid - 1
-return False
+```cpp
+bool search(vector<int>& a, int t) {
+    int lo = 0, hi = (int)a.size() - 1;
+    while (lo <= hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (a[mid] == t) return true;
+        if (a[lo] == a[mid] && a[mid] == a[hi]) { lo++; hi--; }
+        else if (a[lo] <= a[mid]) {
+            if (a[lo] <= t && t < a[mid]) hi = mid - 1;
+            else lo = mid + 1;
+        } else {
+            if (a[mid] < t && t <= a[hi]) lo = mid + 1;
+            else hi = mid - 1;
+        }
+    }
+    return false;
+}
 ```

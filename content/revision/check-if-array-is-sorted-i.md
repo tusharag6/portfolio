@@ -24,9 +24,10 @@ Use `<` not `<=` — equal neighbours are allowed.
 
 ## Solution
 
-```python
-for i in range(1, len(a)):
-    if a[i] < a[i - 1]:
-        return False
-return True
+```cpp
+bool isSorted(vector<int>& a) {
+    for (int i = 1; i < (int)a.size(); i++)
+        if (a[i] < a[i - 1]) return false;
+    return true;
+}
 ```

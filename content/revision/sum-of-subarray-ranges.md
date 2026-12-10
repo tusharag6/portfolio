@@ -21,15 +21,22 @@ Sum of ranges = (sum of subarray maximums) − (sum of subarray minimums), each 
 
 ## Solution
 
-```python
-def total(cmp):
-    st, ans = [], 0
-    for i in range(len(a) + 1):
-        while st and (i == len(a) or cmp(a[st[-1]], a[i])):
-            mid = st.pop()
-            left = st[-1] if st else -1
-            ans += a[mid] * (mid - left) * (i - mid)
-        st.append(i)
-    return ans
-return total(lambda x, y: x < y) - total(lambda x, y: x > y)
+```cpp
+long long subArrayRanges(vector<int>& a) {
+    int n = a.size();
+    auto total = [&](auto cmp) {
+        long long ans = 0;
+        stack<int> st;
+        for (int i = 0; i <= n; i++) {
+            while (!st.empty() && (i == n || cmp(a[st.top()], a[i]))) {
+                int mid = st.top(); st.pop();
+                int left = st.empty() ? -1 : st.top();
+                ans += (long long)a[mid] * (mid - left) * (i - mid);
+            }
+            st.push(i);
+        }
+        return ans;
+    };
+    return total(less<int>()) - total(greater<int>());   // sum of maxes - sum of mins
+}
 ```
