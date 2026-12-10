@@ -36,7 +36,7 @@ export type BlogPost = BlogPostMeta & {
   headings: BlogHeading[];
 };
 
-type HastNode = {
+export type HastNode = {
   type: string;
   tagName?: string;
   value?: string;
@@ -87,7 +87,7 @@ function collectHeadings(node: HastNode, out: BlogHeading[]) {
   }
 }
 
-function wrapArticleBlocks(node: HastNode) {
+export function wrapArticleBlocks(node: HastNode) {
   node.children = node.children?.map((child) => {
     wrapArticleBlocks(child);
     if (child.tagName !== "table" && child.tagName !== "pre") return child;
