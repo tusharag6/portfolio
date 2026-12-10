@@ -32,7 +32,7 @@ export default function Currently() {
   const [selectedBookId, setSelectedBookId] = useState(books[0].id);
   const [direction, setDirection] = useState(1);
   const [activeTrackId, setActiveTrackId] = useState(tracks[0].id);
-  const [spinning, setSpinning] = useState(false);
+  const [spinning, setSpinning] = useState(true);
   const prefersReduced = useReducedMotion();
   const deckRef = useRef<HTMLDivElement>(null);
   const bookRefs = useRef<(HTMLButtonElement | null)[]>([]);

@@ -615,7 +615,7 @@ const Projects = () => {
         <div
           role="group"
           aria-label="Project view mode"
-          className="inline-flex items-center gap-0.5 rounded-lg border border-slate-200/90 dark:border-[var(--ax-line)]/60 bg-white dark:bg-[var(--ax-surface)] p-0.5"
+          className="inline-flex shrink-0 items-center gap-0.5 rounded-lg border border-slate-200/90 dark:border-[var(--ax-line)]/60 bg-white dark:bg-[var(--ax-surface)] p-0.5"
         >
           <button
             type="button"
