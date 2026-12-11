@@ -151,6 +151,22 @@ export default function RevisionDeck({
     setNow(t);
   }
 
+  // Keep due counts, streak and queue current while the tab stays open (overnight, between sessions).
+  // Safe mid-card: newly due cards sort after the ones already due, so the current card doesn't change.
+  useEffect(() => {
+    const refresh = () => {
+      if (document.visibilityState === "visible") setNow(clock());
+    };
+    const timer = setInterval(refresh, 60_000);
+    document.addEventListener("visibilitychange", refresh);
+    window.addEventListener("focus", refresh);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh);
+      window.removeEventListener("focus", refresh);
+    };
+  }, []);
+
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
