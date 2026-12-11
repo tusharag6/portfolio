@@ -8,9 +8,8 @@ import { PillButton } from "@/components/ui/pill-button";
 import RevisionSync from "@/components/revision-sync";
 import type { RevisionCard } from "@/lib/revision/types";
 import { formatInterval, NEW_STATE, schedule, type CardState, type Rating } from "@/lib/revision/schedule";
+import { buildQueue, deckStats, rateInSprint, startSprint as pickSprint, type Sprint } from "@/lib/revision/queue";
 import {
-  computeStreak,
-  dailyTotals,
   dayKey,
   getServerSnapshot,
   getSnapshot,
@@ -24,7 +23,6 @@ import {
 import type { SyncConfig } from "@/lib/revision/sync";
 
 type Mode = "due" | "sprint" | "all" | "weak";
-type Sprint = { ids: string[]; done: number; tally: Record<Rating, number> };
 
 const SPRINT_SIZE = 8;
 
@@ -44,8 +42,6 @@ const RATINGS: { id: Rating; label: string; key: string }[] = [
   { id: "good", label: "Good", key: "3" },
   { id: "easy", label: "Easy", key: "4" },
 ];
-
-const EMPTY_TALLY: Record<Rating, number> = { again: 0, hard: 0, good: 0, easy: 0 };
 
 const DIFFICULTY_TONE: Record<RevisionCard["difficulty"], string> = {
   Easy: "text-emerald-700 dark:text-emerald-300",
@@ -80,29 +76,14 @@ export default function RevisionDeck({
   const byId = new Map(cards.map((c) => [c.id, c]));
   const stateOf = (id: string): CardState => data.cards[id] ?? NEW_STATE;
 
-  const inTopic = cards.filter((c) => topic === null || c.topic === topic);
-  const bySeen = (a: RevisionCard, b: RevisionCard) => stateOf(a.id).seen - stateOf(b.id).seen;
-  const byDue = (a: RevisionCard, b: RevisionCard) => stateOf(a.id).due - stateOf(b.id).due;
-
-  const dueCards = inTopic.filter((c) => stateOf(c.id).due <= now).sort(byDue);
-  const queue =
-    mode === "due"
-      ? dueCards
-      : mode === "all"
-        ? [...inTopic].sort(bySeen)
-        : mode === "weak"
-          ? inTopic.filter((c) => stateOf(c.id).lapses > 0).sort(bySeen)
-          : [];
+  const topicSize = topic === null ? cards.length : cards.filter((c) => c.topic === topic).length;
+  const queue = mode === "sprint" ? [] : buildQueue(cards, data, { mode, topic, now });
 
   const sprintActive = mode === "sprint" && sprint !== null && sprint.done < sprint.ids.length;
   const sprintFinished = mode === "sprint" && sprint !== null && sprint.done >= sprint.ids.length;
   const current = sprintActive ? byId.get(sprint.ids[sprint.done]) : mode === "sprint" ? undefined : queue[0];
 
-  const totals = dailyTotals(data);
-  const streak = computeStreak(totals, now);
-  const reviewedToday = totals[dayKey(now)] ?? 0;
-  const dueTotal = cards.filter((c) => stateOf(c.id).due <= now).length;
-  const newCount = cards.filter((c) => stateOf(c.id).seen === 0).length;
+  const { due: dueTotal, fresh: newCount, today: reviewedToday, streak } = deckStats(cards, data, now);
 
   function rate(rating: Rating) {
     if (!current) return;
@@ -110,23 +91,14 @@ export default function RevisionDeck({
     rateCard(current.id, rating, t);
     setNow(t);
     setRevealed(false);
-    if (sprintActive) {
-      setSprint({
-        ...sprint,
-        done: sprint.done + 1,
-        tally: { ...sprint.tally, [rating]: sprint.tally[rating] + 1 },
-      });
-    }
+    if (sprintActive) setSprint(rateInSprint(sprint, rating));
   }
 
   function startSprint() {
     const t = clock();
     setNow(t);
-    const due = inTopic.filter((c) => stateOf(c.id).due <= t).sort(byDue);
-    const rest = inTopic.filter((c) => stateOf(c.id).due > t).sort(bySeen);
-    const ids = [...due, ...rest].slice(0, SPRINT_SIZE).map((c) => c.id);
     setRevealed(false);
-    setSprint(ids.length ? { ids, done: 0, tally: { ...EMPTY_TALLY } } : null);
+    setSprint(pickSprint(cards, data, { topic, now: t, size: SPRINT_SIZE }));
   }
 
   function selectMode(next: Mode) {
@@ -245,9 +217,9 @@ export default function RevisionDeck({
           />
         ) : mode === "sprint" && !sprintFinished ? (
           <Panel
-            title={`A quick sprint of ${Math.min(SPRINT_SIZE, inTopic.length)} cards`}
+            title={`A quick sprint of ${Math.min(SPRINT_SIZE, topicSize)} cards`}
             body="Due cards first, then the ones you haven't seen for longest. About five minutes."
-            action={<PillButton surface="card" onClick={startSprint} disabled={inTopic.length === 0}>Start sprint</PillButton>}
+            action={<PillButton surface="card" onClick={startSprint} disabled={topicSize === 0}>Start sprint</PillButton>}
           />
         ) : sprintFinished ? (
           <SprintSummary sprint={sprint} streak={streak} onAgain={startSprint} />
