@@ -24,7 +24,7 @@ describe("sanitize", () => {
 
   it("keeps only well-formed activity days with positive counts", () => {
     const out = sanitize({ activity: { "2026-01-02": 3, "bad-day": 4, "2026-01-03": 0 } });
-    expect(out.activity).toEqual({ "2026-01-02": 3 });
+    expect(dailyTotals(out)).toEqual({ "2026-01-02": 3 });
   });
 });
 
@@ -84,5 +84,31 @@ describe("reset across devices", () => {
     const other = sanitize({ cards: { x: card(before), y: card(after, { reps: 1 }) } });
     const merged = mergeData(resetDevice, other);
     expect(Object.keys(merged.cards)).toEqual(["y"]);
+  });
+});
+
+describe("activity from several devices", () => {
+  const laptop = sanitize({ activity: { laptop: { "2026-05-01": 10 } } });
+  const phone = sanitize({ activity: { phone: { "2026-05-01": 5 } } });
+
+  it("sums same-day reviews made on different devices", () => {
+    expect(dailyTotals(mergeData(laptop, phone))["2026-05-01"]).toBe(15);
+  });
+
+  it("does not double count when the same data is merged again", () => {
+    const once = mergeData(laptop, phone);
+    const twice = mergeData(mergeData(once, phone), laptop);
+    expect(dailyTotals(twice)["2026-05-01"]).toBe(15);
+  });
+
+  it("keeps the higher count when one device's copy is behind", () => {
+    const later = sanitize({ activity: { phone: { "2026-05-01": 8 } } });
+    expect(dailyTotals(mergeData(phone, later))["2026-05-01"]).toBe(8);
+  });
+
+  it("reads the old flat activity shape", () => {
+    const old = sanitize({ activity: { "2026-05-01": 3 } });
+    expect(dailyTotals(old)).toEqual({ "2026-05-01": 3 });
+    expect(dailyTotals(mergeData(old, phone))["2026-05-01"]).toBe(8);
   });
 });

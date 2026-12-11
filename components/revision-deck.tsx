@@ -10,6 +10,7 @@ import type { RevisionCard } from "@/lib/revision/types";
 import { formatInterval, NEW_STATE, schedule, type CardState, type Rating } from "@/lib/revision/schedule";
 import {
   computeStreak,
+  dailyTotals,
   dayKey,
   getServerSnapshot,
   getSnapshot,
@@ -97,8 +98,9 @@ export default function RevisionDeck({
   const sprintFinished = mode === "sprint" && sprint !== null && sprint.done >= sprint.ids.length;
   const current = sprintActive ? byId.get(sprint.ids[sprint.done]) : mode === "sprint" ? undefined : queue[0];
 
-  const streak = computeStreak(data.activity, now);
-  const reviewedToday = data.activity[dayKey(now)] ?? 0;
+  const totals = dailyTotals(data);
+  const streak = computeStreak(totals, now);
+  const reviewedToday = totals[dayKey(now)] ?? 0;
   const dueTotal = cards.filter((c) => stateOf(c.id).due <= now).length;
   const newCount = cards.filter((c) => stateOf(c.id).seen === 0).length;
 
