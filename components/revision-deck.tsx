@@ -79,6 +79,9 @@ export default function RevisionDeck({
   const [sprint, setSprint] = useState<Sprint | null>(null);
   const [notice, setNotice] = useState("");
   const importRef = useRef<HTMLInputElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+  // Bumped after each rating so the next card is brought into view (see effect below).
+  const [advanced, setAdvanced] = useState(0);
 
   const topics = Array.from(new Set(cards.map((c) => c.topic))).sort();
   const byId = new Map(cards.map((c) => [c.id, c]));
@@ -100,6 +103,7 @@ export default function RevisionDeck({
     setNow(t);
     setRevealed(false);
     if (sprintActive) setSprint(rateInSprint(sprint, rating));
+    setAdvanced((n) => n + 1);
   }
 
   function startSprint() {
@@ -151,6 +155,15 @@ export default function RevisionDeck({
     setSprint(null);
     setNow(t);
   }
+
+  // After rating, the long answer collapses into a short new card. On a phone the page would be left
+  // scrolled past it (at the footer), so bring the top of the next card back into view and focus it.
+  useEffect(() => {
+    const el = cardRef.current;
+    if (!advanced || !el) return;
+    if (el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: "start" });
+    el.focus({ preventScroll: true });
+  }, [advanced]);
 
   // Move progress saved under a renamed card's old id (listed in its `aliases`) to the new id.
   useEffect(() => {
@@ -233,7 +246,7 @@ export default function RevisionDeck({
       </div>
 
       {/* Card / states */}
-      <div className="mt-5">
+      <div ref={cardRef} tabIndex={-1} className="mt-5 scroll-mt-4 outline-none">
         {current ? (
           <CardView
             key={current.id}

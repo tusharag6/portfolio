@@ -624,7 +624,7 @@ const Projects = () => {
             aria-pressed={viewMode === "list"}
             title="List view"
             className={cn(
-              "relative inline-flex h-8 w-8 items-center justify-center rounded-md transition-colors cursor-pointer",
+              "relative inline-flex h-7 w-7 items-center justify-center rounded-md transition-colors cursor-pointer",
               FOCUS_RING_BASE,
               viewMode === "list"
                 ? "text-slate-950 dark:text-[color:var(--ax-accent)]"
@@ -639,7 +639,7 @@ const Projects = () => {
                 className="absolute inset-0 rounded-md bg-slate-100 dark:bg-[var(--ax-panel)]"
               />
             )}
-            <Menu className="relative z-10 w-4 h-4" aria-hidden="true" />
+            <Menu className="relative z-10 w-3.5 h-3.5" aria-hidden="true" />
           </button>
           <button
             type="button"
@@ -648,7 +648,7 @@ const Projects = () => {
             aria-pressed={viewMode === "grid"}
             title="Grid view"
             className={cn(
-              "relative inline-flex h-8 w-8 items-center justify-center rounded-md transition-colors cursor-pointer",
+              "relative inline-flex h-7 w-7 items-center justify-center rounded-md transition-colors cursor-pointer",
               FOCUS_RING_BASE,
               viewMode === "grid"
                 ? "text-slate-950 dark:text-[color:var(--ax-accent)]"
@@ -663,7 +663,7 @@ const Projects = () => {
                 className="absolute inset-0 rounded-md bg-slate-100 dark:bg-[var(--ax-panel)]"
               />
             )}
-            <LayoutGrid className="relative z-10 w-4 h-4" aria-hidden="true" />
+            <LayoutGrid className="relative z-10 w-3.5 h-3.5" aria-hidden="true" />
           </button>
         </div>
       </motion.div>
