@@ -9,7 +9,15 @@ import RevisionSync from "@/components/revision-sync";
 import type { RevisionCard } from "@/lib/revision/types";
 import { formatInterval, NEW_STATE, schedule, type CardState, type Rating } from "@/lib/revision/schedule";
 import {
-  computeStreak,
+  buildQueue,
+  deckStats,
+  rateInSprint,
+  sprintSize,
+  startSprint as pickSprint,
+  type Sprint,
+} from "@/lib/revision/queue";
+import {
+  applyAliases,
   dayKey,
   getServerSnapshot,
   getSnapshot,
@@ -20,10 +28,9 @@ import {
   setData,
   subscribe,
 } from "@/lib/revision/store";
-import { overwriteRemote, type SyncConfig } from "@/lib/revision/sync";
+import type { SyncConfig } from "@/lib/revision/sync";
 
 type Mode = "due" | "sprint" | "all" | "weak";
-type Sprint = { ids: string[]; done: number; tally: Record<Rating, number> };
 
 const SPRINT_SIZE = 8;
 
@@ -43,8 +50,6 @@ const RATINGS: { id: Rating; label: string; key: string }[] = [
   { id: "good", label: "Good", key: "3" },
   { id: "easy", label: "Easy", key: "4" },
 ];
-
-const EMPTY_TALLY: Record<Rating, number> = { again: 0, hard: 0, good: 0, easy: 0 };
 
 const DIFFICULTY_TONE: Record<RevisionCard["difficulty"], string> = {
   Easy: "text-emerald-700 dark:text-emerald-300",
@@ -74,33 +79,22 @@ export default function RevisionDeck({
   const [sprint, setSprint] = useState<Sprint | null>(null);
   const [notice, setNotice] = useState("");
   const importRef = useRef<HTMLInputElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+  // Bumped after each rating so the next card is brought into view (see effect below).
+  const [advanced, setAdvanced] = useState(0);
 
   const topics = Array.from(new Set(cards.map((c) => c.topic))).sort();
   const byId = new Map(cards.map((c) => [c.id, c]));
   const stateOf = (id: string): CardState => data.cards[id] ?? NEW_STATE;
 
-  const inTopic = cards.filter((c) => topic === null || c.topic === topic);
-  const bySeen = (a: RevisionCard, b: RevisionCard) => stateOf(a.id).seen - stateOf(b.id).seen;
-  const byDue = (a: RevisionCard, b: RevisionCard) => stateOf(a.id).due - stateOf(b.id).due;
-
-  const dueCards = inTopic.filter((c) => stateOf(c.id).due <= now).sort(byDue);
-  const queue =
-    mode === "due"
-      ? dueCards
-      : mode === "all"
-        ? [...inTopic].sort(bySeen)
-        : mode === "weak"
-          ? inTopic.filter((c) => stateOf(c.id).lapses > 0).sort(bySeen)
-          : [];
+  const topicSize = topic === null ? cards.length : cards.filter((c) => c.topic === topic).length;
+  const queue = mode === "sprint" ? [] : buildQueue(cards, data, { mode, topic, now });
 
   const sprintActive = mode === "sprint" && sprint !== null && sprint.done < sprint.ids.length;
   const sprintFinished = mode === "sprint" && sprint !== null && sprint.done >= sprint.ids.length;
   const current = sprintActive ? byId.get(sprint.ids[sprint.done]) : mode === "sprint" ? undefined : queue[0];
 
-  const streak = computeStreak(data.activity, now);
-  const reviewedToday = data.activity[dayKey(now)] ?? 0;
-  const dueTotal = cards.filter((c) => stateOf(c.id).due <= now).length;
-  const newCount = cards.filter((c) => stateOf(c.id).seen === 0).length;
+  const { due: dueTotal, fresh: newCount, today: reviewedToday, streak } = deckStats(cards, data, now);
 
   function rate(rating: Rating) {
     if (!current) return;
@@ -108,23 +102,15 @@ export default function RevisionDeck({
     rateCard(current.id, rating, t);
     setNow(t);
     setRevealed(false);
-    if (sprintActive) {
-      setSprint({
-        ...sprint,
-        done: sprint.done + 1,
-        tally: { ...sprint.tally, [rating]: sprint.tally[rating] + 1 },
-      });
-    }
+    if (sprintActive) setSprint(rateInSprint(sprint, rating));
+    setAdvanced((n) => n + 1);
   }
 
   function startSprint() {
     const t = clock();
     setNow(t);
-    const due = inTopic.filter((c) => stateOf(c.id).due <= t).sort(byDue);
-    const rest = inTopic.filter((c) => stateOf(c.id).due > t).sort(bySeen);
-    const ids = [...due, ...rest].slice(0, SPRINT_SIZE).map((c) => c.id);
     setRevealed(false);
-    setSprint(ids.length ? { ids, done: 0, tally: { ...EMPTY_TALLY } } : null);
+    setSprint(pickSprint(cards, data, { topic, now: t, size: SPRINT_SIZE }));
   }
 
   function selectMode(next: Mode) {
@@ -163,11 +149,45 @@ export default function RevisionDeck({
 
   function reset() {
     if (!window.confirm("Reset all revision progress (and the synced copy, if any)?")) return;
-    resetProgress();
+    // The reset is recorded as `resetAt`; the next sync carries it to the remote copy and other devices.
+    const t = clock();
+    resetProgress(t);
     setSprint(null);
-    setNow(clock());
-    overwriteRemote(syncConfig, { cards: {}, activity: {} }).catch(() => setNotice("Cleared locally; remote reset failed."));
+    setNow(t);
   }
+
+  // After rating, the long answer collapses into a short new card. On a phone the page would be left
+  // scrolled past it (at the footer), so return to the top of the page — stats, modes and the next card
+  // in one view — whenever the card's top had scrolled out of sight. Focus follows for keyboard users.
+  useEffect(() => {
+    const el = cardRef.current;
+    if (!advanced || !el) return;
+    if (el.getBoundingClientRect().top < 0) window.scrollTo({ top: 0 });
+    el.focus({ preventScroll: true });
+  }, [advanced]);
+
+  // Move progress saved under a renamed card's old id (listed in its `aliases`) to the new id.
+  useEffect(() => {
+    const cur = getSnapshot();
+    const next = applyAliases(cur, cards);
+    if (next !== cur) setData(next);
+  }, [cards]);
+
+  // Keep due counts, streak and queue current while the tab stays open (overnight, between sessions).
+  // Safe mid-card: newly due cards sort after the ones already due, so the current card doesn't change.
+  useEffect(() => {
+    const refresh = () => {
+      if (document.visibilityState === "visible") setNow(clock());
+    };
+    const timer = setInterval(refresh, 60_000);
+    document.addEventListener("visibilitychange", refresh);
+    window.addEventListener("focus", refresh);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh);
+      window.removeEventListener("focus", refresh);
+    };
+  }, []);
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
@@ -227,7 +247,7 @@ export default function RevisionDeck({
       </div>
 
       {/* Card / states */}
-      <div className="mt-5">
+      <div ref={cardRef} tabIndex={-1} className="mt-5 outline-none">
         {current ? (
           <CardView
             key={current.id}
@@ -242,14 +262,14 @@ export default function RevisionDeck({
           />
         ) : mode === "sprint" && !sprintFinished ? (
           <Panel
-            title={`A quick sprint of ${Math.min(SPRINT_SIZE, inTopic.length)} cards`}
+            title={`A quick sprint of ${Math.min(SPRINT_SIZE, topicSize)} cards`}
             body="Due cards first, then the ones you haven't seen for longest. About five minutes."
-            action={<PillButton surface="card" onClick={startSprint} disabled={inTopic.length === 0}>Start sprint</PillButton>}
+            action={<PillButton surface="card" onClick={startSprint} disabled={topicSize === 0}>Start sprint</PillButton>}
           />
         ) : sprintFinished ? (
           <SprintSummary sprint={sprint} streak={streak} onAgain={startSprint} />
         ) : mode === "weak" ? (
-          <Panel title="Nothing missed." body="Cards you rate Again will collect here so you can drill them." />
+          <Panel title="Nothing missed." body="Cards you last rated Again or Hard collect here until you get them right." />
         ) : (
           <Panel
             title="All caught up."
@@ -353,13 +373,15 @@ function Panel({ title, body, action }: { title: string; body: string; action?: 
 }
 
 function SprintSummary({ sprint, streak, onAgain }: { sprint: Sprint; streak: number; onAgain: () => void }) {
-  const total = sprint.ids.length;
+  const total = sprintSize(sprint);
+  const retries = sprint.ids.length - total;
   const solid = sprint.tally.good + sprint.tally.easy;
   return (
     <div className={cn(PANEL, "p-8 text-center")}>
       <p className="text-lg font-semibold tracking-tight">Sprint done — {total} cards.</p>
       <p className={cn("mt-2 text-sm", MUTED)}>
         {solid} solid · {sprint.tally.hard} shaky · {sprint.tally.again} to revisit
+        {retries > 0 && <> · {retries} retried</>}
         {streak > 0 && <> · <b className={STRONG}>{streak}-day</b> streak</>}
       </p>
       <div className="mt-5 flex justify-center">

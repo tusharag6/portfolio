@@ -15,3 +15,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Revision cards (`content/revision/`)
+
+- A card's file name is the key its review progress is stored under. When renaming a card, add the old name to its `aliases:` frontmatter list so the progress moves with it.
+- Scaffold new cards with `pnpm new-card "<Title>"`; its template is the card format. The question goes before the first `## `, and the answer sections follow. Solutions are C++.
+- `pnpm check-cards` validates every card (rules in `lib/revision/parse.ts`); run it after adding or editing cards.
+- The scheduling, sync-merge and queue rules live in `lib/revision/` with unit tests beside them (`pnpm test`). Cross-device sync setup: `supabase/README.md`.

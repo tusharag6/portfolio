@@ -113,12 +113,12 @@ export default function ThemeToggle() {
       {
         value: "light",
         label: "Light theme",
-        icon: <Sun className="w-4 h-4" aria-hidden="true" />,
+        icon: <Sun className="w-3.5 h-3.5" aria-hidden="true" />,
       },
       {
         value: "dark",
         label: "Dark theme",
-        icon: <Moon className="w-4 h-4" aria-hidden="true" />,
+        icon: <Moon className="w-3.5 h-3.5" aria-hidden="true" />,
       },
     ];
 
@@ -138,7 +138,7 @@ export default function ThemeToggle() {
             aria-label={option.label}
             aria-pressed={isActive}
             title={option.label}
-            className={`relative inline-flex h-8 w-8 items-center justify-center rounded-md transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[var(--ax-accent)] ${
+            className={`relative inline-flex h-7 w-7 items-center justify-center rounded-md transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 dark:focus-visible:ring-[var(--ax-accent)] ${
               isActive
                 ? "text-slate-950 dark:text-[color:var(--ax-accent)]"
                 : "text-slate-600 hover:text-slate-900 dark:text-[color:var(--ax-subtle)] dark:hover:text-[color:var(--ax-ink)]"
