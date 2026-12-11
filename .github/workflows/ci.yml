@@ -35,6 +35,9 @@ jobs:
       - name: Lint
         run: pnpm lint
 
+      - name: Unit tests
+        run: pnpm test
+
       - name: Generate Next.js types and run typecheck
         run: |
           pnpm exec next typegen
