@@ -157,11 +157,12 @@ export default function RevisionDeck({
   }
 
   // After rating, the long answer collapses into a short new card. On a phone the page would be left
-  // scrolled past it (at the footer), so bring the top of the next card back into view and focus it.
+  // scrolled past it (at the footer), so return to the top of the page — stats, modes and the next card
+  // in one view — whenever the card's top had scrolled out of sight. Focus follows for keyboard users.
   useEffect(() => {
     const el = cardRef.current;
     if (!advanced || !el) return;
-    if (el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: "start" });
+    if (el.getBoundingClientRect().top < 0) window.scrollTo({ top: 0 });
     el.focus({ preventScroll: true });
   }, [advanced]);
 
@@ -246,7 +247,7 @@ export default function RevisionDeck({
       </div>
 
       {/* Card / states */}
-      <div ref={cardRef} tabIndex={-1} className="mt-5 scroll-mt-4 outline-none">
+      <div ref={cardRef} tabIndex={-1} className="mt-5 outline-none">
         {current ? (
           <CardView
             key={current.id}
