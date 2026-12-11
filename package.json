@@ -9,6 +9,7 @@
     "lint": "eslint .",
     "new-post": "node scripts/new-post.mjs",
     "new-card": "node scripts/new-card.mjs",
+    "check-cards": "vitest run lib/revision/content.test.ts",
     "test": "vitest run",
     "test:watch": "vitest"
   },

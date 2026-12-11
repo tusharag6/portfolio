@@ -17,6 +17,7 @@ import {
   type Sprint,
 } from "@/lib/revision/queue";
 import {
+  applyAliases,
   dayKey,
   getServerSnapshot,
   getSnapshot,
@@ -150,6 +151,13 @@ export default function RevisionDeck({
     setSprint(null);
     setNow(t);
   }
+
+  // Move progress saved under a renamed card's old id (listed in its `aliases`) to the new id.
+  useEffect(() => {
+    const cur = getSnapshot();
+    const next = applyAliases(cur, cards);
+    if (next !== cur) setData(next);
+  }, [cards]);
 
   // Keep due counts, streak and queue current while the tab stays open (overnight, between sessions).
   // Safe mid-card: newly due cards sort after the ones already due, so the current card doesn't change.

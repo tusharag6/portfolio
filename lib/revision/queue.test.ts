@@ -8,7 +8,7 @@ const DAY = 86_400_000;
 const NOW = new Date(2026, 5, 10, 12).getTime();
 
 const mk = (id: string, topic = "Arrays"): RevisionCard => ({
-  id, title: id, topic, difficulty: "Easy", time: "", space: "", promptHtml: "", answerHtml: "",
+  id, title: id, topic, difficulty: "Easy", time: "", space: "", aliases: [], promptHtml: "", answerHtml: "",
 });
 const st = (s: Partial<CardState>): CardState => ({ ...NEW_STATE, ...s });
 const data = (cards: Record<string, Partial<CardState>>, extra: Partial<AppData> = {}): AppData =>

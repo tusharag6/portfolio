@@ -146,6 +146,25 @@ export function getDeviceId(): string {
   }
 }
 
+/**
+ * Move progress saved under a card's old ids (its `aliases`) to its current id; the newest copy wins.
+ * Returns the same object when nothing changes.
+ */
+export function applyAliases(data: AppData, cards: { id: string; aliases: string[] }[]): AppData {
+  let next: AppData["cards"] | null = null;
+  for (const { id, aliases } of cards) {
+    for (const alias of aliases) {
+      const old = (next ?? data.cards)[alias];
+      if (!old) continue;
+      next ??= { ...data.cards };
+      const cur = next[id];
+      if (!cur || old.seen > cur.seen) next[id] = old;
+      delete next[alias];
+    }
+  }
+  return next ? { ...data, cards: next } : data;
+}
+
 function stable(v: unknown): string {
   return JSON.stringify(v, (_k, val) =>
     val && typeof val === "object" && !Array.isArray(val)

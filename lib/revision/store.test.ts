@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { computeStreak, dailyTotals, dayKey, mergeData, sameData, sanitize } from "./store";
+import { applyAliases, computeStreak, dailyTotals, dayKey, mergeData, sameData, sanitize } from "./store";
 import { NEW_STATE } from "./schedule";
 
 const at = (y: number, m: number, d: number, h = 12) => new Date(y, m - 1, d, h).getTime();
@@ -110,5 +110,22 @@ describe("activity from several devices", () => {
     const old = sanitize({ activity: { "2026-05-01": 3 } });
     expect(dailyTotals(old)).toEqual({ "2026-05-01": 3 });
     expect(dailyTotals(mergeData(old, phone))["2026-05-01"]).toBe(8);
+  });
+});
+
+describe("renamed cards", () => {
+  it("moves progress from an old id to the card's new id", () => {
+    const d = sanitize({ cards: { "two-sum-old": card(100, { reps: 3 }), other: card(50) } });
+    const out = applyAliases(d, [{ id: "two-sum", aliases: ["two-sum-old"] }]);
+    expect(out.cards["two-sum"].reps).toBe(3);
+    expect(out.cards["two-sum-old"]).toBeUndefined();
+    expect(out.cards.other).toBeDefined();
+  });
+
+  it("keeps the newer copy when both ids have progress, and is a no-op when nothing matches", () => {
+    const d = sanitize({ cards: { old: card(300, { reps: 9 }), neu: card(200, { reps: 1 }) } });
+    expect(applyAliases(d, [{ id: "neu", aliases: ["old"] }]).cards.neu.reps).toBe(9);
+    const plain = sanitize({ cards: { x: card(1) } });
+    expect(applyAliases(plain, [{ id: "y", aliases: ["z"] }])).toBe(plain);
   });
 });
