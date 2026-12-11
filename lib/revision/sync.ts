@@ -41,15 +41,6 @@ export async function syncNow(config: SyncConfig | null): Promise<void> {
   if (!row || !sameData(merged, remote)) await upsert(sb, user.id, merged);
 }
 
-/** Used by "Reset progress": overwrite the remote copy instead of merging. */
-export async function overwriteRemote(config: SyncConfig | null, data: AppData): Promise<void> {
-  const sb = getClient(config);
-  if (!sb) return;
-  const { data: sessionData } = await sb.auth.getSession();
-  const user = sessionData.session?.user;
-  if (user) await upsert(sb, user.id, data);
-}
-
 async function upsert(sb: SupabaseClient, userId: string, data: AppData) {
   const { error } = await sb
     .from(TABLE)

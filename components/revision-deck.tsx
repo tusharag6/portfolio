@@ -20,7 +20,7 @@ import {
   setData,
   subscribe,
 } from "@/lib/revision/store";
-import { overwriteRemote, type SyncConfig } from "@/lib/revision/sync";
+import type { SyncConfig } from "@/lib/revision/sync";
 
 type Mode = "due" | "sprint" | "all" | "weak";
 type Sprint = { ids: string[]; done: number; tally: Record<Rating, number> };
@@ -163,10 +163,11 @@ export default function RevisionDeck({
 
   function reset() {
     if (!window.confirm("Reset all revision progress (and the synced copy, if any)?")) return;
-    resetProgress();
+    // The reset is recorded as `resetAt`; the next sync carries it to the remote copy and other devices.
+    const t = clock();
+    resetProgress(t);
     setSprint(null);
-    setNow(clock());
-    overwriteRemote(syncConfig, { cards: {}, activity: {} }).catch(() => setNotice("Cleared locally; remote reset failed."));
+    setNow(t);
   }
 
   useEffect(() => {

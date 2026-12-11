@@ -5,10 +5,12 @@ export type AppData = {
   cards: Record<string, CardState>;
   /** Local-date key (YYYY-MM-DD) → number of reviews that day. Drives the streak. */
   activity: Record<string, number>;
+  /** Epoch ms of the last "Reset progress" (0 = never). Anything reviewed before it is dropped on merge. */
+  resetAt: number;
 };
 
 const KEY = "dsa-revise:v2";
-const EMPTY: AppData = { cards: {}, activity: {} };
+const EMPTY: AppData = { cards: {}, activity: {}, resetAt: 0 };
 
 const listeners = new Set<() => void>();
 let cache: { raw: string | null; data: AppData } = { raw: null, data: EMPTY };
@@ -66,21 +68,40 @@ export function sanitize(input: unknown): AppData {
   for (const [day, n] of Object.entries(src.activity ?? {})) {
     if (/^\d{4}-\d{2}-\d{2}$/.test(day) && Number(n) > 0) activity[day] = Number(n);
   }
-  return { cards, activity };
+  return { cards, activity, resetAt: Number(src.resetAt) || 0 };
 }
 
-/** Union of two datasets; per card the most recently reviewed copy wins. */
+/**
+ * Union of two datasets; per card the most recently reviewed copy wins.
+ * The later `resetAt` wins too, and drops every card reviewed — and every activity day — before it,
+ * so a reset on one device is not undone by a stale copy on another.
+ */
 export function mergeData(a: AppData, b: AppData): AppData {
-  const cards: AppData["cards"] = { ...a.cards };
-  for (const [id, s] of Object.entries(b.cards)) {
-    const mine = cards[id];
-    if (!mine || s.seen > mine.seen) cards[id] = s;
+  const resetAt = Math.max(a.resetAt, b.resetAt);
+  const resetDay = resetAt ? dayKey(resetAt) : "";
+
+  const cards: AppData["cards"] = {};
+  for (const src of [a.cards, b.cards]) {
+    for (const [id, s] of Object.entries(src)) {
+      if (s.seen <= resetAt) continue;
+      const mine = cards[id];
+      if (!mine || s.seen > mine.seen) cards[id] = s;
+    }
   }
-  const activity: AppData["activity"] = { ...a.activity };
-  for (const [day, n] of Object.entries(b.activity)) {
-    activity[day] = Math.max(activity[day] ?? 0, n);
+
+  const activity: AppData["activity"] = {};
+  for (const src of [a.activity, b.activity]) {
+    for (const [day, n] of Object.entries(src)) {
+      if (day < resetDay) continue;
+      activity[day] = Math.max(activity[day] ?? 0, n);
+    }
   }
-  return { cards, activity };
+  return { cards, activity, resetAt };
+}
+
+/** Reviews per local day. */
+export function dailyTotals(data: AppData): Record<string, number> {
+  return data.activity;
 }
 
 function stable(v: unknown): string {
@@ -129,9 +150,13 @@ export function rateCard(id: string, rating: Rating, now: number) {
   setData({
     cards: { ...cur.cards, [id]: schedule(cur.cards[id] ?? NEW_STATE, rating, now) },
     activity: { ...cur.activity, [day]: (cur.activity[day] ?? 0) + 1 },
+    resetAt: cur.resetAt,
   });
 }
 
-export function resetProgress() {
-  setData({ cards: {}, activity: {} });
+/** Clears progress and records when, so syncing devices drop their older copies. Returns the new data. */
+export function resetProgress(now: number): AppData {
+  const next: AppData = { cards: {}, activity: {}, resetAt: now };
+  setData(next);
+  return next;
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { computeStreak, dayKey, mergeData, sameData, sanitize } from "./store";
+import { computeStreak, dailyTotals, dayKey, mergeData, sameData, sanitize } from "./store";
 import { NEW_STATE } from "./schedule";
 
 const at = (y: number, m: number, d: number, h = 12) => new Date(y, m - 1, d, h).getTime();
@@ -58,5 +58,31 @@ describe("computeStreak", () => {
 
   it("is zero after a missed day", () => {
     expect(computeStreak({ "2026-02-28": 1 }, now)).toBe(0);
+  });
+});
+
+describe("reset across devices", () => {
+  const before = at(2026, 4, 1);
+  const resetAt = at(2026, 4, 3);
+  const after = at(2026, 4, 4);
+
+  it("a stale device's pre-reset progress does not come back after a reset", () => {
+    const resetDevice = sanitize({ resetAt });
+    const staleDevice = sanitize({
+      cards: { x: card(before, { reps: 5 }) },
+      activity: { "2026-04-01": 7 },
+    });
+    const merged = mergeData(resetDevice, staleDevice);
+    expect(merged.cards).toEqual({});
+    expect(merged.resetAt).toBe(resetAt);
+    expect(computeStreak(dailyTotals(merged), after)).toBe(0);
+    expect(sameData(merged, mergeData(staleDevice, resetDevice))).toBe(true);
+  });
+
+  it("reviews made after the reset survive the merge", () => {
+    const resetDevice = sanitize({ resetAt });
+    const other = sanitize({ cards: { x: card(before), y: card(after, { reps: 1 }) } });
+    const merged = mergeData(resetDevice, other);
+    expect(Object.keys(merged.cards)).toEqual(["y"]);
   });
 });
