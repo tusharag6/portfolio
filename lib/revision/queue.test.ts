@@ -80,3 +80,24 @@ describe("missed (weak) queue", () => {
     expect(ids(buildQueue(cards, d, { mode: "weak", topic: null, now: NOW }))).toEqual(["legacy", "hard", "again"]);
   });
 });
+
+describe("sprint retries", () => {
+  const begin = () => startSprint(CARDS, DATA, { topic: null, now: NOW, size: 2 })!; // ["a", "e"]
+
+  it("shows a card rated Again once more at the end of the sprint", () => {
+    let s = rateInSprint(begin(), "again"); // a
+    expect(s.ids).toEqual(["a", "e", "a"]);
+    s = rateInSprint(s, "good"); // e
+    expect(s.ids[s.done]).toBe("a");
+    s = rateInSprint(s, "again"); // a, second miss: no further retry
+    expect(s.ids).toEqual(["a", "e", "a"]);
+    expect(s.done).toBe(3);
+  });
+
+  it("tallies only first attempts", () => {
+    let s = rateInSprint(begin(), "again");
+    s = rateInSprint(s, "good");
+    s = rateInSprint(s, "good");
+    expect(s.tally).toEqual({ again: 1, hard: 0, good: 1, easy: 0 });
+  });
+});

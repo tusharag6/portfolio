@@ -8,7 +8,14 @@ import { PillButton } from "@/components/ui/pill-button";
 import RevisionSync from "@/components/revision-sync";
 import type { RevisionCard } from "@/lib/revision/types";
 import { formatInterval, NEW_STATE, schedule, type CardState, type Rating } from "@/lib/revision/schedule";
-import { buildQueue, deckStats, rateInSprint, startSprint as pickSprint, type Sprint } from "@/lib/revision/queue";
+import {
+  buildQueue,
+  deckStats,
+  rateInSprint,
+  sprintSize,
+  startSprint as pickSprint,
+  type Sprint,
+} from "@/lib/revision/queue";
 import {
   dayKey,
   getServerSnapshot,
@@ -328,13 +335,15 @@ function Panel({ title, body, action }: { title: string; body: string; action?: 
 }
 
 function SprintSummary({ sprint, streak, onAgain }: { sprint: Sprint; streak: number; onAgain: () => void }) {
-  const total = sprint.ids.length;
+  const total = sprintSize(sprint);
+  const retries = sprint.ids.length - total;
   const solid = sprint.tally.good + sprint.tally.easy;
   return (
     <div className={cn(PANEL, "p-8 text-center")}>
       <p className="text-lg font-semibold tracking-tight">Sprint done — {total} cards.</p>
       <p className={cn("mt-2 text-sm", MUTED)}>
         {solid} solid · {sprint.tally.hard} shaky · {sprint.tally.again} to revisit
+        {retries > 0 && <> · {retries} retried</>}
         {streak > 0 && <> · <b className={STRONG}>{streak}-day</b> streak</>}
       </p>
       <div className="mt-5 flex justify-center">

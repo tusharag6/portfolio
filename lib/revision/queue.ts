@@ -6,10 +6,11 @@ import type { RevisionCard } from "./types";
 export type QueueMode = "due" | "all" | "weak";
 
 export type Sprint = {
-  /** Card ids in the order they are shown. */
+  /** Card ids in the order they are shown. A card rated Again is appended once more as a retry. */
   ids: string[];
   /** How many of `ids` have been rated. The current card is `ids[done]`. */
   done: number;
+  /** Ratings of first attempts only (retries don't count twice). */
   tally: Record<Rating, number>;
 };
 
@@ -81,11 +82,18 @@ export function startSprint(
   return ids.length ? { ids, done: 0, tally: { again: 0, hard: 0, good: 0, easy: 0 } } : null;
 }
 
-/** Record a rating for the current sprint card and move on. */
+/** Record a rating for the current sprint card and move on; Again earns the card one retry at the end. */
 export function rateInSprint(sprint: Sprint, rating: Rating): Sprint {
+  const id = sprint.ids[sprint.done];
+  const firstAttempt = sprint.ids.indexOf(id) === sprint.done;
   return {
-    ...sprint,
+    ids: firstAttempt && rating === "again" ? [...sprint.ids, id] : sprint.ids,
     done: sprint.done + 1,
-    tally: { ...sprint.tally, [rating]: sprint.tally[rating] + 1 },
+    tally: firstAttempt ? { ...sprint.tally, [rating]: sprint.tally[rating] + 1 } : sprint.tally,
   };
+}
+
+/** Distinct cards in the sprint (retries excluded). */
+export function sprintSize(sprint: Sprint): number {
+  return new Set(sprint.ids).size;
 }
