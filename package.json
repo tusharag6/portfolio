@@ -11,7 +11,8 @@
     "new-card": "node scripts/new-card.mjs",
     "check-cards": "vitest run lib/revision/content.test.ts",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "icons": "node scripts/generate-icons.mjs"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.5.3",
