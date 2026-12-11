@@ -10,6 +10,8 @@ export type CardState = {
   lapses: number;
   /** Epoch ms of the last review (0 = never). */
   seen: number;
+  /** The most recent rating; absent for never-reviewed cards and data saved before it existed. */
+  last?: Rating;
 };
 
 export const NEW_STATE: CardState = {
@@ -58,6 +60,7 @@ export function schedule(prev: CardState, rating: Rating, now: number): CardStat
     reps,
     lapses,
     seen: now,
+    last: rating,
   };
 }
 

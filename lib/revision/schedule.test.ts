@@ -55,3 +55,11 @@ describe("formatInterval", () => {
     expect(formatInterval(days)).toBe(label);
   });
 });
+
+describe("last rating", () => {
+  it("remembers the most recent rating", () => {
+    const a = schedule(NEW_STATE, "again", T0);
+    expect(a.last).toBe("again");
+    expect(schedule(a, "good", T0).last).toBe("good");
+  });
+});

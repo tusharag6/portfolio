@@ -32,6 +32,14 @@ function byLeastRecentlySeen(cards: RevisionCard[], data: AppData) {
   return [...cards].sort((a, b) => stateOf(data, a.id).seen - stateOf(data, b.id).seen);
 }
 
+/**
+ * "Missed" means the latest rating was Again or Hard, so a card leaves the list once you get it right.
+ * Data saved before `last` existed falls back to "has ever lapsed".
+ */
+export function isMissed(s: CardState): boolean {
+  return s.last ? s.last === "again" || s.last === "hard" : s.lapses > 0;
+}
+
 /** The cards to show, in order, for a queue mode within a topic (null = all topics). */
 export function buildQueue(
   cards: RevisionCard[],
@@ -45,7 +53,7 @@ export function buildQueue(
     case "all":
       return byLeastRecentlySeen(pool, data);
     case "weak":
-      return byLeastRecentlySeen(pool.filter((c) => stateOf(data, c.id).lapses > 0), data);
+      return byLeastRecentlySeen(pool.filter((c) => isMissed(stateOf(data, c.id))), data);
   }
 }
 

@@ -65,3 +65,18 @@ describe("sprint", () => {
     expect(s.tally).toEqual({ again: 0, hard: 0, good: 1, easy: 1 });
   });
 });
+
+describe("missed (weak) queue", () => {
+  const cards = [mk("again"), mk("hard"), mk("recovered"), mk("legacy"), mk("clean")];
+  const d = data({
+    again: { seen: NOW - 1 * DAY, lapses: 1, last: "again" },
+    hard: { seen: NOW - 3 * DAY, last: "hard" },
+    recovered: { seen: NOW - 2 * DAY, lapses: 2, last: "good" },
+    legacy: { seen: NOW - 4 * DAY, lapses: 1 }, // saved before `last` existed
+    clean: { seen: NOW - 5 * DAY, last: "easy" },
+  });
+
+  it("holds cards whose latest rating was Again or Hard, least recently seen first", () => {
+    expect(ids(buildQueue(cards, d, { mode: "weak", topic: null, now: NOW }))).toEqual(["legacy", "hard", "again"]);
+  });
+});

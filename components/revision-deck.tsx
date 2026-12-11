@@ -224,7 +224,7 @@ export default function RevisionDeck({
         ) : sprintFinished ? (
           <SprintSummary sprint={sprint} streak={streak} onAgain={startSprint} />
         ) : mode === "weak" ? (
-          <Panel title="Nothing missed." body="Cards you rate Again will collect here so you can drill them." />
+          <Panel title="Nothing missed." body="Cards you last rated Again or Hard collect here until you get them right." />
         ) : (
           <Panel
             title="All caught up."

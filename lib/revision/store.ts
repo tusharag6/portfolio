@@ -1,5 +1,7 @@
 import { schedule, NEW_STATE, type CardState, type Rating } from "./schedule";
 
+const RATINGS: Rating[] = ["again", "hard", "good", "easy"];
+
 /** Everything we persist (locally and, optionally, in Supabase). */
 export type AppData = {
   cards: Record<string, CardState>;
@@ -70,6 +72,7 @@ export function sanitize(input: unknown): AppData {
       reps: Number(c.reps) || 0,
       lapses: Number(c.lapses) || 0,
       seen: Number(c.seen) || 0,
+      ...(RATINGS.includes(c.last as Rating) ? { last: c.last } : {}),
     };
   }
   const activity: AppData["activity"] = {};
